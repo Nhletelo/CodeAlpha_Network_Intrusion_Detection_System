@@ -1,0 +1,85 @@
+# ─────────────────────────────────────────────────────────────────────────────
+#  Snort-Compatible Rule Syntax Reference
+#  These rules follow official Snort/Suricata rule format.
+#  Use with:  snort -c snort.conf -l /var/log/snort -A fast
+#             suricata -c suricata.yaml -i eth0
+# ─────────────────────────────────────────────────────────────────────────────
+
+# Rule format:
+# action proto src_ip src_port direction dst_ip dst_port (options)
+#   action  : alert | drop | reject | log | pass
+#   proto   : tcp | udp | icmp | ip
+#   direction: -> (one-way) | <> (bidirectional)
+
+# ── DoS / Flood ───────────────────────────────────────────────────────────────
+alert tcp any any -> $HOME_NET any (msg:"DOS SYN Flood Attempt"; flags:S; \
+  threshold: type both, track by_src, count 100, seconds 5; \
+  classtype:attempted-dos; sid:1001; rev:1;)
+
+alert icmp any any -> $HOME_NET any (msg:"ICMP Flood Detection"; \
+  threshold: type both, track by_src, count 50, seconds 5; \
+  classtype:attempted-dos; sid:1002; rev:1;)
+
+# ── Reconnaissance ────────────────────────────────────────────────────────────
+alert tcp any any -> $HOME_NET $HTTP_PORTS (msg:"SCAN Nmap SYN Scan"; \
+  flags:S; threshold: type both, track by_src, count 20, seconds 3; \
+  classtype:network-scan; sid:1003; rev:1;)
+
+alert icmp any any -> $HOME_NET any (msg:"ICMP Ping Sweep"; itype:8; \
+  threshold: type both, track by_src, count 10, seconds 5; \
+  classtype:network-scan; sid:1004; rev:1;)
+
+# ── Brute Force ───────────────────────────────────────────────────────────────
+alert tcp any any -> $HOME_NET 22 (msg:"SSH Brute Force Attempt"; \
+  flags:S; threshold: type both, track by_src, count 5, seconds 60; \
+  classtype:attempted-admin; sid:1005; rev:2;)
+
+alert tcp any any -> $HOME_NET 3389 (msg:"RDP Brute Force Attempt"; \
+  flags:S; threshold: type both, track by_src, count 5, seconds 60; \
+  classtype:attempted-admin; sid:1006; rev:1;)
+
+alert tcp any any -> $HOME_NET 21 (msg:"FTP Authentication Attempt"; \
+  content:"USER"; nocase; classtype:attempted-user; sid:1007; rev:1;)
+
+# ── Web Attacks ───────────────────────────────────────────────────────────────
+alert tcp any any -> $HTTP_SERVERS $HTTP_PORTS (msg:"WEB SQL Injection Attempt"; \
+  content:"UNION"; nocase; content:"SELECT"; nocase; distance:0; within:20; \
+  classtype:web-application-attack; sid:2001; rev:3;)
+
+alert tcp any any -> $HTTP_SERVERS $HTTP_PORTS (msg:"WEB SQL Injection OR 1=1"; \
+  content:"OR 1=1"; nocase; classtype:web-application-attack; sid:2002; rev:2;)
+
+alert tcp any any -> $HTTP_SERVERS $HTTP_PORTS (msg:"WEB XSS Script Tag Detected"; \
+  content:"<script>"; nocase; classtype:web-application-attack; sid:2003; rev:2;)
+
+alert tcp any any -> $HTTP_SERVERS $HTTP_PORTS (msg:"WEB XSS JavaScript Injection"; \
+  content:"javascript:"; nocase; classtype:web-application-attack; sid:2004; rev:1;)
+
+alert tcp any any -> $HTTP_SERVERS $HTTP_PORTS (msg:"WEB Path Traversal Attempt"; \
+  content:"../"; classtype:web-application-attack; sid:2005; rev:2;)
+
+alert tcp any any -> $HTTP_SERVERS $HTTP_PORTS (msg:"WEB Log4Shell Exploit CVE-2021-44228"; \
+  content:"${jndi:"; nocase; classtype:attempted-admin; sid:2006; rev:1;)
+
+# ── Data Exfiltration ─────────────────────────────────────────────────────────
+alert udp $HOME_NET any -> any 53 (msg:"DNS Tunnelling Large TXT Query"; \
+  content:"|00 10|"; offset:2; depth:4; \
+  threshold: type both, track by_src, count 20, seconds 60; \
+  classtype:policy-violation; sid:3001; rev:1;)
+
+alert tcp $HOME_NET any -> any [4444,5555,6666,1337,31337] (msg:"Reverse Shell C2 Beacon"; \
+  flags:S; classtype:trojan-activity; sid:3002; rev:2;)
+
+# ── Malware / C2 ─────────────────────────────────────────────────────────────
+alert tcp any any -> $HOME_NET any (msg:"MALWARE Reverse Shell bash -i payload"; \
+  content:"bash -i"; classtype:shellcode-detect; sid:4001; rev:1;)
+
+alert tcp any any -> $HOME_NET any (msg:"MALWARE Netcat Reverse Shell"; \
+  content:"nc -e"; classtype:shellcode-detect; sid:4002; rev:1;)
+
+# ── Insecure Protocols ────────────────────────────────────────────────────────
+alert tcp any any -> $HOME_NET 23 (msg:"POLICY Telnet Connection Detected"; \
+  flags:S; classtype:policy-violation; sid:5001; rev:1;)
+
+alert tcp any any -> $HOME_NET 21 (msg:"POLICY FTP Anonymous Login"; \
+  content:"anonymous"; nocase; classtype:policy-violation; sid:5002; rev:1;)

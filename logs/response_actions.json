@@ -1,0 +1,63 @@
+{
+  "blocked_ips": [
+    "192.168.1.18",
+    "203.0.113.42",
+    "192.168.1.13",
+    "45.33.32.156",
+    "10.0.0.99",
+    "198.51.100.77",
+    "172.16.0.200",
+    "185.220.101.5"
+  ],
+  "quarantined_ips": [],
+  "actions": [
+    {
+      "ip": "185.220.101.5",
+      "action": "BLOCKED",
+      "reason": "Threat score 24",
+      "timestamp": "2026-06-10T13:33:45.724930"
+    },
+    {
+      "ip": "203.0.113.42",
+      "action": "BLOCKED",
+      "reason": "CRITICAL alert: Reverse shell / C2 beacon detected",
+      "timestamp": "2026-06-10T13:33:46.237021"
+    },
+    {
+      "ip": "45.33.32.156",
+      "action": "BLOCKED",
+      "reason": "CRITICAL alert: Reverse shell / C2 beacon detected",
+      "timestamp": "2026-06-10T13:33:46.392778"
+    },
+    {
+      "ip": "198.51.100.77",
+      "action": "BLOCKED",
+      "reason": "Threat score 23",
+      "timestamp": "2026-06-10T13:33:47.581918"
+    },
+    {
+      "ip": "172.16.0.200",
+      "action": "BLOCKED",
+      "reason": "CRITICAL alert: Reverse shell / C2 beacon detected",
+      "timestamp": "2026-06-10T13:33:49.197260"
+    },
+    {
+      "ip": "10.0.0.99",
+      "action": "BLOCKED",
+      "reason": "Threat score 20",
+      "timestamp": "2026-06-10T13:33:49.765629"
+    },
+    {
+      "ip": "192.168.1.13",
+      "action": "BLOCKED",
+      "reason": "Threat score 20",
+      "timestamp": "2026-06-10T13:33:54.952318"
+    },
+    {
+      "ip": "192.168.1.18",
+      "action": "BLOCKED",
+      "reason": "Threat score 20",
+      "timestamp": "2026-06-10T13:33:56.548309"
+    }
+  ]
+}

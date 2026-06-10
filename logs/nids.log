@@ -1,0 +1,878 @@
+2026-06-10 13:26:39,566 [INFO] Loaded 15 detection rules from rules/custom.rules
+2026-06-10 13:26:39,569 [INFO] Starting NIDS simulation — 300 packets, 30% attack ratio
+2026-06-10 13:26:39,589 [WARNING] 🟠 [HIGH] DoS | 45.33.32.156:56801 → 192.168.1.1:3389 | Possible SYN flood — bare SYN packet detected | Action: RATE_LIMITED
+2026-06-10 13:26:39,699 [WARNING] 🟡 [MEDIUM] Reconnaissance | 192.168.1.23:37311 → 10.0.0.1:22 | Port scan on well-known service port | Action: LOGGED
+2026-06-10 13:26:39,788 [WARNING] 🟠 [HIGH] DoS | 172.16.0.200:57385 → 192.168.1.100:22 | Possible SYN flood — bare SYN packet detected | Action: RATE_LIMITED
+2026-06-10 13:26:39,806 [WARNING] 🟠 [HIGH] DoS | 172.16.0.200:51527 → 192.168.1.1:3389 | Possible SYN flood — bare SYN packet detected | Action: RATE_LIMITED
+2026-06-10 13:26:39,980 [WARNING] [RESPONSE] BLOCKED 185.220.101.5 — CRITICAL alert: Reverse shell / C2 beacon detected
+2026-06-10 13:26:39,982 [WARNING] 🔴 [CRITICAL] Malware / C2 | 185.220.101.5:44210 → 192.168.1.1:4444 | Reverse shell / C2 beacon detected | Action: BLOCKED
+2026-06-10 13:26:40,046 [WARNING] 🔵 [LOW] Reconnaissance | 192.168.1.26:10338 → 192.168.1.1:0 | ICMP sweep — network host discovery | Action: LOGGED
+2026-06-10 13:26:40,102 [WARNING] 🟡 [MEDIUM] Reconnaissance | 192.168.1.48:17315 → 10.0.0.1:22 | Port scan on well-known service port | Action: LOGGED
+2026-06-10 13:26:40,135 [WARNING] 🟠 [HIGH] DoS | 45.33.32.156:11010 → 192.168.1.1:22 | Possible SYN flood — bare SYN packet detected | Action: RATE_LIMITED
+2026-06-10 13:26:40,180 [WARNING] 🟠 [HIGH] DoS | 192.168.1.14:48681 → 192.168.1.100:25 | Possible SYN flood — bare SYN packet detected | Action: RATE_LIMITED
+2026-06-10 13:26:40,231 [WARNING] 🟡 [MEDIUM] Reconnaissance | 192.168.1.22:24667 → 192.168.1.1:80 | Port scan on well-known service port | Action: LOGGED
+2026-06-10 13:26:40,266 [WARNING] 🟡 [MEDIUM] Reconnaissance | 192.168.1.12:31873 → 10.0.0.1:22 | Port scan on well-known service port | Action: LOGGED
+2026-06-10 13:26:40,305 [WARNING] 🟠 [HIGH] DoS | 203.0.113.42:55367 → 10.0.0.1:80 | Possible SYN flood — bare SYN packet detected | Action: RATE_LIMITED
+2026-06-10 13:26:40,455 [WARNING] 🟠 [HIGH] DoS | 192.168.1.39:13885 → 192.168.1.100:25 | Possible SYN flood — bare SYN packet detected | Action: RATE_LIMITED
+2026-06-10 13:26:40,501 [WARNING] 🟠 [HIGH] DoS | 45.33.32.156:52360 → 192.168.1.1:23 | Possible SYN flood — bare SYN packet detected | Action: RATE_LIMITED
+2026-06-10 13:26:40,545 [WARNING] [RESPONSE] BLOCKED 45.33.32.156 — Threat score 20
+2026-06-10 13:26:40,554 [WARNING] 🟠 [HIGH] DoS | 45.33.32.156:13354 → 192.168.1.100:3389 | Possible SYN flood — bare SYN packet detected | Action: BLOCKED
+2026-06-10 13:26:40,627 [WARNING] 🟠 [HIGH] DoS | 192.168.1.33:4500 → 192.168.1.1:25 | Possible SYN flood — bare SYN packet detected | Action: RATE_LIMITED
+2026-06-10 13:26:40,706 [WARNING] 🟡 [MEDIUM] Reconnaissance | 192.168.1.10:11534 → 192.168.1.1:80 | Port scan on well-known service port | Action: LOGGED
+2026-06-10 13:26:40,765 [WARNING] 🟡 [MEDIUM] Reconnaissance | 198.51.100.77:62703 → 192.168.1.100:80 | Port scan on well-known service port | Action: LOGGED
+2026-06-10 13:26:40,944 [WARNING] 🟠 [HIGH] Data Exfiltration | 172.16.0.200:31602 → 192.168.1.100:53 | Suspicious DNS query — possible tunnelling | Action: RATE_LIMITED
+2026-06-10 13:26:40,985 [WARNING] 🟡 [MEDIUM] Reconnaissance | 192.168.1.49:9656 → 10.0.0.1:443 | Port scan on well-known service port | Action: LOGGED
+2026-06-10 13:26:41,071 [WARNING] 🟡 [MEDIUM] Reconnaissance | 198.51.100.77:58791 → 10.0.0.1:21 | Port scan on well-known service port | Action: LOGGED
+2026-06-10 13:26:41,136 [WARNING] 🔵 [LOW] Reconnaissance | 192.168.1.16:26709 → 192.168.1.1:0 | ICMP sweep — network host discovery | Action: LOGGED
+2026-06-10 13:26:41,192 [WARNING] 🟠 [HIGH] DoS | 192.168.1.38:3586 → 192.168.1.100:25 | Possible SYN flood — bare SYN packet detected | Action: RATE_LIMITED
+2026-06-10 13:26:41,250 [WARNING] 🟡 [MEDIUM] Reconnaissance | 192.168.1.25:21964 → 10.0.0.1:80 | Port scan on well-known service port | Action: LOGGED
+2026-06-10 13:26:41,304 [WARNING] 🟡 [MEDIUM] Reconnaissance | 192.168.1.24:26868 → 192.168.1.1:80 | Port scan on well-known service port | Action: LOGGED
+2026-06-10 13:26:41,416 [WARNING] 🟡 [MEDIUM] Reconnaissance | 192.168.1.28:45964 → 10.0.0.1:80 | Port scan on well-known service port | Action: LOGGED
+2026-06-10 13:26:41,435 [WARNING] 🟡 [MEDIUM] Reconnaissance | 192.168.1.37:34976 → 192.168.1.1:443 | Port scan on well-known service port | Action: LOGGED
+2026-06-10 13:26:41,531 [WARNING] 🟡 [MEDIUM] Reconnaissance | 192.168.1.22:4792 → 192.168.1.1:443 | Port scan on well-known service port | Action: LOGGED
+2026-06-10 13:26:41,659 [WARNING] 🔵 [LOW] Reconnaissance | 192.168.1.16:59978 → 192.168.1.100:0 | ICMP sweep — network host discovery | Action: LOGGED
+2026-06-10 13:26:41,704 [WARNING] 🔵 [LOW] Reconnaissance | 192.168.1.17:29569 → 192.168.1.1:0 | ICMP sweep — network host discovery | Action: LOGGED
+2026-06-10 13:26:41,744 [WARNING] 🟡 [MEDIUM] Reconnaissance | 10.0.0.99:19753 → 192.168.1.100:443 | Port scan on well-known service port | Action: LOGGED
+2026-06-10 13:26:41,764 [WARNING] 🟡 [MEDIUM] Reconnaissance | 192.168.1.17:39338 → 10.0.0.1:443 | Port scan on well-known service port | Action: LOGGED
+2026-06-10 13:26:41,868 [WARNING] 🔵 [LOW] Reconnaissance | 192.168.1.46:28478 → 192.168.1.100:0 | ICMP sweep — network host discovery | Action: LOGGED
+2026-06-10 13:26:41,919 [WARNING] 🔵 [LOW] Reconnaissance | 192.168.1.45:48237 → 10.0.0.1:0 | ICMP sweep — network host discovery | Action: LOGGED
+2026-06-10 13:26:41,982 [WARNING] 🟡 [MEDIUM] Reconnaissance | 192.168.1.48:3516 → 10.0.0.1:22 | Port scan on well-known service port | Action: LOGGED
+2026-06-10 13:26:42,010 [WARNING] 🟡 [MEDIUM] Reconnaissance | 192.168.1.24:7129 → 192.168.1.1:22 | Port scan on well-known service port | Action: LOGGED
+2026-06-10 13:26:42,081 [WARNING] 🟠 [HIGH] DoS | 198.51.100.77:17741 → 192.168.1.1:22 | Possible SYN flood — bare SYN packet detected | Action: RATE_LIMITED
+2026-06-10 13:26:42,147 [WARNING] 🟡 [MEDIUM] Reconnaissance | 192.168.1.36:5221 → 192.168.1.1:22 | Port scan on well-known service port | Action: LOGGED
+2026-06-10 13:26:42,203 [WARNING] 🟡 [MEDIUM] Reconnaissance | 192.168.1.43:61928 → 192.168.1.1:22 | Port scan on well-known service port | Action: LOGGED
+2026-06-10 13:26:42,250 [WARNING] 🟡 [MEDIUM] Reconnaissance | 192.168.1.22:47649 → 192.168.1.100:22 | Port scan on well-known service port | Action: LOGGED
+2026-06-10 13:26:42,272 [WARNING] 🔵 [LOW] Reconnaissance | 192.168.1.49:3072 → 10.0.0.1:0 | ICMP sweep — network host discovery | Action: LOGGED
+2026-06-10 13:26:42,348 [WARNING] 🟡 [MEDIUM] Reconnaissance | 192.168.1.22:59764 → 10.0.0.1:80 | Port scan on well-known service port | Action: LOGGED
+2026-06-10 13:26:42,398 [WARNING] 🟠 [HIGH] DoS | 192.168.1.32:1076 → 192.168.1.100:25 | Possible SYN flood — bare SYN packet detected | Action: RATE_LIMITED
+2026-06-10 13:26:42,569 [WARNING] 🟠 [HIGH] DoS | 192.168.1.33:25927 → 192.168.1.100:25 | Possible SYN flood — bare SYN packet detected | Action: RATE_LIMITED
+2026-06-10 13:26:42,597 [WARNING] 🔵 [LOW] Reconnaissance | 192.168.1.19:33600 → 192.168.1.100:0 | ICMP sweep — network host discovery | Action: LOGGED
+2026-06-10 13:26:42,648 [WARNING] 🟠 [HIGH] DoS | 192.168.1.40:27805 → 10.0.0.1:25 | Possible SYN flood — bare SYN packet detected | Action: RATE_LIMITED
+2026-06-10 13:26:42,700 [WARNING] 🟡 [MEDIUM] Reconnaissance | 192.168.1.29:12889 → 10.0.0.1:443 | Port scan on well-known service port | Action: LOGGED
+2026-06-10 13:26:42,772 [WARNING] 🟠 [HIGH] DoS | 192.168.1.20:32747 → 192.168.1.1:25 | Possible SYN flood — bare SYN packet detected | Action: RATE_LIMITED
+2026-06-10 13:26:42,915 [WARNING] 🟡 [MEDIUM] Reconnaissance | 192.168.1.47:33162 → 192.168.1.100:443 | Port scan on well-known service port | Action: LOGGED
+2026-06-10 13:26:43,137 [WARNING] 🟠 [HIGH] DoS | 192.168.1.27:14757 → 192.168.1.100:25 | Possible SYN flood — bare SYN packet detected | Action: RATE_LIMITED
+2026-06-10 13:26:43,158 [WARNING] 🟡 [MEDIUM] Reconnaissance | 192.168.1.21:54696 → 10.0.0.1:443 | Port scan on well-known service port | Action: LOGGED
+2026-06-10 13:26:43,181 [WARNING] 🔵 [LOW] Reconnaissance | 192.168.1.35:19549 → 192.168.1.1:0 | ICMP sweep — network host discovery | Action: LOGGED
+2026-06-10 13:26:43,224 [WARNING] 🔵 [LOW] Reconnaissance | 192.168.1.40:15823 → 192.168.1.100:0 | ICMP sweep — network host discovery | Action: LOGGED
+2026-06-10 13:26:43,261 [WARNING] 🔵 [LOW] Reconnaissance | 192.168.1.21:21333 → 10.0.0.1:0 | ICMP sweep — network host discovery | Action: LOGGED
+2026-06-10 13:26:43,294 [WARNING] 🔵 [LOW] Reconnaissance | 10.0.0.99:59574 → 192.168.1.100:0 | ICMP sweep — network host discovery | Action: LOGGED
+2026-06-10 13:26:43,371 [WARNING] 🟠 [HIGH] DoS | 203.0.113.42:56200 → 192.168.1.1:3389 | Possible SYN flood — bare SYN packet detected | Action: RATE_LIMITED
+2026-06-10 13:26:43,395 [WARNING] 🟠 [HIGH] DoS | 198.51.100.77:52521 → 192.168.1.100:23 | Possible SYN flood — bare SYN packet detected | Action: RATE_LIMITED
+2026-06-10 13:26:43,453 [WARNING] 🔵 [LOW] Reconnaissance | 192.168.1.12:28267 → 10.0.0.1:0 | ICMP sweep — network host discovery | Action: LOGGED
+2026-06-10 13:26:43,539 [WARNING] 🟡 [MEDIUM] Reconnaissance | 192.168.1.15:42113 → 10.0.0.1:22 | Port scan on well-known service port | Action: LOGGED
+2026-06-10 13:26:43,572 [WARNING] 🔵 [LOW] Reconnaissance | 192.168.1.31:7823 → 192.168.1.1:0 | ICMP sweep — network host discovery | Action: LOGGED
+2026-06-10 13:26:43,672 [WARNING] 🟡 [MEDIUM] Reconnaissance | 10.0.0.99:34357 → 192.168.1.100:8080 | Port scan on well-known service port | Action: LOGGED
+2026-06-10 13:26:43,736 [WARNING] [RESPONSE] BLOCKED 10.0.0.99 — CRITICAL alert: Reverse shell / C2 beacon detected
+2026-06-10 13:26:43,738 [WARNING] 🔴 [CRITICAL] Malware / C2 | 10.0.0.99:19046 → 10.0.0.1:4444 | Reverse shell / C2 beacon detected | Action: BLOCKED
+2026-06-10 13:26:43,781 [WARNING] 🟡 [MEDIUM] Reconnaissance | 192.168.1.23:32170 → 192.168.1.100:80 | Port scan on well-known service port | Action: LOGGED
+2026-06-10 13:26:43,826 [WARNING] 🔵 [LOW] Reconnaissance | 192.168.1.33:25486 → 192.168.1.1:0 | ICMP sweep — network host discovery | Action: LOGGED
+2026-06-10 13:26:43,956 [WARNING] 🟠 [HIGH] DoS | 192.168.1.12:31548 → 192.168.1.1:25 | Possible SYN flood — bare SYN packet detected | Action: RATE_LIMITED
+2026-06-10 13:26:44,097 [WARNING] 🟠 [HIGH] DoS | 192.168.1.37:4186 → 192.168.1.1:25 | Possible SYN flood — bare SYN packet detected | Action: RATE_LIMITED
+2026-06-10 13:26:44,180 [WARNING] 🟡 [MEDIUM] Reconnaissance | 192.168.1.19:45687 → 192.168.1.100:22 | Port scan on well-known service port | Action: LOGGED
+2026-06-10 13:26:44,305 [WARNING] 🟡 [MEDIUM] Reconnaissance | 192.168.1.35:14713 → 192.168.1.1:22 | Port scan on well-known service port | Action: LOGGED
+2026-06-10 13:26:44,393 [WARNING] 🟠 [HIGH] DoS | 192.168.1.41:13518 → 10.0.0.1:25 | Possible SYN flood — bare SYN packet detected | Action: RATE_LIMITED
+2026-06-10 13:26:44,420 [WARNING] 🟡 [MEDIUM] Reconnaissance | 192.168.1.22:34418 → 192.168.1.1:443 | Port scan on well-known service port | Action: LOGGED
+2026-06-10 13:26:44,458 [WARNING] 🔵 [LOW] Reconnaissance | 192.168.1.44:50307 → 10.0.0.1:0 | ICMP sweep — network host discovery | Action: LOGGED
+2026-06-10 13:26:44,499 [WARNING] 🔵 [LOW] Reconnaissance | 192.168.1.17:27304 → 10.0.0.1:0 | ICMP sweep — network host discovery | Action: LOGGED
+2026-06-10 13:26:44,546 [WARNING] 🔵 [LOW] Reconnaissance | 192.168.1.48:16162 → 192.168.1.100:0 | ICMP sweep — network host discovery | Action: LOGGED
+2026-06-10 13:26:44,579 [WARNING] [RESPONSE] BLOCKED 198.51.100.77 — Threat score 21
+2026-06-10 13:26:44,582 [WARNING] 🟠 [HIGH] DoS | 198.51.100.77:18684 → 192.168.1.1:3389 | Possible SYN flood — bare SYN packet detected | Action: BLOCKED
+2026-06-10 13:26:44,724 [WARNING] 🔵 [LOW] Reconnaissance | 192.168.1.39:8668 → 192.168.1.1:0 | ICMP sweep — network host discovery | Action: LOGGED
+2026-06-10 13:26:44,824 [WARNING] 🟡 [MEDIUM] Reconnaissance | 172.16.0.200:14276 → 10.0.0.1:21 | Port scan on well-known service port | Action: LOGGED
+2026-06-10 13:26:44,879 [WARNING] 🔵 [LOW] Reconnaissance | 192.168.1.13:48972 → 192.168.1.100:0 | ICMP sweep — network host discovery | Action: LOGGED
+2026-06-10 13:26:44,911 [WARNING] 🔵 [LOW] Reconnaissance | 192.168.1.47:20937 → 192.168.1.1:0 | ICMP sweep — network host discovery | Action: LOGGED
+2026-06-10 13:26:44,947 [WARNING] 🔵 [LOW] Reconnaissance | 192.168.1.12:22488 → 192.168.1.100:0 | ICMP sweep — network host discovery | Action: LOGGED
+2026-06-10 13:26:45,037 [WARNING] 🟡 [MEDIUM] Reconnaissance | 192.168.1.43:45613 → 10.0.0.1:80 | Port scan on well-known service port | Action: LOGGED
+2026-06-10 13:26:45,062 [WARNING] [RESPONSE] BLOCKED 172.16.0.200 — Threat score 21
+2026-06-10 13:26:45,067 [WARNING] 🟡 [MEDIUM] Reconnaissance | 172.16.0.200:13309 → 192.168.1.100:8080 | Port scan on well-known service port | Action: BLOCKED
+2026-06-10 13:26:45,121 [WARNING] 🟠 [HIGH] DoS | 192.168.1.13:62001 → 192.168.1.1:25 | Possible SYN flood — bare SYN packet detected | Action: RATE_LIMITED
+2026-06-10 13:26:45,160 [WARNING] 🟠 [HIGH] DoS | 192.168.1.13:47332 → 192.168.1.1:25 | Possible SYN flood — bare SYN packet detected | Action: RATE_LIMITED
+2026-06-10 13:26:45,184 [WARNING] 🟡 [MEDIUM] Reconnaissance | 203.0.113.42:58647 → 192.168.1.1:443 | Port scan on well-known service port | Action: LOGGED
+2026-06-10 13:26:45,411 [WARNING] 🟡 [MEDIUM] Reconnaissance | 192.168.1.15:34565 → 10.0.0.1:80 | Port scan on well-known service port | Action: LOGGED
+2026-06-10 13:26:45,485 [WARNING] 🟠 [HIGH] DoS | 192.168.1.32:43628 → 10.0.0.1:25 | Possible SYN flood — bare SYN packet detected | Action: RATE_LIMITED
+2026-06-10 13:26:45,550 [WARNING] 🟡 [MEDIUM] Reconnaissance | 192.168.1.49:1041 → 10.0.0.1:80 | Port scan on well-known service port | Action: LOGGED
+2026-06-10 13:26:45,622 [WARNING] 🟡 [MEDIUM] Reconnaissance | 192.168.1.31:14081 → 10.0.0.1:22 | Port scan on well-known service port | Action: LOGGED
+2026-06-10 13:26:45,682 [WARNING] 🟠 [HIGH] DoS | 203.0.113.42:46100 → 192.168.1.1:3306 | Possible SYN flood — bare SYN packet detected | Action: RATE_LIMITED
+2026-06-10 13:26:45,805 [WARNING] 🟡 [MEDIUM] Reconnaissance | 192.168.1.29:24435 → 192.168.1.100:443 | Port scan on well-known service port | Action: LOGGED
+2026-06-10 13:26:45,880 [WARNING] 🟡 [MEDIUM] Reconnaissance | 192.168.1.24:38447 → 10.0.0.1:80 | Port scan on well-known service port | Action: LOGGED
+2026-06-10 13:26:45,900 [WARNING] 🟡 [MEDIUM] Reconnaissance | 192.168.1.33:5169 → 10.0.0.1:443 | Port scan on well-known service port | Action: LOGGED
+2026-06-10 13:26:46,020 [WARNING] 🟡 [MEDIUM] Reconnaissance | 192.168.1.10:22082 → 10.0.0.1:443 | Port scan on well-known service port | Action: LOGGED
+2026-06-10 13:26:46,150 [WARNING] 🟠 [HIGH] DoS | 192.168.1.36:18740 → 192.168.1.1:25 | Possible SYN flood — bare SYN packet detected | Action: RATE_LIMITED
+2026-06-10 13:26:46,185 [WARNING] 🟡 [MEDIUM] Reconnaissance | 192.168.1.14:9588 → 192.168.1.100:80 | Port scan on well-known service port | Action: LOGGED
+2026-06-10 13:26:46,334 [WARNING] 🔵 [LOW] Reconnaissance | 192.168.1.28:10306 → 192.168.1.100:0 | ICMP sweep — network host discovery | Action: LOGGED
+2026-06-10 13:26:46,451 [WARNING] 🟠 [HIGH] DoS | 192.168.1.34:49441 → 10.0.0.1:25 | Possible SYN flood — bare SYN packet detected | Action: RATE_LIMITED
+2026-06-10 13:26:46,666 [WARNING] 🔵 [LOW] Reconnaissance | 192.168.1.14:33340 → 10.0.0.1:0 | ICMP sweep — network host discovery | Action: LOGGED
+2026-06-10 13:26:46,719 [WARNING] 🟡 [MEDIUM] Reconnaissance | 192.168.1.23:36339 → 192.168.1.100:22 | Port scan on well-known service port | Action: LOGGED
+2026-06-10 13:26:46,869 [WARNING] 🟡 [MEDIUM] Reconnaissance | 192.168.1.34:52738 → 192.168.1.1:22 | Port scan on well-known service port | Action: LOGGED
+2026-06-10 13:26:47,001 [WARNING] 🟡 [MEDIUM] Reconnaissance | 192.168.1.41:52746 → 10.0.0.1:80 | Port scan on well-known service port | Action: LOGGED
+2026-06-10 13:26:47,039 [WARNING] 🟡 [MEDIUM] Reconnaissance | 192.168.1.47:33102 → 10.0.0.1:443 | Port scan on well-known service port | Action: LOGGED
+2026-06-10 13:26:47,137 [WARNING] 🔵 [LOW] Reconnaissance | 192.168.1.25:51204 → 10.0.0.1:0 | ICMP sweep — network host discovery | Action: LOGGED
+2026-06-10 13:26:47,172 [WARNING] [RESPONSE] BLOCKED 203.0.113.42 — Threat score 23
+2026-06-10 13:26:47,173 [WARNING] 🟠 [HIGH] DoS | 203.0.113.42:36506 → 10.0.0.1:3306 | Possible SYN flood — bare SYN packet detected | Action: BLOCKED
+2026-06-10 13:26:47,497 [WARNING] 🔵 [LOW] Reconnaissance | 192.168.1.33:60203 → 10.0.0.1:0 | ICMP sweep — network host discovery | Action: LOGGED
+2026-06-10 13:26:47,563 [WARNING] 🟠 [HIGH] DoS | 192.168.1.45:50593 → 192.168.1.100:25 | Possible SYN flood — bare SYN packet detected | Action: RATE_LIMITED
+2026-06-10 13:26:47,619 [WARNING] 🟡 [MEDIUM] Reconnaissance | 192.168.1.35:28918 → 10.0.0.1:443 | Port scan on well-known service port | Action: LOGGED
+2026-06-10 13:26:47,815 [WARNING] 🟡 [MEDIUM] Reconnaissance | 192.168.1.20:43164 → 192.168.1.100:22 | Port scan on well-known service port | Action: LOGGED
+2026-06-10 13:26:47,863 [WARNING] 🟠 [HIGH] DoS | 192.168.1.35:57256 → 10.0.0.1:25 | Possible SYN flood — bare SYN packet detected | Action: RATE_LIMITED
+2026-06-10 13:26:47,916 [WARNING] 🔵 [LOW] Reconnaissance | 192.168.1.34:35326 → 192.168.1.1:0 | ICMP sweep — network host discovery | Action: LOGGED
+2026-06-10 13:26:48,052 [WARNING] 🟡 [MEDIUM] Reconnaissance | 192.168.1.27:1950 → 192.168.1.100:22 | Port scan on well-known service port | Action: LOGGED
+2026-06-10 13:26:48,084 [WARNING] 🔵 [LOW] Reconnaissance | 192.168.1.41:57227 → 192.168.1.1:0 | ICMP sweep — network host discovery | Action: LOGGED
+2026-06-10 13:26:48,131 [WARNING] 🔵 [LOW] Reconnaissance | 192.168.1.43:38556 → 192.168.1.1:0 | ICMP sweep — network host discovery | Action: LOGGED
+2026-06-10 13:26:48,333 [WARNING] 🟡 [MEDIUM] Reconnaissance | 192.168.1.43:51817 → 192.168.1.1:22 | Port scan on well-known service port | Action: LOGGED
+2026-06-10 13:26:48,362 [WARNING] 🟠 [HIGH] DoS | 192.168.1.42:11927 → 10.0.0.1:25 | Possible SYN flood — bare SYN packet detected | Action: RATE_LIMITED
+2026-06-10 13:26:48,381 [WARNING] 🔵 [LOW] Reconnaissance | 192.168.1.40:5218 → 192.168.1.100:0 | ICMP sweep — network host discovery | Action: LOGGED
+2026-06-10 13:26:48,519 [WARNING] 🟡 [MEDIUM] Reconnaissance | 192.168.1.26:15321 → 10.0.0.1:443 | Port scan on well-known service port | Action: LOGGED
+2026-06-10 13:26:48,572 [WARNING] 🟡 [MEDIUM] Reconnaissance | 192.168.1.11:30753 → 10.0.0.1:22 | Port scan on well-known service port | Action: LOGGED
+2026-06-10 13:26:48,605 [WARNING] 🔵 [LOW] Reconnaissance | 192.168.1.14:14293 → 192.168.1.1:0 | ICMP sweep — network host discovery | Action: LOGGED
+2026-06-10 13:26:48,697 [WARNING] 🟡 [MEDIUM] Reconnaissance | 192.168.1.18:1487 → 10.0.0.1:443 | Port scan on well-known service port | Action: LOGGED
+2026-06-10 13:26:48,871 [WARNING] 🟡 [MEDIUM] Reconnaissance | 192.168.1.40:6554 → 192.168.1.1:443 | Port scan on well-known service port | Action: LOGGED
+2026-06-10 13:26:48,886 [WARNING] 🟡 [MEDIUM] Reconnaissance | 192.168.1.22:14255 → 10.0.0.1:80 | Port scan on well-known service port | Action: LOGGED
+2026-06-10 13:26:48,906 [WARNING] 🟡 [MEDIUM] Reconnaissance | 192.168.1.24:23535 → 10.0.0.1:22 | Port scan on well-known service port | Action: LOGGED
+2026-06-10 13:26:49,265 [WARNING] 🔵 [LOW] Reconnaissance | 192.168.1.22:6867 → 10.0.0.1:0 | ICMP sweep — network host discovery | Action: LOGGED
+2026-06-10 13:26:49,311 [WARNING] 🟠 [HIGH] DoS | 192.168.1.36:63216 → 192.168.1.100:25 | Possible SYN flood — bare SYN packet detected | Action: RATE_LIMITED
+2026-06-10 13:26:49,506 [WARNING] 🟡 [MEDIUM] Reconnaissance | 192.168.1.20:15600 → 192.168.1.1:80 | Port scan on well-known service port | Action: LOGGED
+2026-06-10 13:26:49,808 [WARNING] 🟠 [HIGH] DoS | 192.168.1.38:58558 → 192.168.1.1:25 | Possible SYN flood — bare SYN packet detected | Action: RATE_LIMITED
+2026-06-10 13:26:49,877 [WARNING] 🔵 [LOW] Reconnaissance | 192.168.1.44:33468 → 192.168.1.100:0 | ICMP sweep — network host discovery | Action: LOGGED
+2026-06-10 13:26:49,930 [WARNING] 🟠 [HIGH] DoS | 192.168.1.47:59859 → 192.168.1.1:25 | Possible SYN flood — bare SYN packet detected | Action: RATE_LIMITED
+2026-06-10 13:26:50,063 [WARNING] 🟠 [HIGH] DoS | 192.168.1.14:19524 → 192.168.1.1:25 | Possible SYN flood — bare SYN packet detected | Action: RATE_LIMITED
+2026-06-10 13:26:50,155 [WARNING] 🟡 [MEDIUM] Reconnaissance | 192.168.1.25:50349 → 192.168.1.100:443 | Port scan on well-known service port | Action: LOGGED
+2026-06-10 13:26:50,205 [WARNING] 🟡 [MEDIUM] Reconnaissance | 192.168.1.40:64228 → 192.168.1.1:443 | Port scan on well-known service port | Action: LOGGED
+2026-06-10 13:26:50,263 [WARNING] 🟡 [MEDIUM] Reconnaissance | 192.168.1.19:44860 → 192.168.1.100:22 | Port scan on well-known service port | Action: LOGGED
+2026-06-10 13:26:50,355 [WARNING] 🔵 [LOW] Reconnaissance | 192.168.1.17:19564 → 10.0.0.1:0 | ICMP sweep — network host discovery | Action: LOGGED
+2026-06-10 13:26:50,413 [WARNING] 🟠 [HIGH] DoS | 192.168.1.47:15566 → 192.168.1.1:25 | Possible SYN flood — bare SYN packet detected | Action: RATE_LIMITED
+2026-06-10 13:26:50,516 [WARNING] 🟡 [MEDIUM] Reconnaissance | 192.168.1.48:44527 → 192.168.1.100:443 | Port scan on well-known service port | Action: LOGGED
+2026-06-10 13:26:50,564 [WARNING] 🟡 [MEDIUM] Reconnaissance | 192.168.1.39:38648 → 10.0.0.1:80 | Port scan on well-known service port | Action: LOGGED
+2026-06-10 13:26:50,647 [WARNING] 🔵 [LOW] Reconnaissance | 192.168.1.29:34969 → 192.168.1.100:0 | ICMP sweep — network host discovery | Action: LOGGED
+2026-06-10 13:26:50,713 [WARNING] 🟠 [HIGH] DoS | 192.168.1.29:57672 → 192.168.1.100:25 | Possible SYN flood — bare SYN packet detected | Action: RATE_LIMITED
+2026-06-10 13:26:50,809 [WARNING] 🟡 [MEDIUM] Reconnaissance | 192.168.1.19:55437 → 192.168.1.100:22 | Port scan on well-known service port | Action: LOGGED
+2026-06-10 13:26:50,888 [WARNING] 🟡 [MEDIUM] Reconnaissance | 192.168.1.13:19650 → 10.0.0.1:443 | Port scan on well-known service port | Action: LOGGED
+2026-06-10 13:26:51,057 [WARNING] 🟠 [HIGH] DoS | 192.168.1.48:38850 → 192.168.1.100:25 | Possible SYN flood — bare SYN packet detected | Action: RATE_LIMITED
+2026-06-10 13:26:51,192 [WARNING] 🔵 [LOW] Reconnaissance | 192.168.1.35:20863 → 10.0.0.1:0 | ICMP sweep — network host discovery | Action: LOGGED
+2026-06-10 13:26:51,222 [WARNING] 🟡 [MEDIUM] Reconnaissance | 192.168.1.17:25542 → 192.168.1.1:80 | Port scan on well-known service port | Action: LOGGED
+2026-06-10 13:26:51,495 [WARNING] 🟡 [MEDIUM] Reconnaissance | 192.168.1.33:30186 → 192.168.1.1:80 | Port scan on well-known service port | Action: LOGGED
+2026-06-10 13:26:51,591 [WARNING] 🟠 [HIGH] DoS | 192.168.1.23:32492 → 192.168.1.100:25 | Possible SYN flood — bare SYN packet detected | Action: RATE_LIMITED
+2026-06-10 13:26:51,668 [WARNING] [RESPONSE] BLOCKED 192.168.1.47 — Threat score 20
+2026-06-10 13:26:51,671 [WARNING] 🟡 [MEDIUM] Reconnaissance | 192.168.1.47:15537 → 192.168.1.1:22 | Port scan on well-known service port | Action: BLOCKED
+2026-06-10 13:26:51,703 [WARNING] 🟡 [MEDIUM] Reconnaissance | 192.168.1.49:43533 → 192.168.1.100:443 | Port scan on well-known service port | Action: LOGGED
+2026-06-10 13:26:51,936 [WARNING] 🟡 [MEDIUM] Reconnaissance | 192.168.1.20:3416 → 10.0.0.1:80 | Port scan on well-known service port | Action: LOGGED
+2026-06-10 13:26:51,989 [WARNING] 🟡 [MEDIUM] Reconnaissance | 192.168.1.11:38511 → 10.0.0.1:80 | Port scan on well-known service port | Action: LOGGED
+2026-06-10 13:26:52,054 [WARNING] 🟠 [HIGH] DoS | 192.168.1.41:12093 → 192.168.1.1:25 | Possible SYN flood — bare SYN packet detected | Action: RATE_LIMITED
+2026-06-10 13:26:52,285 [INFO] ============================================================
+2026-06-10 13:26:52,287 [INFO] NIDS SESSION COMPLETE
+2026-06-10 13:26:52,293 [INFO]   Packets inspected : 300
+2026-06-10 13:26:52,307 [INFO]   Clean packets     : 84
+2026-06-10 13:26:52,308 [INFO]   Malicious packets : 151
+2026-06-10 13:26:52,312 [INFO]   Total alerts      : 151
+2026-06-10 13:26:52,336 [INFO]   Blocked IPs       : 7
+2026-06-10 13:26:52,343 [INFO]   Quarantined IPs   : 0
+2026-06-10 13:26:52,351 [INFO]   Top Threat IPs:
+2026-06-10 13:26:52,357 [INFO]     203.0.113.42 — score 23
+2026-06-10 13:26:52,368 [INFO]     172.16.0.200 — score 21
+2026-06-10 13:26:52,372 [INFO]     198.51.100.77 — score 21
+2026-06-10 13:26:52,379 [INFO]     45.33.32.156 — score 20
+2026-06-10 13:26:52,385 [INFO]     192.168.1.47 — score 20
+2026-06-10 13:26:52,390 [INFO] ============================================================
+2026-06-10 13:26:52,398 [INFO] Reports saved to reports/session_report.json
+2026-06-10 13:29:22,266 [INFO] Loaded 15 detection rules from rules/custom.rules
+2026-06-10 13:29:22,281 [INFO] Starting NIDS simulation — 300 packets, 30% attack ratio
+2026-06-10 13:29:22,288 [WARNING] 🟠 [HIGH] DoS | 198.51.100.77:24480 → 10.0.0.1:22 | Possible SYN flood — bare SYN packet detected | Action: RATE_LIMITED
+2026-06-10 13:29:22,499 [WARNING] 🟠 [HIGH] DoS | 192.168.1.45:65471 → 192.168.1.1:25 | Possible SYN flood — bare SYN packet detected | Action: RATE_LIMITED
+2026-06-10 13:29:22,579 [WARNING] 🟡 [MEDIUM] Reconnaissance | 10.0.0.99:32921 → 192.168.1.100:443 | Port scan on well-known service port | Action: LOGGED
+2026-06-10 13:29:22,633 [WARNING] 🟡 [MEDIUM] Reconnaissance | 192.168.1.44:10959 → 192.168.1.1:22 | Port scan on well-known service port | Action: LOGGED
+2026-06-10 13:29:22,677 [WARNING] 🟠 [HIGH] DoS | 45.33.32.156:34357 → 192.168.1.1:3306 | Possible SYN flood — bare SYN packet detected | Action: RATE_LIMITED
+2026-06-10 13:29:22,745 [WARNING] [RESPONSE] BLOCKED 203.0.113.42 — CRITICAL alert: Reverse shell / C2 beacon detected
+2026-06-10 13:29:22,748 [WARNING] 🔴 [CRITICAL] Malware / C2 | 203.0.113.42:49969 → 192.168.1.1:4444 | Reverse shell / C2 beacon detected | Action: BLOCKED
+2026-06-10 13:29:22,812 [WARNING] 🟡 [MEDIUM] Reconnaissance | 192.168.1.11:57517 → 192.168.1.1:80 | Port scan on well-known service port | Action: LOGGED
+2026-06-10 13:29:22,840 [WARNING] 🟡 [MEDIUM] Reconnaissance | 192.168.1.44:48251 → 192.168.1.100:443 | Port scan on well-known service port | Action: LOGGED
+2026-06-10 13:29:22,893 [WARNING] 🟠 [HIGH] DoS | 45.33.32.156:5588 → 192.168.1.1:23 | Possible SYN flood — bare SYN packet detected | Action: RATE_LIMITED
+2026-06-10 13:29:22,949 [WARNING] 🟠 [HIGH] DoS | 185.220.101.5:52625 → 192.168.1.1:23 | Possible SYN flood — bare SYN packet detected | Action: RATE_LIMITED
+2026-06-10 13:29:23,016 [WARNING] 🟡 [MEDIUM] Reconnaissance | 192.168.1.18:37539 → 192.168.1.1:80 | Port scan on well-known service port | Action: LOGGED
+2026-06-10 13:29:23,058 [WARNING] 🟡 [MEDIUM] Reconnaissance | 192.168.1.18:45813 → 192.168.1.100:443 | Port scan on well-known service port | Action: LOGGED
+2026-06-10 13:29:23,112 [WARNING] 🟡 [MEDIUM] Reconnaissance | 192.168.1.32:30453 → 192.168.1.1:80 | Port scan on well-known service port | Action: LOGGED
+2026-06-10 13:29:23,136 [WARNING] 🟡 [MEDIUM] Reconnaissance | 172.16.0.200:30782 → 192.168.1.1:8080 | Port scan on well-known service port | Action: LOGGED
+2026-06-10 13:29:23,182 [WARNING] [RESPONSE] BLOCKED 172.16.0.200 — CRITICAL alert: Reverse shell / C2 beacon detected
+2026-06-10 13:29:23,184 [WARNING] 🔴 [CRITICAL] Malware / C2 | 172.16.0.200:22574 → 192.168.1.1:4444 | Reverse shell / C2 beacon detected | Action: BLOCKED
+2026-06-10 13:29:23,288 [WARNING] 🔵 [LOW] Reconnaissance | 192.168.1.49:41332 → 192.168.1.100:0 | ICMP sweep — network host discovery | Action: LOGGED
+2026-06-10 13:29:23,348 [WARNING] 🟠 [HIGH] Data Exfiltration | 45.33.32.156:28994 → 192.168.1.1:53 | Suspicious DNS query — possible tunnelling | Action: RATE_LIMITED
+2026-06-10 13:29:23,512 [WARNING] [RESPONSE] BLOCKED 45.33.32.156 — Threat score 20
+2026-06-10 13:29:23,514 [WARNING] 🟠 [HIGH] DoS | 45.33.32.156:39418 → 192.168.1.100:80 | Possible SYN flood — bare SYN packet detected | Action: BLOCKED
+2026-06-10 13:29:23,592 [WARNING] 🔵 [LOW] Reconnaissance | 192.168.1.16:39695 → 192.168.1.100:0 | ICMP sweep — network host discovery | Action: LOGGED
+2026-06-10 13:29:23,849 [WARNING] 🟡 [MEDIUM] Reconnaissance | 192.168.1.21:16655 → 192.168.1.100:80 | Port scan on well-known service port | Action: LOGGED
+2026-06-10 13:29:23,924 [WARNING] 🟡 [MEDIUM] Reconnaissance | 192.168.1.28:16189 → 192.168.1.1:22 | Port scan on well-known service port | Action: LOGGED
+2026-06-10 13:29:24,164 [WARNING] [RESPONSE] BLOCKED 10.0.0.99 — CRITICAL alert: Reverse shell / C2 beacon detected
+2026-06-10 13:29:24,166 [WARNING] 🔴 [CRITICAL] Malware / C2 | 10.0.0.99:11407 → 10.0.0.1:4444 | Reverse shell / C2 beacon detected | Action: BLOCKED
+2026-06-10 13:29:24,391 [WARNING] 🟡 [MEDIUM] Reconnaissance | 192.168.1.39:11683 → 192.168.1.100:443 | Port scan on well-known service port | Action: LOGGED
+2026-06-10 13:29:24,623 [WARNING] 🟡 [MEDIUM] Reconnaissance | 192.168.1.41:22192 → 192.168.1.100:443 | Port scan on well-known service port | Action: LOGGED
+2026-06-10 13:29:24,675 [WARNING] 🟡 [MEDIUM] Reconnaissance | 192.168.1.29:30652 → 10.0.0.1:80 | Port scan on well-known service port | Action: LOGGED
+2026-06-10 13:29:24,727 [WARNING] 🔵 [LOW] Reconnaissance | 192.168.1.26:34626 → 192.168.1.100:0 | ICMP sweep — network host discovery | Action: LOGGED
+2026-06-10 13:29:24,775 [WARNING] 🟡 [MEDIUM] Reconnaissance | 192.168.1.24:25301 → 10.0.0.1:22 | Port scan on well-known service port | Action: LOGGED
+2026-06-10 13:29:24,819 [WARNING] 🔵 [LOW] Reconnaissance | 192.168.1.41:40171 → 192.168.1.1:0 | ICMP sweep — network host discovery | Action: LOGGED
+2026-06-10 13:29:24,883 [WARNING] 🔵 [LOW] Reconnaissance | 192.168.1.32:43009 → 192.168.1.100:0 | ICMP sweep — network host discovery | Action: LOGGED
+2026-06-10 13:29:25,044 [WARNING] 🟠 [HIGH] DoS | 192.168.1.17:38710 → 10.0.0.1:25 | Possible SYN flood — bare SYN packet detected | Action: RATE_LIMITED
+2026-06-10 13:29:25,088 [WARNING] 🔵 [LOW] Reconnaissance | 192.168.1.12:31836 → 192.168.1.1:0 | ICMP sweep — network host discovery | Action: LOGGED
+2026-06-10 13:29:25,133 [WARNING] 🟠 [HIGH] DoS | 192.168.1.49:6396 → 192.168.1.100:25 | Possible SYN flood — bare SYN packet detected | Action: RATE_LIMITED
+2026-06-10 13:29:25,200 [WARNING] 🟡 [MEDIUM] Reconnaissance | 185.220.101.5:51314 → 10.0.0.1:80 | Port scan on well-known service port | Action: LOGGED
+2026-06-10 13:29:25,262 [WARNING] 🔵 [LOW] Reconnaissance | 192.168.1.14:44734 → 10.0.0.1:0 | ICMP sweep — network host discovery | Action: LOGGED
+2026-06-10 13:29:25,319 [WARNING] 🟡 [MEDIUM] Reconnaissance | 192.168.1.41:33988 → 10.0.0.1:443 | Port scan on well-known service port | Action: LOGGED
+2026-06-10 13:29:25,366 [WARNING] [RESPONSE] BLOCKED 198.51.100.77 — CRITICAL alert: Reverse shell / C2 beacon detected
+2026-06-10 13:29:25,367 [WARNING] 🔴 [CRITICAL] Malware / C2 | 198.51.100.77:40014 → 192.168.1.100:4444 | Reverse shell / C2 beacon detected | Action: BLOCKED
+2026-06-10 13:29:25,432 [WARNING] 🟡 [MEDIUM] Reconnaissance | 192.168.1.21:2647 → 192.168.1.1:22 | Port scan on well-known service port | Action: LOGGED
+2026-06-10 13:29:25,534 [WARNING] 🟡 [MEDIUM] Reconnaissance | 192.168.1.27:19490 → 192.168.1.100:80 | Port scan on well-known service port | Action: LOGGED
+2026-06-10 13:29:25,592 [WARNING] 🟡 [MEDIUM] Reconnaissance | 192.168.1.43:33697 → 192.168.1.1:443 | Port scan on well-known service port | Action: LOGGED
+2026-06-10 13:29:25,635 [WARNING] 🟡 [MEDIUM] Reconnaissance | 192.168.1.38:25965 → 192.168.1.1:22 | Port scan on well-known service port | Action: LOGGED
+2026-06-10 13:29:25,692 [WARNING] 🟠 [HIGH] DoS | 192.168.1.33:21373 → 192.168.1.100:25 | Possible SYN flood — bare SYN packet detected | Action: RATE_LIMITED
+2026-06-10 13:29:25,772 [WARNING] 🟡 [MEDIUM] Reconnaissance | 192.168.1.22:47886 → 192.168.1.100:80 | Port scan on well-known service port | Action: LOGGED
+2026-06-10 13:29:25,869 [WARNING] [RESPONSE] BLOCKED 185.220.101.5 — CRITICAL alert: Reverse shell / C2 beacon detected
+2026-06-10 13:29:25,870 [WARNING] 🔴 [CRITICAL] Malware / C2 | 185.220.101.5:21951 → 192.168.1.100:4444 | Reverse shell / C2 beacon detected | Action: BLOCKED
+2026-06-10 13:29:26,216 [WARNING] 🟡 [MEDIUM] Reconnaissance | 192.168.1.38:18960 → 192.168.1.100:443 | Port scan on well-known service port | Action: LOGGED
+2026-06-10 13:29:26,400 [WARNING] 🟠 [HIGH] DoS | 192.168.1.37:14033 → 192.168.1.1:25 | Possible SYN flood — bare SYN packet detected | Action: RATE_LIMITED
+2026-06-10 13:29:26,435 [WARNING] 🟡 [MEDIUM] Reconnaissance | 192.168.1.42:26206 → 192.168.1.1:80 | Port scan on well-known service port | Action: LOGGED
+2026-06-10 13:29:26,457 [WARNING] 🟠 [HIGH] DoS | 192.168.1.24:8389 → 192.168.1.1:25 | Possible SYN flood — bare SYN packet detected | Action: RATE_LIMITED
+2026-06-10 13:29:26,481 [WARNING] 🟡 [MEDIUM] Reconnaissance | 192.168.1.43:42713 → 192.168.1.100:22 | Port scan on well-known service port | Action: LOGGED
+2026-06-10 13:29:26,636 [WARNING] 🟡 [MEDIUM] Reconnaissance | 192.168.1.23:60535 → 10.0.0.1:80 | Port scan on well-known service port | Action: LOGGED
+2026-06-10 13:29:26,722 [WARNING] 🟡 [MEDIUM] Reconnaissance | 192.168.1.42:21092 → 192.168.1.100:443 | Port scan on well-known service port | Action: LOGGED
+2026-06-10 13:29:26,878 [WARNING] 🟡 [MEDIUM] Reconnaissance | 192.168.1.29:45638 → 10.0.0.1:443 | Port scan on well-known service port | Action: LOGGED
+2026-06-10 13:29:26,929 [WARNING] 🟡 [MEDIUM] Reconnaissance | 192.168.1.19:10327 → 10.0.0.1:80 | Port scan on well-known service port | Action: LOGGED
+2026-06-10 13:29:26,980 [WARNING] 🟡 [MEDIUM] Reconnaissance | 192.168.1.33:52262 → 192.168.1.100:443 | Port scan on well-known service port | Action: LOGGED
+2026-06-10 13:29:27,111 [WARNING] 🔵 [LOW] Reconnaissance | 192.168.1.25:56777 → 192.168.1.1:0 | ICMP sweep — network host discovery | Action: LOGGED
+2026-06-10 13:29:27,131 [WARNING] 🟡 [MEDIUM] Reconnaissance | 192.168.1.42:51442 → 192.168.1.100:80 | Port scan on well-known service port | Action: LOGGED
+2026-06-10 13:29:27,177 [WARNING] 🟠 [HIGH] DoS | 192.168.1.11:46852 → 192.168.1.100:25 | Possible SYN flood — bare SYN packet detected | Action: RATE_LIMITED
+2026-06-10 13:29:27,225 [WARNING] 🟠 [HIGH] DoS | 192.168.1.43:26738 → 10.0.0.1:25 | Possible SYN flood — bare SYN packet detected | Action: RATE_LIMITED
+2026-06-10 13:29:27,283 [WARNING] 🔵 [LOW] Reconnaissance | 192.168.1.10:28156 → 192.168.1.100:0 | ICMP sweep — network host discovery | Action: LOGGED
+2026-06-10 13:29:27,337 [WARNING] 🟡 [MEDIUM] Reconnaissance | 192.168.1.31:30066 → 10.0.0.1:443 | Port scan on well-known service port | Action: LOGGED
+2026-06-10 13:29:27,410 [WARNING] 🟡 [MEDIUM] Reconnaissance | 192.168.1.11:9516 → 10.0.0.1:22 | Port scan on well-known service port | Action: LOGGED
+2026-06-10 13:29:27,502 [WARNING] 🟠 [HIGH] DoS | 192.168.1.42:33922 → 10.0.0.1:25 | Possible SYN flood — bare SYN packet detected | Action: RATE_LIMITED
+2026-06-10 13:29:27,606 [WARNING] 🟡 [MEDIUM] Reconnaissance | 192.168.1.10:26760 → 10.0.0.1:22 | Port scan on well-known service port | Action: LOGGED
+2026-06-10 13:29:27,656 [WARNING] 🟡 [MEDIUM] Reconnaissance | 192.168.1.48:61153 → 10.0.0.1:22 | Port scan on well-known service port | Action: LOGGED
+2026-06-10 13:29:27,680 [WARNING] 🟠 [HIGH] DoS | 192.168.1.44:11163 → 192.168.1.100:25 | Possible SYN flood — bare SYN packet detected | Action: RATE_LIMITED
+2026-06-10 13:29:27,851 [WARNING] 🟠 [HIGH] DoS | 192.168.1.34:1115 → 192.168.1.1:25 | Possible SYN flood — bare SYN packet detected | Action: RATE_LIMITED
+2026-06-10 13:29:27,888 [WARNING] 🟡 [MEDIUM] Reconnaissance | 192.168.1.17:29816 → 192.168.1.1:80 | Port scan on well-known service port | Action: LOGGED
+2026-06-10 13:29:27,942 [WARNING] 🔵 [LOW] Reconnaissance | 192.168.1.22:49033 → 10.0.0.1:0 | ICMP sweep — network host discovery | Action: LOGGED
+2026-06-10 13:29:28,093 [WARNING] 🟡 [MEDIUM] Reconnaissance | 192.168.1.39:19302 → 192.168.1.1:80 | Port scan on well-known service port | Action: LOGGED
+2026-06-10 13:29:28,214 [WARNING] 🟡 [MEDIUM] Reconnaissance | 192.168.1.20:50697 → 10.0.0.1:80 | Port scan on well-known service port | Action: LOGGED
+2026-06-10 13:29:28,291 [WARNING] 🟠 [HIGH] DoS | 192.168.1.39:48209 → 192.168.1.1:25 | Possible SYN flood — bare SYN packet detected | Action: RATE_LIMITED
+2026-06-10 13:29:28,325 [WARNING] 🟡 [MEDIUM] Reconnaissance | 192.168.1.21:22753 → 192.168.1.1:443 | Port scan on well-known service port | Action: LOGGED
+2026-06-10 13:29:28,488 [WARNING] 🔵 [LOW] Reconnaissance | 192.168.1.12:55177 → 192.168.1.100:0 | ICMP sweep — network host discovery | Action: LOGGED
+2026-06-10 13:29:28,551 [WARNING] 🟡 [MEDIUM] Reconnaissance | 192.168.1.29:42511 → 192.168.1.100:22 | Port scan on well-known service port | Action: LOGGED
+2026-06-10 13:29:28,638 [WARNING] 🟡 [MEDIUM] Reconnaissance | 192.168.1.36:61548 → 192.168.1.100:443 | Port scan on well-known service port | Action: LOGGED
+2026-06-10 13:29:28,807 [WARNING] 🔵 [LOW] Reconnaissance | 192.168.1.48:28296 → 192.168.1.100:0 | ICMP sweep — network host discovery | Action: LOGGED
+2026-06-10 13:29:28,871 [WARNING] 🔵 [LOW] Reconnaissance | 192.168.1.32:3976 → 192.168.1.100:0 | ICMP sweep — network host discovery | Action: LOGGED
+2026-06-10 13:29:28,924 [WARNING] 🟡 [MEDIUM] Reconnaissance | 192.168.1.31:51925 → 192.168.1.1:22 | Port scan on well-known service port | Action: LOGGED
+2026-06-10 13:29:29,042 [WARNING] 🟡 [MEDIUM] Reconnaissance | 192.168.1.10:32002 → 192.168.1.1:22 | Port scan on well-known service port | Action: LOGGED
+2026-06-10 13:29:29,132 [WARNING] 🟡 [MEDIUM] Reconnaissance | 192.168.1.42:19664 → 192.168.1.100:22 | Port scan on well-known service port | Action: LOGGED
+2026-06-10 13:29:29,357 [WARNING] 🟡 [MEDIUM] Reconnaissance | 192.168.1.15:6103 → 192.168.1.100:22 | Port scan on well-known service port | Action: LOGGED
+2026-06-10 13:29:29,382 [WARNING] 🟡 [MEDIUM] Reconnaissance | 192.168.1.48:45347 → 10.0.0.1:22 | Port scan on well-known service port | Action: LOGGED
+2026-06-10 13:29:29,694 [WARNING] 🟡 [MEDIUM] Reconnaissance | 192.168.1.41:55194 → 192.168.1.1:443 | Port scan on well-known service port | Action: LOGGED
+2026-06-10 13:29:29,774 [WARNING] 🟡 [MEDIUM] Reconnaissance | 192.168.1.27:39610 → 10.0.0.1:80 | Port scan on well-known service port | Action: LOGGED
+2026-06-10 13:29:29,826 [WARNING] 🔵 [LOW] Reconnaissance | 192.168.1.47:61928 → 10.0.0.1:0 | ICMP sweep — network host discovery | Action: LOGGED
+2026-06-10 13:29:29,880 [WARNING] 🟡 [MEDIUM] Reconnaissance | 192.168.1.33:59627 → 192.168.1.1:80 | Port scan on well-known service port | Action: LOGGED
+2026-06-10 13:29:29,912 [WARNING] 🟡 [MEDIUM] Reconnaissance | 192.168.1.40:33372 → 192.168.1.100:443 | Port scan on well-known service port | Action: LOGGED
+2026-06-10 13:29:29,946 [WARNING] 🟡 [MEDIUM] Reconnaissance | 192.168.1.14:27610 → 192.168.1.1:22 | Port scan on well-known service port | Action: LOGGED
+2026-06-10 13:29:30,042 [WARNING] 🟡 [MEDIUM] Reconnaissance | 192.168.1.25:10319 → 192.168.1.100:22 | Port scan on well-known service port | Action: LOGGED
+2026-06-10 13:29:30,081 [WARNING] 🟡 [MEDIUM] Reconnaissance | 192.168.1.10:41485 → 192.168.1.100:80 | Port scan on well-known service port | Action: LOGGED
+2026-06-10 13:29:30,612 [WARNING] [RESPONSE] BLOCKED 192.168.1.42 — Threat score 20
+2026-06-10 13:29:30,614 [WARNING] 🟡 [MEDIUM] Reconnaissance | 192.168.1.42:30542 → 192.168.1.1:22 | Port scan on well-known service port | Action: BLOCKED
+2026-06-10 13:29:30,699 [WARNING] 🟡 [MEDIUM] Reconnaissance | 192.168.1.46:30282 → 10.0.0.1:22 | Port scan on well-known service port | Action: LOGGED
+2026-06-10 13:29:30,746 [WARNING] 🔵 [LOW] Reconnaissance | 192.168.1.30:24230 → 10.0.0.1:0 | ICMP sweep — network host discovery | Action: LOGGED
+2026-06-10 13:29:30,766 [WARNING] 🟡 [MEDIUM] Reconnaissance | 192.168.1.13:24226 → 10.0.0.1:80 | Port scan on well-known service port | Action: LOGGED
+2026-06-10 13:29:30,975 [WARNING] 🟠 [HIGH] DoS | 192.168.1.32:5461 → 10.0.0.1:25 | Possible SYN flood — bare SYN packet detected | Action: RATE_LIMITED
+2026-06-10 13:29:31,090 [WARNING] 🟠 [HIGH] DoS | 192.168.1.31:32194 → 10.0.0.1:25 | Possible SYN flood — bare SYN packet detected | Action: RATE_LIMITED
+2026-06-10 13:29:31,180 [WARNING] 🔵 [LOW] Reconnaissance | 192.168.1.17:48973 → 10.0.0.1:0 | ICMP sweep — network host discovery | Action: LOGGED
+2026-06-10 13:29:31,205 [WARNING] 🟡 [MEDIUM] Reconnaissance | 192.168.1.24:19941 → 192.168.1.100:80 | Port scan on well-known service port | Action: LOGGED
+2026-06-10 13:29:31,505 [WARNING] 🟡 [MEDIUM] Reconnaissance | 192.168.1.44:52988 → 192.168.1.1:80 | Port scan on well-known service port | Action: LOGGED
+2026-06-10 13:29:31,589 [WARNING] 🔵 [LOW] Reconnaissance | 192.168.1.22:50569 → 192.168.1.1:0 | ICMP sweep — network host discovery | Action: LOGGED
+2026-06-10 13:29:31,681 [WARNING] 🟡 [MEDIUM] Reconnaissance | 192.168.1.40:3015 → 10.0.0.1:22 | Port scan on well-known service port | Action: LOGGED
+2026-06-10 13:29:31,954 [WARNING] 🟡 [MEDIUM] Reconnaissance | 192.168.1.25:46175 → 192.168.1.1:443 | Port scan on well-known service port | Action: LOGGED
+2026-06-10 13:29:32,007 [WARNING] 🟡 [MEDIUM] Reconnaissance | 192.168.1.36:19926 → 10.0.0.1:443 | Port scan on well-known service port | Action: LOGGED
+2026-06-10 13:29:32,223 [WARNING] 🟡 [MEDIUM] Reconnaissance | 192.168.1.11:53968 → 192.168.1.1:22 | Port scan on well-known service port | Action: LOGGED
+2026-06-10 13:29:32,267 [WARNING] 🔵 [LOW] Reconnaissance | 192.168.1.41:47055 → 10.0.0.1:0 | ICMP sweep — network host discovery | Action: LOGGED
+2026-06-10 13:29:32,370 [WARNING] 🟡 [MEDIUM] Reconnaissance | 192.168.1.26:30047 → 10.0.0.1:443 | Port scan on well-known service port | Action: LOGGED
+2026-06-10 13:29:32,391 [WARNING] 🔵 [LOW] Reconnaissance | 192.168.1.43:19073 → 192.168.1.1:0 | ICMP sweep — network host discovery | Action: LOGGED
+2026-06-10 13:29:32,435 [WARNING] 🔵 [LOW] Reconnaissance | 192.168.1.19:14565 → 10.0.0.1:0 | ICMP sweep — network host discovery | Action: LOGGED
+2026-06-10 13:29:32,469 [WARNING] 🔵 [LOW] Reconnaissance | 192.168.1.19:52589 → 10.0.0.1:0 | ICMP sweep — network host discovery | Action: LOGGED
+2026-06-10 13:29:32,506 [WARNING] 🟡 [MEDIUM] Reconnaissance | 192.168.1.39:13714 → 10.0.0.1:22 | Port scan on well-known service port | Action: LOGGED
+2026-06-10 13:29:32,559 [WARNING] 🟠 [HIGH] DoS | 192.168.1.39:34917 → 192.168.1.100:25 | Possible SYN flood — bare SYN packet detected | Action: RATE_LIMITED
+2026-06-10 13:29:32,590 [WARNING] 🟡 [MEDIUM] Reconnaissance | 192.168.1.18:4966 → 10.0.0.1:443 | Port scan on well-known service port | Action: LOGGED
+2026-06-10 13:29:32,641 [WARNING] 🔵 [LOW] Reconnaissance | 192.168.1.11:64110 → 192.168.1.100:0 | ICMP sweep — network host discovery | Action: LOGGED
+2026-06-10 13:29:32,678 [WARNING] 🟠 [HIGH] DoS | 192.168.1.38:35613 → 10.0.0.1:25 | Possible SYN flood — bare SYN packet detected | Action: RATE_LIMITED
+2026-06-10 13:29:32,869 [WARNING] 🟡 [MEDIUM] Reconnaissance | 192.168.1.25:54354 → 192.168.1.1:22 | Port scan on well-known service port | Action: LOGGED
+2026-06-10 13:29:32,955 [WARNING] 🟠 [HIGH] DoS | 192.168.1.46:8013 → 10.0.0.1:25 | Possible SYN flood — bare SYN packet detected | Action: RATE_LIMITED
+2026-06-10 13:29:32,993 [WARNING] 🟡 [MEDIUM] Reconnaissance | 192.168.1.31:18362 → 192.168.1.100:22 | Port scan on well-known service port | Action: LOGGED
+2026-06-10 13:29:33,200 [WARNING] 🟡 [MEDIUM] Reconnaissance | 192.168.1.32:51063 → 10.0.0.1:443 | Port scan on well-known service port | Action: LOGGED
+2026-06-10 13:29:33,358 [WARNING] [RESPONSE] BLOCKED 192.168.1.39 — Threat score 22
+2026-06-10 13:29:33,359 [WARNING] 🟡 [MEDIUM] Reconnaissance | 192.168.1.39:23424 → 10.0.0.1:22 | Port scan on well-known service port | Action: BLOCKED
+2026-06-10 13:29:33,399 [WARNING] 🟡 [MEDIUM] Reconnaissance | 192.168.1.18:62713 → 192.168.1.100:80 | Port scan on well-known service port | Action: LOGGED
+2026-06-10 13:29:33,424 [WARNING] 🟡 [MEDIUM] Reconnaissance | 192.168.1.26:60475 → 192.168.1.1:443 | Port scan on well-known service port | Action: LOGGED
+2026-06-10 13:29:33,468 [WARNING] 🔵 [LOW] Reconnaissance | 192.168.1.33:45922 → 192.168.1.1:0 | ICMP sweep — network host discovery | Action: LOGGED
+2026-06-10 13:29:33,555 [WARNING] 🟡 [MEDIUM] Reconnaissance | 192.168.1.20:63715 → 192.168.1.1:80 | Port scan on well-known service port | Action: LOGGED
+2026-06-10 13:29:33,920 [WARNING] 🟡 [MEDIUM] Reconnaissance | 192.168.1.49:21470 → 192.168.1.100:80 | Port scan on well-known service port | Action: LOGGED
+2026-06-10 13:29:34,203 [WARNING] 🔵 [LOW] Reconnaissance | 192.168.1.38:21470 → 192.168.1.100:0 | ICMP sweep — network host discovery | Action: LOGGED
+2026-06-10 13:29:34,235 [WARNING] 🟠 [HIGH] DoS | 192.168.1.23:24842 → 192.168.1.1:25 | Possible SYN flood — bare SYN packet detected | Action: RATE_LIMITED
+2026-06-10 13:29:34,292 [WARNING] 🔵 [LOW] Reconnaissance | 192.168.1.22:21546 → 10.0.0.1:0 | ICMP sweep — network host discovery | Action: LOGGED
+2026-06-10 13:29:34,815 [WARNING] 🔵 [LOW] Reconnaissance | 192.168.1.14:62957 → 10.0.0.1:0 | ICMP sweep — network host discovery | Action: LOGGED
+2026-06-10 13:29:34,840 [INFO] ============================================================
+2026-06-10 13:29:34,848 [INFO] NIDS SESSION COMPLETE
+2026-06-10 13:29:34,854 [INFO]   Packets inspected : 300
+2026-06-10 13:29:34,860 [INFO]   Clean packets     : 95
+2026-06-10 13:29:34,863 [INFO]   Malicious packets : 127
+2026-06-10 13:29:34,868 [INFO]   Total alerts      : 127
+2026-06-10 13:29:34,869 [INFO]   Blocked IPs       : 8
+2026-06-10 13:29:34,869 [INFO]   Quarantined IPs   : 0
+2026-06-10 13:29:34,870 [INFO]   Top Threat IPs:
+2026-06-10 13:29:34,871 [INFO]     192.168.1.39 — score 22
+2026-06-10 13:29:34,872 [INFO]     45.33.32.156 — score 20
+2026-06-10 13:29:34,874 [INFO]     192.168.1.42 — score 20
+2026-06-10 13:29:34,880 [INFO]     185.220.101.5 — score 18
+2026-06-10 13:29:34,882 [INFO]     198.51.100.77 — score 15
+2026-06-10 13:29:34,934 [INFO] ============================================================
+2026-06-10 13:29:34,939 [INFO] Reports saved to reports/session_report.json
+2026-06-10 13:31:25,370 [INFO] Loaded 15 detection rules from rules/custom.rules
+2026-06-10 13:31:25,375 [INFO] New session started — previous alerts and response state cleared
+2026-06-10 13:31:25,378 [INFO] Starting NIDS simulation — 300 packets, 30% attack ratio
+2026-06-10 13:31:25,479 [WARNING] 🟠 [HIGH] DoS | 192.168.1.30:12552 → 10.0.0.1:25 | Possible SYN flood — bare SYN packet detected | Action: RATE_LIMITED
+2026-06-10 13:31:25,608 [WARNING] 🔵 [LOW] Reconnaissance | 192.168.1.30:18998 → 192.168.1.100:0 | ICMP sweep — network host discovery | Action: LOGGED
+2026-06-10 13:31:25,679 [WARNING] 🟡 [MEDIUM] Reconnaissance | 192.168.1.16:61130 → 192.168.1.100:80 | Port scan on well-known service port | Action: LOGGED
+2026-06-10 13:31:25,741 [WARNING] 🟠 [HIGH] DoS | 185.220.101.5:46940 → 192.168.1.100:80 | Possible SYN flood — bare SYN packet detected | Action: RATE_LIMITED
+2026-06-10 13:31:25,778 [WARNING] 🟠 [HIGH] DoS | 172.16.0.200:40895 → 10.0.0.1:3389 | Possible SYN flood — bare SYN packet detected | Action: RATE_LIMITED
+2026-06-10 13:31:25,802 [WARNING] 🟡 [MEDIUM] Reconnaissance | 192.168.1.14:60385 → 192.168.1.100:22 | Port scan on well-known service port | Action: LOGGED
+2026-06-10 13:31:25,855 [WARNING] 🟡 [MEDIUM] Reconnaissance | 192.168.1.15:10134 → 192.168.1.100:80 | Port scan on well-known service port | Action: LOGGED
+2026-06-10 13:31:25,891 [WARNING] 🟠 [HIGH] DoS | 192.168.1.44:59251 → 10.0.0.1:25 | Possible SYN flood — bare SYN packet detected | Action: RATE_LIMITED
+2026-06-10 13:31:25,932 [WARNING] 🟡 [MEDIUM] Reconnaissance | 172.16.0.200:7560 → 10.0.0.1:80 | Port scan on well-known service port | Action: LOGGED
+2026-06-10 13:31:26,002 [WARNING] 🟠 [HIGH] DoS | 203.0.113.42:48184 → 192.168.1.100:3306 | Possible SYN flood — bare SYN packet detected | Action: RATE_LIMITED
+2026-06-10 13:31:26,136 [WARNING] 🟠 [HIGH] DoS | 203.0.113.42:40084 → 10.0.0.1:3306 | Possible SYN flood — bare SYN packet detected | Action: RATE_LIMITED
+2026-06-10 13:31:26,186 [WARNING] 🟠 [HIGH] DoS | 192.168.1.43:12321 → 10.0.0.1:25 | Possible SYN flood — bare SYN packet detected | Action: RATE_LIMITED
+2026-06-10 13:31:26,227 [WARNING] 🟡 [MEDIUM] Reconnaissance | 192.168.1.47:19201 → 10.0.0.1:80 | Port scan on well-known service port | Action: LOGGED
+2026-06-10 13:31:26,320 [WARNING] 🟡 [MEDIUM] Reconnaissance | 192.168.1.24:13132 → 192.168.1.100:80 | Port scan on well-known service port | Action: LOGGED
+2026-06-10 13:31:26,371 [WARNING] 🔵 [LOW] Reconnaissance | 192.168.1.20:4144 → 10.0.0.1:0 | ICMP sweep — network host discovery | Action: LOGGED
+2026-06-10 13:31:26,425 [WARNING] 🟡 [MEDIUM] Reconnaissance | 203.0.113.42:60666 → 10.0.0.1:80 | Port scan on well-known service port | Action: LOGGED
+2026-06-10 13:31:26,528 [WARNING] 🟠 [HIGH] DoS | 185.220.101.5:12063 → 192.168.1.1:3389 | Possible SYN flood — bare SYN packet detected | Action: RATE_LIMITED
+2026-06-10 13:31:26,577 [WARNING] 🟡 [MEDIUM] Reconnaissance | 192.168.1.21:54461 → 192.168.1.1:443 | Port scan on well-known service port | Action: LOGGED
+2026-06-10 13:31:26,679 [WARNING] 🟠 [HIGH] DoS | 203.0.113.42:63883 → 10.0.0.1:3389 | Possible SYN flood — bare SYN packet detected | Action: RATE_LIMITED
+2026-06-10 13:31:26,702 [WARNING] 🟡 [MEDIUM] Reconnaissance | 192.168.1.43:59947 → 192.168.1.100:22 | Port scan on well-known service port | Action: LOGGED
+2026-06-10 13:31:26,728 [WARNING] 🟠 [HIGH] DoS | 185.220.101.5:10603 → 192.168.1.100:3389 | Possible SYN flood — bare SYN packet detected | Action: RATE_LIMITED
+2026-06-10 13:31:26,745 [WARNING] 🔵 [LOW] Reconnaissance | 45.33.32.156:52651 → 192.168.1.1:0 | ICMP sweep — network host discovery | Action: LOGGED
+2026-06-10 13:31:26,794 [WARNING] 🟡 [MEDIUM] Reconnaissance | 192.168.1.23:46370 → 192.168.1.1:443 | Port scan on well-known service port | Action: LOGGED
+2026-06-10 13:31:26,835 [WARNING] 🔵 [LOW] Reconnaissance | 192.168.1.40:37705 → 192.168.1.100:0 | ICMP sweep — network host discovery | Action: LOGGED
+2026-06-10 13:31:26,851 [WARNING] 🟡 [MEDIUM] Reconnaissance | 192.168.1.15:13200 → 192.168.1.1:80 | Port scan on well-known service port | Action: LOGGED
+2026-06-10 13:31:26,877 [WARNING] 🔵 [LOW] Reconnaissance | 192.168.1.20:32003 → 192.168.1.1:0 | ICMP sweep — network host discovery | Action: LOGGED
+2026-06-10 13:31:26,925 [WARNING] [RESPONSE] BLOCKED 203.0.113.42 — Threat score 23
+2026-06-10 13:31:26,926 [WARNING] 🟠 [HIGH] DoS | 203.0.113.42:15194 → 192.168.1.100:3306 | Possible SYN flood — bare SYN packet detected | Action: BLOCKED
+2026-06-10 13:31:26,960 [WARNING] 🟡 [MEDIUM] Reconnaissance | 185.220.101.5:9956 → 192.168.1.100:80 | Port scan on well-known service port | Action: LOGGED
+2026-06-10 13:31:27,028 [WARNING] 🟡 [MEDIUM] Reconnaissance | 192.168.1.19:45189 → 10.0.0.1:80 | Port scan on well-known service port | Action: LOGGED
+2026-06-10 13:31:27,066 [WARNING] 🟡 [MEDIUM] Reconnaissance | 192.168.1.38:25643 → 192.168.1.1:80 | Port scan on well-known service port | Action: LOGGED
+2026-06-10 13:31:27,143 [WARNING] 🟡 [MEDIUM] Reconnaissance | 192.168.1.49:61817 → 192.168.1.100:443 | Port scan on well-known service port | Action: LOGGED
+2026-06-10 13:31:27,262 [WARNING] 🟡 [MEDIUM] Reconnaissance | 192.168.1.33:36376 → 10.0.0.1:80 | Port scan on well-known service port | Action: LOGGED
+2026-06-10 13:31:27,336 [WARNING] 🟡 [MEDIUM] Reconnaissance | 172.16.0.200:51946 → 10.0.0.1:21 | Port scan on well-known service port | Action: LOGGED
+2026-06-10 13:31:27,384 [WARNING] 🔵 [LOW] Reconnaissance | 192.168.1.37:2785 → 10.0.0.1:0 | ICMP sweep — network host discovery | Action: LOGGED
+2026-06-10 13:31:27,440 [WARNING] 🟡 [MEDIUM] Reconnaissance | 192.168.1.21:37472 → 10.0.0.1:443 | Port scan on well-known service port | Action: LOGGED
+2026-06-10 13:31:27,475 [WARNING] 🟡 [MEDIUM] Reconnaissance | 192.168.1.37:62508 → 10.0.0.1:443 | Port scan on well-known service port | Action: LOGGED
+2026-06-10 13:31:27,538 [WARNING] 🔵 [LOW] Reconnaissance | 192.168.1.21:56428 → 10.0.0.1:0 | ICMP sweep — network host discovery | Action: LOGGED
+2026-06-10 13:31:27,577 [WARNING] 🔵 [LOW] Reconnaissance | 192.168.1.10:16101 → 192.168.1.1:0 | ICMP sweep — network host discovery | Action: LOGGED
+2026-06-10 13:31:27,593 [WARNING] 🟡 [MEDIUM] Reconnaissance | 192.168.1.12:46489 → 10.0.0.1:80 | Port scan on well-known service port | Action: LOGGED
+2026-06-10 13:31:27,609 [WARNING] [RESPONSE] BLOCKED 185.220.101.5 — Threat score 23
+2026-06-10 13:31:27,610 [WARNING] 🟠 [HIGH] Data Exfiltration | 185.220.101.5:29290 → 192.168.1.100:53 | Suspicious DNS query — possible tunnelling | Action: BLOCKED
+2026-06-10 13:31:27,635 [WARNING] 🟡 [MEDIUM] Reconnaissance | 10.0.0.99:63010 → 192.168.1.100:8080 | Port scan on well-known service port | Action: LOGGED
+2026-06-10 13:31:27,679 [WARNING] 🟡 [MEDIUM] Reconnaissance | 192.168.1.23:47161 → 192.168.1.100:443 | Port scan on well-known service port | Action: LOGGED
+2026-06-10 13:31:27,701 [WARNING] 🟡 [MEDIUM] Reconnaissance | 192.168.1.40:44386 → 192.168.1.100:80 | Port scan on well-known service port | Action: LOGGED
+2026-06-10 13:31:27,743 [WARNING] 🟡 [MEDIUM] Reconnaissance | 192.168.1.11:29603 → 10.0.0.1:22 | Port scan on well-known service port | Action: LOGGED
+2026-06-10 13:31:27,796 [WARNING] 🔵 [LOW] Reconnaissance | 192.168.1.24:65257 → 192.168.1.100:0 | ICMP sweep — network host discovery | Action: LOGGED
+2026-06-10 13:31:27,856 [WARNING] 🟠 [HIGH] DoS | 172.16.0.200:8475 → 10.0.0.1:3389 | Possible SYN flood — bare SYN packet detected | Action: RATE_LIMITED
+2026-06-10 13:31:27,894 [WARNING] 🟠 [HIGH] DoS | 192.168.1.47:35010 → 192.168.1.100:25 | Possible SYN flood — bare SYN packet detected | Action: RATE_LIMITED
+2026-06-10 13:31:27,928 [WARNING] 🔵 [LOW] Reconnaissance | 192.168.1.27:8808 → 10.0.0.1:0 | ICMP sweep — network host discovery | Action: LOGGED
+2026-06-10 13:31:27,959 [WARNING] 🟠 [HIGH] DoS | 192.168.1.35:7275 → 192.168.1.1:25 | Possible SYN flood — bare SYN packet detected | Action: RATE_LIMITED
+2026-06-10 13:31:28,062 [WARNING] 🟡 [MEDIUM] Reconnaissance | 198.51.100.77:32828 → 192.168.1.1:80 | Port scan on well-known service port | Action: LOGGED
+2026-06-10 13:31:28,143 [WARNING] 🟡 [MEDIUM] Reconnaissance | 192.168.1.21:20136 → 192.168.1.1:80 | Port scan on well-known service port | Action: LOGGED
+2026-06-10 13:31:28,173 [WARNING] 🟠 [HIGH] DoS | 198.51.100.77:32422 → 192.168.1.1:3389 | Possible SYN flood — bare SYN packet detected | Action: RATE_LIMITED
+2026-06-10 13:31:28,200 [WARNING] 🟡 [MEDIUM] Reconnaissance | 192.168.1.24:30841 → 192.168.1.100:80 | Port scan on well-known service port | Action: LOGGED
+2026-06-10 13:31:28,229 [WARNING] [RESPONSE] BLOCKED 45.33.32.156 — CRITICAL alert: Reverse shell / C2 beacon detected
+2026-06-10 13:31:28,231 [WARNING] 🔴 [CRITICAL] Malware / C2 | 45.33.32.156:43736 → 10.0.0.1:4444 | Reverse shell / C2 beacon detected | Action: BLOCKED
+2026-06-10 13:31:28,256 [WARNING] 🟡 [MEDIUM] Reconnaissance | 192.168.1.44:34741 → 10.0.0.1:443 | Port scan on well-known service port | Action: LOGGED
+2026-06-10 13:31:28,308 [WARNING] 🟡 [MEDIUM] Reconnaissance | 192.168.1.10:49382 → 192.168.1.1:22 | Port scan on well-known service port | Action: LOGGED
+2026-06-10 13:31:28,339 [WARNING] 🟡 [MEDIUM] Reconnaissance | 192.168.1.27:43299 → 10.0.0.1:22 | Port scan on well-known service port | Action: LOGGED
+2026-06-10 13:31:28,361 [WARNING] 🔵 [LOW] Reconnaissance | 192.168.1.12:30467 → 192.168.1.100:0 | ICMP sweep — network host discovery | Action: LOGGED
+2026-06-10 13:31:28,549 [WARNING] 🟡 [MEDIUM] Reconnaissance | 192.168.1.47:62746 → 192.168.1.1:443 | Port scan on well-known service port | Action: LOGGED
+2026-06-10 13:31:28,628 [WARNING] 🟡 [MEDIUM] Reconnaissance | 192.168.1.43:52616 → 192.168.1.100:443 | Port scan on well-known service port | Action: LOGGED
+2026-06-10 13:31:28,696 [WARNING] 🔵 [LOW] Reconnaissance | 192.168.1.48:35965 → 192.168.1.1:0 | ICMP sweep — network host discovery | Action: LOGGED
+2026-06-10 13:31:28,874 [WARNING] 🔵 [LOW] Reconnaissance | 192.168.1.24:33733 → 192.168.1.100:0 | ICMP sweep — network host discovery | Action: LOGGED
+2026-06-10 13:31:29,057 [WARNING] 🟡 [MEDIUM] Reconnaissance | 192.168.1.48:40549 → 192.168.1.100:443 | Port scan on well-known service port | Action: LOGGED
+2026-06-10 13:31:29,136 [WARNING] 🟡 [MEDIUM] Reconnaissance | 192.168.1.16:49803 → 192.168.1.1:22 | Port scan on well-known service port | Action: LOGGED
+2026-06-10 13:31:29,163 [WARNING] 🟠 [HIGH] DoS | 192.168.1.37:11807 → 192.168.1.1:25 | Possible SYN flood — bare SYN packet detected | Action: RATE_LIMITED
+2026-06-10 13:31:29,294 [WARNING] 🟡 [MEDIUM] Reconnaissance | 192.168.1.43:35702 → 192.168.1.100:80 | Port scan on well-known service port | Action: LOGGED
+2026-06-10 13:31:29,328 [WARNING] 🟡 [MEDIUM] Reconnaissance | 192.168.1.48:63754 → 192.168.1.1:443 | Port scan on well-known service port | Action: LOGGED
+2026-06-10 13:31:29,428 [WARNING] 🟡 [MEDIUM] Reconnaissance | 192.168.1.26:3547 → 192.168.1.1:80 | Port scan on well-known service port | Action: LOGGED
+2026-06-10 13:31:29,709 [WARNING] 🔵 [LOW] Reconnaissance | 192.168.1.45:38010 → 192.168.1.1:0 | ICMP sweep — network host discovery | Action: LOGGED
+2026-06-10 13:31:29,762 [WARNING] [RESPONSE] BLOCKED 172.16.0.200 — Threat score 21
+2026-06-10 13:31:29,763 [WARNING] 🟠 [HIGH] DoS | 172.16.0.200:20997 → 10.0.0.1:22 | Possible SYN flood — bare SYN packet detected | Action: BLOCKED
+2026-06-10 13:31:29,796 [WARNING] 🟠 [HIGH] DoS | 192.168.1.12:28237 → 10.0.0.1:25 | Possible SYN flood — bare SYN packet detected | Action: RATE_LIMITED
+2026-06-10 13:31:29,891 [WARNING] 🟠 [HIGH] DoS | 192.168.1.48:33184 → 10.0.0.1:25 | Possible SYN flood — bare SYN packet detected | Action: RATE_LIMITED
+2026-06-10 13:31:30,000 [WARNING] 🔵 [LOW] Reconnaissance | 192.168.1.14:30841 → 192.168.1.1:0 | ICMP sweep — network host discovery | Action: LOGGED
+2026-06-10 13:31:30,106 [WARNING] 🟠 [HIGH] Data Exfiltration | 198.51.100.77:64910 → 10.0.0.1:53 | Suspicious DNS query — possible tunnelling | Action: RATE_LIMITED
+2026-06-10 13:31:30,144 [WARNING] 🟡 [MEDIUM] Reconnaissance | 192.168.1.17:35895 → 192.168.1.100:22 | Port scan on well-known service port | Action: LOGGED
+2026-06-10 13:31:30,268 [WARNING] 🟡 [MEDIUM] Reconnaissance | 192.168.1.39:44847 → 192.168.1.100:22 | Port scan on well-known service port | Action: LOGGED
+2026-06-10 13:31:30,308 [WARNING] 🟡 [MEDIUM] Reconnaissance | 192.168.1.47:52494 → 192.168.1.1:80 | Port scan on well-known service port | Action: LOGGED
+2026-06-10 13:31:30,360 [WARNING] 🔵 [LOW] Reconnaissance | 192.168.1.19:41519 → 192.168.1.100:0 | ICMP sweep — network host discovery | Action: LOGGED
+2026-06-10 13:31:30,379 [WARNING] 🟡 [MEDIUM] Reconnaissance | 192.168.1.36:57236 → 192.168.1.1:22 | Port scan on well-known service port | Action: LOGGED
+2026-06-10 13:31:30,483 [WARNING] 🟠 [HIGH] DoS | 198.51.100.77:53971 → 192.168.1.100:3389 | Possible SYN flood — bare SYN packet detected | Action: RATE_LIMITED
+2026-06-10 13:31:30,521 [WARNING] 🟡 [MEDIUM] Reconnaissance | 192.168.1.14:49677 → 192.168.1.1:80 | Port scan on well-known service port | Action: LOGGED
+2026-06-10 13:31:30,706 [WARNING] 🟡 [MEDIUM] Reconnaissance | 192.168.1.38:57992 → 192.168.1.100:80 | Port scan on well-known service port | Action: LOGGED
+2026-06-10 13:31:30,754 [WARNING] 🔵 [LOW] Reconnaissance | 192.168.1.46:51612 → 192.168.1.100:0 | ICMP sweep — network host discovery | Action: LOGGED
+2026-06-10 13:31:30,825 [WARNING] 🔵 [LOW] Reconnaissance | 192.168.1.35:40310 → 192.168.1.100:0 | ICMP sweep — network host discovery | Action: LOGGED
+2026-06-10 13:31:30,852 [WARNING] [RESPONSE] BLOCKED 198.51.100.77 — Threat score 21
+2026-06-10 13:31:30,853 [WARNING] 🟡 [MEDIUM] Reconnaissance | 198.51.100.77:25651 → 192.168.1.100:80 | Port scan on well-known service port | Action: BLOCKED
+2026-06-10 13:31:30,888 [WARNING] 🟡 [MEDIUM] Reconnaissance | 192.168.1.25:41053 → 192.168.1.1:443 | Port scan on well-known service port | Action: LOGGED
+2026-06-10 13:31:30,988 [WARNING] 🔵 [LOW] Reconnaissance | 192.168.1.43:17782 → 192.168.1.100:0 | ICMP sweep — network host discovery | Action: LOGGED
+2026-06-10 13:31:31,092 [WARNING] [RESPONSE] BLOCKED 10.0.0.99 — CRITICAL alert: Reverse shell / C2 beacon detected
+2026-06-10 13:31:31,097 [WARNING] 🔴 [CRITICAL] Malware / C2 | 10.0.0.99:28905 → 192.168.1.1:4444 | Reverse shell / C2 beacon detected | Action: BLOCKED
+2026-06-10 13:31:31,243 [WARNING] 🟠 [HIGH] DoS | 192.168.1.30:6983 → 192.168.1.1:25 | Possible SYN flood — bare SYN packet detected | Action: RATE_LIMITED
+2026-06-10 13:31:31,421 [WARNING] 🔵 [LOW] Reconnaissance | 192.168.1.32:30040 → 192.168.1.100:0 | ICMP sweep — network host discovery | Action: LOGGED
+2026-06-10 13:31:31,453 [WARNING] 🟠 [HIGH] DoS | 192.168.1.13:25295 → 192.168.1.100:25 | Possible SYN flood — bare SYN packet detected | Action: RATE_LIMITED
+2026-06-10 13:31:31,527 [WARNING] 🟠 [HIGH] DoS | 192.168.1.22:57731 → 192.168.1.1:25 | Possible SYN flood — bare SYN packet detected | Action: RATE_LIMITED
+2026-06-10 13:31:31,805 [WARNING] 🟠 [HIGH] DoS | 192.168.1.47:60280 → 192.168.1.100:25 | Possible SYN flood — bare SYN packet detected | Action: RATE_LIMITED
+2026-06-10 13:31:32,010 [WARNING] 🟡 [MEDIUM] Reconnaissance | 192.168.1.26:56628 → 10.0.0.1:22 | Port scan on well-known service port | Action: LOGGED
+2026-06-10 13:31:32,073 [WARNING] 🟡 [MEDIUM] Reconnaissance | 192.168.1.39:14809 → 10.0.0.1:22 | Port scan on well-known service port | Action: LOGGED
+2026-06-10 13:31:32,089 [WARNING] 🟡 [MEDIUM] Reconnaissance | 192.168.1.41:56673 → 10.0.0.1:80 | Port scan on well-known service port | Action: LOGGED
+2026-06-10 13:31:32,133 [WARNING] 🟠 [HIGH] DoS | 192.168.1.36:34006 → 192.168.1.1:25 | Possible SYN flood — bare SYN packet detected | Action: RATE_LIMITED
+2026-06-10 13:31:32,166 [WARNING] 🟡 [MEDIUM] Reconnaissance | 192.168.1.41:9944 → 10.0.0.1:443 | Port scan on well-known service port | Action: LOGGED
+2026-06-10 13:31:32,195 [WARNING] 🟠 [HIGH] DoS | 192.168.1.41:15364 → 192.168.1.1:25 | Possible SYN flood — bare SYN packet detected | Action: RATE_LIMITED
+2026-06-10 13:31:32,240 [WARNING] 🟡 [MEDIUM] Reconnaissance | 192.168.1.44:23747 → 192.168.1.1:80 | Port scan on well-known service port | Action: LOGGED
+2026-06-10 13:31:32,280 [WARNING] 🟡 [MEDIUM] Reconnaissance | 192.168.1.45:29707 → 192.168.1.100:80 | Port scan on well-known service port | Action: LOGGED
+2026-06-10 13:31:32,313 [WARNING] 🟠 [HIGH] DoS | 192.168.1.23:11561 → 192.168.1.100:25 | Possible SYN flood — bare SYN packet detected | Action: RATE_LIMITED
+2026-06-10 13:31:32,396 [WARNING] 🟡 [MEDIUM] Reconnaissance | 192.168.1.34:37738 → 192.168.1.100:443 | Port scan on well-known service port | Action: LOGGED
+2026-06-10 13:31:32,438 [WARNING] [RESPONSE] BLOCKED 192.168.1.47 — Threat score 24
+2026-06-10 13:31:32,439 [WARNING] 🟠 [HIGH] DoS | 192.168.1.47:53145 → 10.0.0.1:25 | Possible SYN flood — bare SYN packet detected | Action: BLOCKED
+2026-06-10 13:31:32,522 [WARNING] 🟠 [HIGH] DoS | 192.168.1.13:34322 → 192.168.1.1:25 | Possible SYN flood — bare SYN packet detected | Action: RATE_LIMITED
+2026-06-10 13:31:32,553 [WARNING] 🔵 [LOW] Reconnaissance | 192.168.1.22:47061 → 10.0.0.1:0 | ICMP sweep — network host discovery | Action: LOGGED
+2026-06-10 13:31:32,636 [WARNING] 🟡 [MEDIUM] Reconnaissance | 192.168.1.29:26755 → 192.168.1.1:80 | Port scan on well-known service port | Action: LOGGED
+2026-06-10 13:31:32,688 [WARNING] 🔵 [LOW] Reconnaissance | 192.168.1.46:30392 → 192.168.1.1:0 | ICMP sweep — network host discovery | Action: LOGGED
+2026-06-10 13:31:32,806 [WARNING] 🟡 [MEDIUM] Reconnaissance | 192.168.1.40:9679 → 192.168.1.100:22 | Port scan on well-known service port | Action: LOGGED
+2026-06-10 13:31:32,928 [WARNING] 🟠 [HIGH] DoS | 192.168.1.13:31534 → 192.168.1.100:25 | Possible SYN flood — bare SYN packet detected | Action: RATE_LIMITED
+2026-06-10 13:31:32,985 [WARNING] 🟡 [MEDIUM] Reconnaissance | 192.168.1.31:32874 → 10.0.0.1:443 | Port scan on well-known service port | Action: LOGGED
+2026-06-10 13:31:33,281 [WARNING] 🟡 [MEDIUM] Reconnaissance | 192.168.1.24:61330 → 192.168.1.1:443 | Port scan on well-known service port | Action: LOGGED
+2026-06-10 13:31:33,564 [WARNING] 🟡 [MEDIUM] Reconnaissance | 192.168.1.12:3186 → 10.0.0.1:22 | Port scan on well-known service port | Action: LOGGED
+2026-06-10 13:31:33,605 [WARNING] 🔵 [LOW] Reconnaissance | 192.168.1.42:46410 → 192.168.1.1:0 | ICMP sweep — network host discovery | Action: LOGGED
+2026-06-10 13:31:33,721 [WARNING] 🟠 [HIGH] DoS | 192.168.1.39:11150 → 192.168.1.100:25 | Possible SYN flood — bare SYN packet detected | Action: RATE_LIMITED
+2026-06-10 13:31:33,745 [WARNING] 🟡 [MEDIUM] Reconnaissance | 192.168.1.42:50742 → 192.168.1.1:80 | Port scan on well-known service port | Action: LOGGED
+2026-06-10 13:31:33,832 [WARNING] 🔵 [LOW] Reconnaissance | 192.168.1.48:24399 → 192.168.1.1:0 | ICMP sweep — network host discovery | Action: LOGGED
+2026-06-10 13:31:34,042 [WARNING] 🟠 [HIGH] DoS | 192.168.1.40:62971 → 192.168.1.1:25 | Possible SYN flood — bare SYN packet detected | Action: RATE_LIMITED
+2026-06-10 13:31:34,063 [WARNING] 🔵 [LOW] Reconnaissance | 192.168.1.15:62429 → 192.168.1.100:0 | ICMP sweep — network host discovery | Action: LOGGED
+2026-06-10 13:31:34,115 [WARNING] 🟠 [HIGH] DoS | 192.168.1.31:3123 → 192.168.1.100:25 | Possible SYN flood — bare SYN packet detected | Action: RATE_LIMITED
+2026-06-10 13:31:34,149 [WARNING] 🟡 [MEDIUM] Reconnaissance | 192.168.1.24:64851 → 10.0.0.1:80 | Port scan on well-known service port | Action: LOGGED
+2026-06-10 13:31:34,178 [WARNING] 🟡 [MEDIUM] Reconnaissance | 192.168.1.42:43723 → 192.168.1.1:80 | Port scan on well-known service port | Action: LOGGED
+2026-06-10 13:31:34,348 [WARNING] 🔵 [LOW] Reconnaissance | 192.168.1.23:38487 → 10.0.0.1:0 | ICMP sweep — network host discovery | Action: LOGGED
+2026-06-10 13:31:34,473 [WARNING] 🔵 [LOW] Reconnaissance | 192.168.1.34:62900 → 192.168.1.100:0 | ICMP sweep — network host discovery | Action: LOGGED
+2026-06-10 13:31:34,533 [WARNING] 🟡 [MEDIUM] Reconnaissance | 192.168.1.12:45652 → 192.168.1.1:80 | Port scan on well-known service port | Action: LOGGED
+2026-06-10 13:31:34,657 [WARNING] 🟡 [MEDIUM] Reconnaissance | 192.168.1.26:29426 → 10.0.0.1:443 | Port scan on well-known service port | Action: LOGGED
+2026-06-10 13:31:34,831 [WARNING] 🟡 [MEDIUM] Reconnaissance | 192.168.1.43:56728 → 10.0.0.1:443 | Port scan on well-known service port | Action: LOGGED
+2026-06-10 13:31:34,855 [WARNING] 🟡 [MEDIUM] Reconnaissance | 192.168.1.34:55875 → 10.0.0.1:443 | Port scan on well-known service port | Action: LOGGED
+2026-06-10 13:31:34,978 [WARNING] 🟠 [HIGH] DoS | 192.168.1.18:42671 → 192.168.1.1:25 | Possible SYN flood — bare SYN packet detected | Action: RATE_LIMITED
+2026-06-10 13:31:35,368 [WARNING] 🔵 [LOW] Reconnaissance | 192.168.1.15:55153 → 10.0.0.1:0 | ICMP sweep — network host discovery | Action: LOGGED
+2026-06-10 13:31:35,481 [WARNING] 🟡 [MEDIUM] Reconnaissance | 192.168.1.11:4287 → 10.0.0.1:22 | Port scan on well-known service port | Action: LOGGED
+2026-06-10 13:31:35,548 [WARNING] 🟡 [MEDIUM] Reconnaissance | 192.168.1.21:18256 → 10.0.0.1:443 | Port scan on well-known service port | Action: LOGGED
+2026-06-10 13:31:35,765 [WARNING] 🟡 [MEDIUM] Reconnaissance | 192.168.1.28:64965 → 10.0.0.1:80 | Port scan on well-known service port | Action: LOGGED
+2026-06-10 13:31:35,839 [WARNING] 🔵 [LOW] Reconnaissance | 192.168.1.16:43539 → 10.0.0.1:0 | ICMP sweep — network host discovery | Action: LOGGED
+2026-06-10 13:31:35,998 [WARNING] 🟡 [MEDIUM] Reconnaissance | 192.168.1.45:17326 → 10.0.0.1:22 | Port scan on well-known service port | Action: LOGGED
+2026-06-10 13:31:36,072 [WARNING] 🟠 [HIGH] DoS | 192.168.1.27:52204 → 192.168.1.1:25 | Possible SYN flood — bare SYN packet detected | Action: RATE_LIMITED
+2026-06-10 13:31:36,297 [WARNING] 🔵 [LOW] Reconnaissance | 192.168.1.22:6552 → 10.0.0.1:0 | ICMP sweep — network host discovery | Action: LOGGED
+2026-06-10 13:31:36,313 [WARNING] 🔵 [LOW] Reconnaissance | 192.168.1.26:16716 → 192.168.1.1:0 | ICMP sweep — network host discovery | Action: LOGGED
+2026-06-10 13:31:36,371 [WARNING] 🟠 [HIGH] DoS | 192.168.1.26:40384 → 10.0.0.1:25 | Possible SYN flood — bare SYN packet detected | Action: RATE_LIMITED
+2026-06-10 13:31:36,528 [WARNING] 🟡 [MEDIUM] Reconnaissance | 192.168.1.31:29841 → 192.168.1.1:443 | Port scan on well-known service port | Action: LOGGED
+2026-06-10 13:31:36,929 [WARNING] 🟡 [MEDIUM] Reconnaissance | 192.168.1.20:46516 → 192.168.1.1:80 | Port scan on well-known service port | Action: LOGGED
+2026-06-10 13:31:37,040 [WARNING] 🟡 [MEDIUM] Reconnaissance | 192.168.1.48:34626 → 10.0.0.1:443 | Port scan on well-known service port | Action: LOGGED
+2026-06-10 13:31:37,174 [WARNING] 🟡 [MEDIUM] Reconnaissance | 192.168.1.32:30248 → 192.168.1.100:22 | Port scan on well-known service port | Action: LOGGED
+2026-06-10 13:31:37,258 [WARNING] 🟡 [MEDIUM] Reconnaissance | 192.168.1.23:31706 → 192.168.1.100:22 | Port scan on well-known service port | Action: LOGGED
+2026-06-10 13:31:37,343 [WARNING] 🟡 [MEDIUM] Reconnaissance | 192.168.1.24:62181 → 192.168.1.100:80 | Port scan on well-known service port | Action: LOGGED
+2026-06-10 13:31:37,403 [WARNING] 🟠 [HIGH] DoS | 192.168.1.38:56636 → 10.0.0.1:25 | Possible SYN flood — bare SYN packet detected | Action: RATE_LIMITED
+2026-06-10 13:31:37,470 [WARNING] 🟡 [MEDIUM] Reconnaissance | 192.168.1.23:53952 → 10.0.0.1:80 | Port scan on well-known service port | Action: LOGGED
+2026-06-10 13:31:37,513 [WARNING] [RESPONSE] BLOCKED 192.168.1.23 — Threat score 21
+2026-06-10 13:31:37,514 [WARNING] 🟡 [MEDIUM] Reconnaissance | 192.168.1.23:39737 → 192.168.1.100:80 | Port scan on well-known service port | Action: BLOCKED
+2026-06-10 13:31:37,586 [INFO] ============================================================
+2026-06-10 13:31:37,587 [INFO] NIDS SESSION COMPLETE
+2026-06-10 13:31:37,588 [INFO]   Packets inspected : 300
+2026-06-10 13:31:37,589 [INFO]   Clean packets     : 79
+2026-06-10 13:31:37,590 [INFO]   Malicious packets : 148
+2026-06-10 13:31:37,592 [INFO]   Total alerts      : 148
+2026-06-10 13:31:37,593 [INFO]   Blocked IPs       : 8
+2026-06-10 13:31:37,593 [INFO]   Quarantined IPs   : 0
+2026-06-10 13:31:37,595 [INFO]   Top Threat IPs:
+2026-06-10 13:31:37,597 [INFO]     192.168.1.47 — score 24
+2026-06-10 13:31:37,599 [INFO]     185.220.101.5 — score 23
+2026-06-10 13:31:37,600 [INFO]     203.0.113.42 — score 23
+2026-06-10 13:31:37,603 [INFO]     172.16.0.200 — score 21
+2026-06-10 13:31:37,604 [INFO]     192.168.1.23 — score 21
+2026-06-10 13:31:37,606 [INFO] ============================================================
+2026-06-10 13:31:37,609 [INFO] Reports saved to reports/session_report.json
+2026-06-10 13:32:40,865 [INFO] Loaded 15 detection rules from rules/custom.rules
+2026-06-10 13:32:40,885 [INFO] New session started — previous alerts and response state cleared
+2026-06-10 13:32:40,887 [INFO] Starting NIDS simulation — 300 packets, 30% attack ratio
+2026-06-10 13:32:40,903 [WARNING] 🟡 [MEDIUM] Reconnaissance | 10.0.0.99:34290 → 192.168.1.1:21 | Port scan on well-known service port | Action: LOGGED
+2026-06-10 13:32:40,955 [WARNING] 🟠 [HIGH] DoS | 203.0.113.42:36114 → 10.0.0.1:23 | Possible SYN flood — bare SYN packet detected | Action: RATE_LIMITED
+2026-06-10 13:32:41,103 [WARNING] 🟠 [HIGH] DoS | 10.0.0.99:35576 → 10.0.0.1:3389 | Possible SYN flood — bare SYN packet detected | Action: RATE_LIMITED
+2026-06-10 13:32:41,186 [WARNING] 🟡 [MEDIUM] Reconnaissance | 185.220.101.5:29820 → 10.0.0.1:443 | Port scan on well-known service port | Action: LOGGED
+2026-06-10 13:32:41,216 [WARNING] 🟡 [MEDIUM] Reconnaissance | 192.168.1.33:38864 → 192.168.1.100:80 | Port scan on well-known service port | Action: LOGGED
+2026-06-10 13:32:41,300 [WARNING] 🟡 [MEDIUM] Reconnaissance | 192.168.1.38:13384 → 192.168.1.1:443 | Port scan on well-known service port | Action: LOGGED
+2026-06-10 13:32:41,321 [WARNING] 🟠 [HIGH] DoS | 192.168.1.25:17856 → 192.168.1.1:25 | Possible SYN flood — bare SYN packet detected | Action: RATE_LIMITED
+2026-06-10 13:32:41,363 [WARNING] 🟡 [MEDIUM] Reconnaissance | 192.168.1.38:11055 → 10.0.0.1:80 | Port scan on well-known service port | Action: LOGGED
+2026-06-10 13:32:41,401 [WARNING] 🔵 [LOW] Reconnaissance | 185.220.101.5:5161 → 192.168.1.1:0 | ICMP sweep — network host discovery | Action: LOGGED
+2026-06-10 13:32:41,444 [WARNING] 🟡 [MEDIUM] Reconnaissance | 192.168.1.10:53252 → 10.0.0.1:80 | Port scan on well-known service port | Action: LOGGED
+2026-06-10 13:32:41,481 [WARNING] 🟠 [HIGH] Data Exfiltration | 203.0.113.42:36480 → 10.0.0.1:53 | Suspicious DNS query — possible tunnelling | Action: RATE_LIMITED
+2026-06-10 13:32:41,511 [WARNING] 🟡 [MEDIUM] Reconnaissance | 185.220.101.5:38311 → 192.168.1.1:8080 | Port scan on well-known service port | Action: LOGGED
+2026-06-10 13:32:41,580 [WARNING] [RESPONSE] BLOCKED 45.33.32.156 — CRITICAL alert: Reverse shell / C2 beacon detected
+2026-06-10 13:32:41,584 [WARNING] 🔴 [CRITICAL] Malware / C2 | 45.33.32.156:49763 → 10.0.0.1:4444 | Reverse shell / C2 beacon detected | Action: BLOCKED
+2026-06-10 13:32:41,613 [WARNING] 🟡 [MEDIUM] Reconnaissance | 192.168.1.32:8116 → 192.168.1.100:443 | Port scan on well-known service port | Action: LOGGED
+2026-06-10 13:32:41,662 [WARNING] 🟡 [MEDIUM] Reconnaissance | 192.168.1.10:18155 → 192.168.1.100:80 | Port scan on well-known service port | Action: LOGGED
+2026-06-10 13:32:41,715 [WARNING] 🟡 [MEDIUM] Reconnaissance | 192.168.1.21:40814 → 192.168.1.1:80 | Port scan on well-known service port | Action: LOGGED
+2026-06-10 13:32:41,794 [WARNING] 🟡 [MEDIUM] Reconnaissance | 192.168.1.28:27015 → 192.168.1.100:22 | Port scan on well-known service port | Action: LOGGED
+2026-06-10 13:32:41,842 [WARNING] 🟡 [MEDIUM] Reconnaissance | 192.168.1.28:37378 → 10.0.0.1:22 | Port scan on well-known service port | Action: LOGGED
+2026-06-10 13:32:41,864 [WARNING] 🟡 [MEDIUM] Reconnaissance | 172.16.0.200:29925 → 10.0.0.1:8080 | Port scan on well-known service port | Action: LOGGED
+2026-06-10 13:32:41,974 [WARNING] 🟡 [MEDIUM] Reconnaissance | 192.168.1.17:54833 → 192.168.1.1:443 | Port scan on well-known service port | Action: LOGGED
+2026-06-10 13:32:42,113 [WARNING] 🟡 [MEDIUM] Reconnaissance | 192.168.1.46:64835 → 192.168.1.100:80 | Port scan on well-known service port | Action: LOGGED
+2026-06-10 13:32:42,169 [WARNING] 🟡 [MEDIUM] Reconnaissance | 192.168.1.33:35095 → 192.168.1.1:443 | Port scan on well-known service port | Action: LOGGED
+2026-06-10 13:32:42,344 [WARNING] 🟡 [MEDIUM] Reconnaissance | 192.168.1.47:18094 → 192.168.1.1:80 | Port scan on well-known service port | Action: LOGGED
+2026-06-10 13:32:42,382 [WARNING] 🟠 [HIGH] DoS | 192.168.1.16:16985 → 192.168.1.1:25 | Possible SYN flood — bare SYN packet detected | Action: RATE_LIMITED
+2026-06-10 13:32:42,423 [WARNING] 🟡 [MEDIUM] Reconnaissance | 192.168.1.23:11666 → 192.168.1.1:80 | Port scan on well-known service port | Action: LOGGED
+2026-06-10 13:32:42,480 [WARNING] 🟡 [MEDIUM] Reconnaissance | 192.168.1.37:33441 → 10.0.0.1:22 | Port scan on well-known service port | Action: LOGGED
+2026-06-10 13:32:42,589 [WARNING] 🟠 [HIGH] DoS | 172.16.0.200:20491 → 192.168.1.1:3306 | Possible SYN flood — bare SYN packet detected | Action: RATE_LIMITED
+2026-06-10 13:32:42,611 [WARNING] 🔵 [LOW] Reconnaissance | 192.168.1.14:28935 → 10.0.0.1:0 | ICMP sweep — network host discovery | Action: LOGGED
+2026-06-10 13:32:42,709 [WARNING] 🟠 [HIGH] DoS | 172.16.0.200:5989 → 192.168.1.100:23 | Possible SYN flood — bare SYN packet detected | Action: RATE_LIMITED
+2026-06-10 13:32:42,890 [WARNING] 🟡 [MEDIUM] Reconnaissance | 203.0.113.42:40289 → 192.168.1.100:80 | Port scan on well-known service port | Action: LOGGED
+2026-06-10 13:32:42,959 [WARNING] 🟠 [HIGH] DoS | 192.168.1.25:40070 → 192.168.1.1:25 | Possible SYN flood — bare SYN packet detected | Action: RATE_LIMITED
+2026-06-10 13:32:42,989 [WARNING] 🟡 [MEDIUM] Reconnaissance | 192.168.1.45:40023 → 192.168.1.100:80 | Port scan on well-known service port | Action: LOGGED
+2026-06-10 13:32:43,043 [WARNING] 🟡 [MEDIUM] Reconnaissance | 192.168.1.41:9546 → 10.0.0.1:80 | Port scan on well-known service port | Action: LOGGED
+2026-06-10 13:32:43,089 [WARNING] 🟡 [MEDIUM] Reconnaissance | 192.168.1.39:25851 → 10.0.0.1:22 | Port scan on well-known service port | Action: LOGGED
+2026-06-10 13:32:43,124 [WARNING] 🟠 [HIGH] DoS | 192.168.1.31:56163 → 192.168.1.100:25 | Possible SYN flood — bare SYN packet detected | Action: RATE_LIMITED
+2026-06-10 13:32:43,260 [WARNING] 🔵 [LOW] Reconnaissance | 172.16.0.200:41321 → 10.0.0.1:0 | ICMP sweep — network host discovery | Action: LOGGED
+2026-06-10 13:32:43,311 [WARNING] 🟡 [MEDIUM] Reconnaissance | 185.220.101.5:59882 → 192.168.1.100:443 | Port scan on well-known service port | Action: LOGGED
+2026-06-10 13:32:43,372 [WARNING] 🟠 [HIGH] DoS | 192.168.1.30:29945 → 192.168.1.1:25 | Possible SYN flood — bare SYN packet detected | Action: RATE_LIMITED
+2026-06-10 13:32:43,412 [WARNING] 🟠 [HIGH] DoS | 203.0.113.42:30231 → 10.0.0.1:3389 | Possible SYN flood — bare SYN packet detected | Action: RATE_LIMITED
+2026-06-10 13:32:43,640 [WARNING] 🟠 [HIGH] DoS | 192.168.1.46:42004 → 192.168.1.100:25 | Possible SYN flood — bare SYN packet detected | Action: RATE_LIMITED
+2026-06-10 13:32:43,680 [WARNING] 🟡 [MEDIUM] Reconnaissance | 185.220.101.5:56832 → 192.168.1.100:21 | Port scan on well-known service port | Action: LOGGED
+2026-06-10 13:32:43,722 [WARNING] 🟠 [HIGH] DoS | 192.168.1.39:50442 → 192.168.1.100:25 | Possible SYN flood — bare SYN packet detected | Action: RATE_LIMITED
+2026-06-10 13:32:43,776 [WARNING] 🟡 [MEDIUM] Reconnaissance | 192.168.1.49:52336 → 10.0.0.1:443 | Port scan on well-known service port | Action: LOGGED
+2026-06-10 13:32:43,921 [WARNING] 🟡 [MEDIUM] Reconnaissance | 192.168.1.25:50354 → 10.0.0.1:443 | Port scan on well-known service port | Action: LOGGED
+2026-06-10 13:32:43,990 [WARNING] 🟠 [HIGH] DoS | 192.168.1.41:42103 → 10.0.0.1:25 | Possible SYN flood — bare SYN packet detected | Action: RATE_LIMITED
+2026-06-10 13:32:44,104 [WARNING] 🔵 [LOW] Reconnaissance | 192.168.1.33:17217 → 10.0.0.1:0 | ICMP sweep — network host discovery | Action: LOGGED
+2026-06-10 13:32:44,190 [WARNING] 🟡 [MEDIUM] Reconnaissance | 192.168.1.34:62009 → 10.0.0.1:443 | Port scan on well-known service port | Action: LOGGED
+2026-06-10 13:32:44,242 [WARNING] 🟠 [HIGH] DoS | 192.168.1.37:2242 → 192.168.1.1:25 | Possible SYN flood — bare SYN packet detected | Action: RATE_LIMITED
+2026-06-10 13:32:44,289 [WARNING] 🔵 [LOW] Reconnaissance | 192.168.1.37:24294 → 192.168.1.1:0 | ICMP sweep — network host discovery | Action: LOGGED
+2026-06-10 13:32:44,338 [WARNING] 🟠 [HIGH] DoS | 198.51.100.77:19460 → 192.168.1.100:3389 | Possible SYN flood — bare SYN packet detected | Action: RATE_LIMITED
+2026-06-10 13:32:44,393 [WARNING] 🔵 [LOW] Reconnaissance | 192.168.1.29:59809 → 10.0.0.1:0 | ICMP sweep — network host discovery | Action: LOGGED
+2026-06-10 13:32:44,454 [WARNING] 🟠 [HIGH] DoS | 10.0.0.99:42639 → 192.168.1.1:23 | Possible SYN flood — bare SYN packet detected | Action: RATE_LIMITED
+2026-06-10 13:32:44,500 [WARNING] 🟡 [MEDIUM] Reconnaissance | 192.168.1.36:64190 → 192.168.1.1:443 | Port scan on well-known service port | Action: LOGGED
+2026-06-10 13:32:44,522 [WARNING] 🟡 [MEDIUM] Reconnaissance | 192.168.1.35:16007 → 192.168.1.100:443 | Port scan on well-known service port | Action: LOGGED
+2026-06-10 13:32:44,554 [WARNING] 🟠 [HIGH] DoS | 192.168.1.28:57207 → 192.168.1.1:25 | Possible SYN flood — bare SYN packet detected | Action: RATE_LIMITED
+2026-06-10 13:32:44,721 [WARNING] 🟡 [MEDIUM] Reconnaissance | 192.168.1.25:55814 → 10.0.0.1:22 | Port scan on well-known service port | Action: LOGGED
+2026-06-10 13:32:44,823 [WARNING] 🟡 [MEDIUM] Reconnaissance | 192.168.1.19:64716 → 192.168.1.1:22 | Port scan on well-known service port | Action: LOGGED
+2026-06-10 13:32:44,900 [WARNING] 🟡 [MEDIUM] Reconnaissance | 10.0.0.99:6119 → 192.168.1.100:443 | Port scan on well-known service port | Action: LOGGED
+2026-06-10 13:32:44,954 [WARNING] 🟠 [HIGH] DoS | 192.168.1.43:29131 → 10.0.0.1:25 | Possible SYN flood — bare SYN packet detected | Action: RATE_LIMITED
+2026-06-10 13:32:45,087 [WARNING] 🟡 [MEDIUM] Reconnaissance | 192.168.1.33:34834 → 192.168.1.1:80 | Port scan on well-known service port | Action: LOGGED
+2026-06-10 13:32:45,111 [WARNING] 🟡 [MEDIUM] Reconnaissance | 172.16.0.200:10513 → 192.168.1.100:443 | Port scan on well-known service port | Action: LOGGED
+2026-06-10 13:32:45,150 [WARNING] 🟡 [MEDIUM] Reconnaissance | 10.0.0.99:27101 → 192.168.1.1:80 | Port scan on well-known service port | Action: LOGGED
+2026-06-10 13:32:45,204 [WARNING] 🟡 [MEDIUM] Reconnaissance | 192.168.1.18:58933 → 10.0.0.1:443 | Port scan on well-known service port | Action: LOGGED
+2026-06-10 13:32:45,270 [WARNING] 🔵 [LOW] Reconnaissance | 192.168.1.35:1470 → 10.0.0.1:0 | ICMP sweep — network host discovery | Action: LOGGED
+2026-06-10 13:32:45,318 [WARNING] 🟡 [MEDIUM] Reconnaissance | 192.168.1.23:12260 → 192.168.1.100:443 | Port scan on well-known service port | Action: LOGGED
+2026-06-10 13:32:45,364 [WARNING] 🟠 [HIGH] Data Exfiltration | 198.51.100.77:41240 → 10.0.0.1:53 | Suspicious DNS query — possible tunnelling | Action: RATE_LIMITED
+2026-06-10 13:32:45,385 [WARNING] 🔵 [LOW] Reconnaissance | 192.168.1.46:4759 → 10.0.0.1:0 | ICMP sweep — network host discovery | Action: LOGGED
+2026-06-10 13:32:45,452 [WARNING] 🟡 [MEDIUM] Reconnaissance | 192.168.1.38:33663 → 192.168.1.1:22 | Port scan on well-known service port | Action: LOGGED
+2026-06-10 13:32:45,484 [WARNING] 🟡 [MEDIUM] Reconnaissance | 192.168.1.26:10217 → 192.168.1.1:443 | Port scan on well-known service port | Action: LOGGED
+2026-06-10 13:32:45,520 [WARNING] 🟡 [MEDIUM] Reconnaissance | 192.168.1.48:36470 → 192.168.1.1:80 | Port scan on well-known service port | Action: LOGGED
+2026-06-10 13:32:45,606 [WARNING] 🟡 [MEDIUM] Reconnaissance | 192.168.1.19:51108 → 192.168.1.100:80 | Port scan on well-known service port | Action: LOGGED
+2026-06-10 13:32:45,700 [WARNING] 🟠 [HIGH] DoS | 192.168.1.32:6472 → 10.0.0.1:25 | Possible SYN flood — bare SYN packet detected | Action: RATE_LIMITED
+2026-06-10 13:32:45,790 [WARNING] 🟡 [MEDIUM] Reconnaissance | 192.168.1.11:35425 → 10.0.0.1:22 | Port scan on well-known service port | Action: LOGGED
+2026-06-10 13:32:45,848 [WARNING] 🟡 [MEDIUM] Reconnaissance | 192.168.1.11:40537 → 192.168.1.1:22 | Port scan on well-known service port | Action: LOGGED
+2026-06-10 13:32:45,864 [WARNING] 🟡 [MEDIUM] Reconnaissance | 192.168.1.15:8060 → 192.168.1.100:22 | Port scan on well-known service port | Action: LOGGED
+2026-06-10 13:32:45,953 [WARNING] 🟡 [MEDIUM] Reconnaissance | 192.168.1.18:18813 → 10.0.0.1:443 | Port scan on well-known service port | Action: LOGGED
+2026-06-10 13:32:45,984 [WARNING] 🔵 [LOW] Reconnaissance | 192.168.1.42:25798 → 10.0.0.1:0 | ICMP sweep — network host discovery | Action: LOGGED
+2026-06-10 13:32:46,017 [WARNING] 🔵 [LOW] Reconnaissance | 185.220.101.5:58712 → 192.168.1.1:0 | ICMP sweep — network host discovery | Action: LOGGED
+2026-06-10 13:32:46,076 [WARNING] 🟠 [HIGH] DoS | 198.51.100.77:10123 → 192.168.1.1:23 | Possible SYN flood — bare SYN packet detected | Action: RATE_LIMITED
+2026-06-10 13:32:46,116 [WARNING] 🟠 [HIGH] DoS | 192.168.1.38:4584 → 10.0.0.1:25 | Possible SYN flood — bare SYN packet detected | Action: RATE_LIMITED
+2026-06-10 13:32:46,173 [WARNING] 🔵 [LOW] Reconnaissance | 192.168.1.12:5114 → 192.168.1.1:0 | ICMP sweep — network host discovery | Action: LOGGED
+2026-06-10 13:32:46,385 [WARNING] 🔵 [LOW] Reconnaissance | 192.168.1.49:26770 → 192.168.1.1:0 | ICMP sweep — network host discovery | Action: LOGGED
+2026-06-10 13:32:46,485 [WARNING] 🔵 [LOW] Reconnaissance | 192.168.1.10:26631 → 192.168.1.100:0 | ICMP sweep — network host discovery | Action: LOGGED
+2026-06-10 13:32:46,540 [WARNING] [RESPONSE] BLOCKED 198.51.100.77 — CRITICAL alert: Reverse shell / C2 beacon detected
+2026-06-10 13:32:46,549 [WARNING] 🔴 [CRITICAL] Malware / C2 | 198.51.100.77:28947 → 10.0.0.1:4444 | Reverse shell / C2 beacon detected | Action: BLOCKED
+2026-06-10 13:32:46,622 [WARNING] [RESPONSE] BLOCKED 172.16.0.200 — Threat score 22
+2026-06-10 13:32:46,624 [WARNING] 🟠 [HIGH] DoS | 172.16.0.200:20770 → 10.0.0.1:23 | Possible SYN flood — bare SYN packet detected | Action: BLOCKED
+2026-06-10 13:32:46,707 [WARNING] [RESPONSE] BLOCKED 10.0.0.99 — CRITICAL alert: Reverse shell / C2 beacon detected
+2026-06-10 13:32:46,711 [WARNING] 🔴 [CRITICAL] Malware / C2 | 10.0.0.99:11901 → 192.168.1.100:4444 | Reverse shell / C2 beacon detected | Action: BLOCKED
+2026-06-10 13:32:46,845 [WARNING] 🟡 [MEDIUM] Reconnaissance | 192.168.1.18:16331 → 10.0.0.1:22 | Port scan on well-known service port | Action: LOGGED
+2026-06-10 13:32:47,031 [WARNING] 🟡 [MEDIUM] Reconnaissance | 192.168.1.32:57791 → 192.168.1.100:80 | Port scan on well-known service port | Action: LOGGED
+2026-06-10 13:32:47,091 [WARNING] 🟡 [MEDIUM] Reconnaissance | 192.168.1.23:45880 → 192.168.1.100:443 | Port scan on well-known service port | Action: LOGGED
+2026-06-10 13:32:47,183 [WARNING] [RESPONSE] BLOCKED 203.0.113.42 — Threat score 23
+2026-06-10 13:32:47,185 [WARNING] 🟠 [HIGH] DoS | 203.0.113.42:4741 → 10.0.0.1:3306 | Possible SYN flood — bare SYN packet detected | Action: BLOCKED
+2026-06-10 13:32:47,202 [WARNING] 🟡 [MEDIUM] Reconnaissance | 192.168.1.35:13260 → 10.0.0.1:80 | Port scan on well-known service port | Action: LOGGED
+2026-06-10 13:32:47,244 [WARNING] 🟡 [MEDIUM] Reconnaissance | 192.168.1.10:22985 → 10.0.0.1:443 | Port scan on well-known service port | Action: LOGGED
+2026-06-10 13:32:47,296 [WARNING] 🟡 [MEDIUM] Reconnaissance | 192.168.1.18:60065 → 192.168.1.1:80 | Port scan on well-known service port | Action: LOGGED
+2026-06-10 13:32:47,438 [WARNING] 🟡 [MEDIUM] Reconnaissance | 192.168.1.47:54133 → 192.168.1.1:443 | Port scan on well-known service port | Action: LOGGED
+2026-06-10 13:32:47,670 [WARNING] 🟡 [MEDIUM] Reconnaissance | 192.168.1.48:43305 → 192.168.1.100:80 | Port scan on well-known service port | Action: LOGGED
+2026-06-10 13:32:47,766 [WARNING] 🟡 [MEDIUM] Reconnaissance | 192.168.1.41:40550 → 192.168.1.100:443 | Port scan on well-known service port | Action: LOGGED
+2026-06-10 13:32:47,869 [WARNING] 🟠 [HIGH] DoS | 192.168.1.47:5679 → 10.0.0.1:25 | Possible SYN flood — bare SYN packet detected | Action: RATE_LIMITED
+2026-06-10 13:32:47,926 [WARNING] 🟡 [MEDIUM] Reconnaissance | 192.168.1.12:62253 → 192.168.1.100:443 | Port scan on well-known service port | Action: LOGGED
+2026-06-10 13:32:47,983 [WARNING] 🟡 [MEDIUM] Reconnaissance | 192.168.1.23:18786 → 192.168.1.100:80 | Port scan on well-known service port | Action: LOGGED
+2026-06-10 13:32:48,091 [WARNING] 🟡 [MEDIUM] Reconnaissance | 192.168.1.36:6006 → 10.0.0.1:80 | Port scan on well-known service port | Action: LOGGED
+2026-06-10 13:32:48,148 [WARNING] 🟡 [MEDIUM] Reconnaissance | 192.168.1.10:7221 → 10.0.0.1:443 | Port scan on well-known service port | Action: LOGGED
+2026-06-10 13:32:48,207 [WARNING] 🟡 [MEDIUM] Reconnaissance | 192.168.1.14:37091 → 192.168.1.100:443 | Port scan on well-known service port | Action: LOGGED
+2026-06-10 13:32:48,405 [WARNING] 🟡 [MEDIUM] Reconnaissance | 192.168.1.33:2524 → 192.168.1.1:22 | Port scan on well-known service port | Action: LOGGED
+2026-06-10 13:32:48,481 [WARNING] 🟡 [MEDIUM] Reconnaissance | 192.168.1.21:12650 → 10.0.0.1:80 | Port scan on well-known service port | Action: LOGGED
+2026-06-10 13:32:48,557 [WARNING] 🟡 [MEDIUM] Reconnaissance | 192.168.1.29:52813 → 192.168.1.1:22 | Port scan on well-known service port | Action: LOGGED
+2026-06-10 13:32:48,636 [WARNING] 🟡 [MEDIUM] Reconnaissance | 192.168.1.24:49534 → 10.0.0.1:22 | Port scan on well-known service port | Action: LOGGED
+2026-06-10 13:32:48,729 [WARNING] 🟡 [MEDIUM] Reconnaissance | 192.168.1.34:54661 → 192.168.1.100:443 | Port scan on well-known service port | Action: LOGGED
+2026-06-10 13:32:48,773 [WARNING] 🟠 [HIGH] DoS | 192.168.1.22:19435 → 192.168.1.100:25 | Possible SYN flood — bare SYN packet detected | Action: RATE_LIMITED
+2026-06-10 13:32:48,840 [WARNING] 🟡 [MEDIUM] Reconnaissance | 192.168.1.17:19402 → 10.0.0.1:443 | Port scan on well-known service port | Action: LOGGED
+2026-06-10 13:32:48,867 [WARNING] 🟠 [HIGH] DoS | 192.168.1.40:53756 → 192.168.1.100:25 | Possible SYN flood — bare SYN packet detected | Action: RATE_LIMITED
+2026-06-10 13:32:48,884 [WARNING] 🔵 [LOW] Reconnaissance | 192.168.1.34:2803 → 192.168.1.1:0 | ICMP sweep — network host discovery | Action: LOGGED
+2026-06-10 13:32:48,932 [WARNING] 🟡 [MEDIUM] Reconnaissance | 192.168.1.20:13024 → 192.168.1.1:443 | Port scan on well-known service port | Action: LOGGED
+2026-06-10 13:32:49,071 [WARNING] 🟡 [MEDIUM] Reconnaissance | 192.168.1.17:64173 → 192.168.1.100:443 | Port scan on well-known service port | Action: LOGGED
+2026-06-10 13:32:49,166 [WARNING] 🟡 [MEDIUM] Reconnaissance | 192.168.1.39:16518 → 192.168.1.1:443 | Port scan on well-known service port | Action: LOGGED
+2026-06-10 13:32:49,280 [WARNING] 🟡 [MEDIUM] Reconnaissance | 192.168.1.33:42159 → 192.168.1.100:443 | Port scan on well-known service port | Action: LOGGED
+2026-06-10 13:32:49,449 [WARNING] 🟡 [MEDIUM] Reconnaissance | 192.168.1.21:40189 → 192.168.1.100:80 | Port scan on well-known service port | Action: LOGGED
+2026-06-10 13:32:49,498 [WARNING] 🔵 [LOW] Reconnaissance | 192.168.1.38:36077 → 192.168.1.1:0 | ICMP sweep — network host discovery | Action: LOGGED
+2026-06-10 13:32:49,538 [WARNING] 🔵 [LOW] Reconnaissance | 192.168.1.25:24007 → 10.0.0.1:0 | ICMP sweep — network host discovery | Action: LOGGED
+2026-06-10 13:32:49,635 [WARNING] 🔵 [LOW] Reconnaissance | 192.168.1.17:8701 → 192.168.1.100:0 | ICMP sweep — network host discovery | Action: LOGGED
+2026-06-10 13:32:49,716 [WARNING] 🟡 [MEDIUM] Reconnaissance | 192.168.1.23:23130 → 10.0.0.1:443 | Port scan on well-known service port | Action: LOGGED
+2026-06-10 13:32:49,939 [WARNING] 🔵 [LOW] Reconnaissance | 192.168.1.45:42156 → 192.168.1.100:0 | ICMP sweep — network host discovery | Action: LOGGED
+2026-06-10 13:32:49,974 [WARNING] 🔵 [LOW] Reconnaissance | 192.168.1.14:14747 → 10.0.0.1:0 | ICMP sweep — network host discovery | Action: LOGGED
+2026-06-10 13:32:50,211 [WARNING] 🔵 [LOW] Reconnaissance | 192.168.1.41:4977 → 192.168.1.100:0 | ICMP sweep — network host discovery | Action: LOGGED
+2026-06-10 13:32:50,260 [WARNING] 🟡 [MEDIUM] Reconnaissance | 192.168.1.39:45719 → 10.0.0.1:80 | Port scan on well-known service port | Action: LOGGED
+2026-06-10 13:32:50,456 [WARNING] 🟡 [MEDIUM] Reconnaissance | 192.168.1.38:53445 → 192.168.1.100:22 | Port scan on well-known service port | Action: LOGGED
+2026-06-10 13:32:50,513 [WARNING] 🔵 [LOW] Reconnaissance | 192.168.1.16:6462 → 192.168.1.1:0 | ICMP sweep — network host discovery | Action: LOGGED
+2026-06-10 13:32:50,605 [WARNING] 🟡 [MEDIUM] Reconnaissance | 192.168.1.29:7015 → 192.168.1.100:80 | Port scan on well-known service port | Action: LOGGED
+2026-06-10 13:32:50,658 [WARNING] [RESPONSE] BLOCKED 192.168.1.38 — Threat score 23
+2026-06-10 13:32:50,659 [WARNING] 🟠 [HIGH] DoS | 192.168.1.38:64449 → 10.0.0.1:25 | Possible SYN flood — bare SYN packet detected | Action: BLOCKED
+2026-06-10 13:32:50,803 [WARNING] 🟡 [MEDIUM] Reconnaissance | 192.168.1.40:28329 → 192.168.1.1:443 | Port scan on well-known service port | Action: LOGGED
+2026-06-10 13:32:50,965 [WARNING] 🟡 [MEDIUM] Reconnaissance | 192.168.1.49:21146 → 192.168.1.100:443 | Port scan on well-known service port | Action: LOGGED
+2026-06-10 13:32:51,036 [WARNING] 🟡 [MEDIUM] Reconnaissance | 192.168.1.47:54973 → 192.168.1.100:22 | Port scan on well-known service port | Action: LOGGED
+2026-06-10 13:32:51,130 [WARNING] 🟡 [MEDIUM] Reconnaissance | 192.168.1.23:58286 → 192.168.1.1:443 | Port scan on well-known service port | Action: LOGGED
+2026-06-10 13:32:51,179 [WARNING] 🟡 [MEDIUM] Reconnaissance | 192.168.1.12:23581 → 192.168.1.100:443 | Port scan on well-known service port | Action: LOGGED
+2026-06-10 13:32:51,232 [WARNING] 🟠 [HIGH] DoS | 192.168.1.19:49916 → 192.168.1.1:25 | Possible SYN flood — bare SYN packet detected | Action: RATE_LIMITED
+2026-06-10 13:32:51,309 [WARNING] 🟠 [HIGH] DoS | 192.168.1.43:52273 → 10.0.0.1:25 | Possible SYN flood — bare SYN packet detected | Action: RATE_LIMITED
+2026-06-10 13:32:51,368 [WARNING] 🟡 [MEDIUM] Reconnaissance | 192.168.1.37:49946 → 192.168.1.1:22 | Port scan on well-known service port | Action: LOGGED
+2026-06-10 13:32:51,520 [WARNING] 🟡 [MEDIUM] Reconnaissance | 192.168.1.11:17162 → 192.168.1.100:80 | Port scan on well-known service port | Action: LOGGED
+2026-06-10 13:32:51,542 [WARNING] 🟡 [MEDIUM] Reconnaissance | 192.168.1.32:29549 → 192.168.1.100:80 | Port scan on well-known service port | Action: LOGGED
+2026-06-10 13:32:51,705 [WARNING] 🟡 [MEDIUM] Reconnaissance | 192.168.1.42:19347 → 10.0.0.1:22 | Port scan on well-known service port | Action: LOGGED
+2026-06-10 13:32:51,754 [WARNING] 🟡 [MEDIUM] Reconnaissance | 192.168.1.21:48825 → 192.168.1.1:22 | Port scan on well-known service port | Action: LOGGED
+2026-06-10 13:32:52,053 [WARNING] 🟡 [MEDIUM] Reconnaissance | 192.168.1.24:9069 → 192.168.1.1:443 | Port scan on well-known service port | Action: LOGGED
+2026-06-10 13:32:52,096 [WARNING] 🟡 [MEDIUM] Reconnaissance | 192.168.1.19:54002 → 192.168.1.1:80 | Port scan on well-known service port | Action: LOGGED
+2026-06-10 13:32:52,139 [WARNING] 🟡 [MEDIUM] Reconnaissance | 185.220.101.5:43369 → 192.168.1.100:443 | Port scan on well-known service port | Action: LOGGED
+2026-06-10 13:32:52,225 [WARNING] 🟡 [MEDIUM] Reconnaissance | 192.168.1.39:47687 → 10.0.0.1:80 | Port scan on well-known service port | Action: LOGGED
+2026-06-10 13:32:52,285 [WARNING] 🟡 [MEDIUM] Reconnaissance | 192.168.1.17:42676 → 192.168.1.100:22 | Port scan on well-known service port | Action: LOGGED
+2026-06-10 13:32:52,387 [WARNING] 🟡 [MEDIUM] Reconnaissance | 192.168.1.20:48957 → 10.0.0.1:443 | Port scan on well-known service port | Action: LOGGED
+2026-06-10 13:32:52,625 [WARNING] 🟡 [MEDIUM] Reconnaissance | 192.168.1.31:63022 → 10.0.0.1:80 | Port scan on well-known service port | Action: LOGGED
+2026-06-10 13:32:52,687 [WARNING] 🔵 [LOW] Reconnaissance | 192.168.1.20:13225 → 192.168.1.100:0 | ICMP sweep — network host discovery | Action: LOGGED
+2026-06-10 13:32:52,736 [WARNING] 🟡 [MEDIUM] Reconnaissance | 192.168.1.15:54747 → 10.0.0.1:443 | Port scan on well-known service port | Action: LOGGED
+2026-06-10 13:32:52,757 [WARNING] 🔵 [LOW] Reconnaissance | 192.168.1.26:14371 → 10.0.0.1:0 | ICMP sweep — network host discovery | Action: LOGGED
+2026-06-10 13:32:52,872 [WARNING] 🟡 [MEDIUM] Reconnaissance | 192.168.1.48:30977 → 10.0.0.1:22 | Port scan on well-known service port | Action: LOGGED
+2026-06-10 13:32:52,920 [WARNING] 🔵 [LOW] Reconnaissance | 185.220.101.5:42746 → 192.168.1.1:0 | ICMP sweep — network host discovery | Action: LOGGED
+2026-06-10 13:32:52,947 [WARNING] 🔵 [LOW] Reconnaissance | 192.168.1.44:47298 → 192.168.1.100:0 | ICMP sweep — network host discovery | Action: LOGGED
+2026-06-10 13:32:53,099 [WARNING] 🟡 [MEDIUM] Reconnaissance | 192.168.1.48:43276 → 192.168.1.100:443 | Port scan on well-known service port | Action: LOGGED
+2026-06-10 13:32:53,149 [WARNING] 🟡 [MEDIUM] Reconnaissance | 192.168.1.26:40178 → 192.168.1.1:443 | Port scan on well-known service port | Action: LOGGED
+2026-06-10 13:32:53,248 [WARNING] 🟡 [MEDIUM] Reconnaissance | 192.168.1.48:18900 → 10.0.0.1:22 | Port scan on well-known service port | Action: LOGGED
+2026-06-10 13:32:53,267 [WARNING] 🟡 [MEDIUM] Reconnaissance | 192.168.1.19:26751 → 192.168.1.100:443 | Port scan on well-known service port | Action: LOGGED
+2026-06-10 13:32:53,396 [WARNING] 🟡 [MEDIUM] Reconnaissance | 192.168.1.15:34423 → 192.168.1.100:443 | Port scan on well-known service port | Action: LOGGED
+2026-06-10 13:32:53,419 [WARNING] 🟡 [MEDIUM] Reconnaissance | 192.168.1.32:37644 → 10.0.0.1:22 | Port scan on well-known service port | Action: LOGGED
+2026-06-10 13:32:53,477 [WARNING] 🟡 [MEDIUM] Reconnaissance | 192.168.1.14:50647 → 192.168.1.1:22 | Port scan on well-known service port | Action: LOGGED
+2026-06-10 13:32:53,517 [INFO] ============================================================
+2026-06-10 13:32:53,519 [INFO] NIDS SESSION COMPLETE
+2026-06-10 13:32:53,519 [INFO]   Packets inspected : 300
+2026-06-10 13:32:53,520 [INFO]   Clean packets     : 81
+2026-06-10 13:32:53,521 [INFO]   Malicious packets : 160
+2026-06-10 13:32:53,522 [INFO]   Total alerts      : 160
+2026-06-10 13:32:53,524 [INFO]   Blocked IPs       : 6
+2026-06-10 13:32:53,525 [INFO]   Quarantined IPs   : 0
+2026-06-10 13:32:53,526 [INFO]   Top Threat IPs:
+2026-06-10 13:32:53,528 [INFO]     10.0.0.99 — score 29
+2026-06-10 13:32:53,530 [INFO]     198.51.100.77 — score 25
+2026-06-10 13:32:53,531 [INFO]     203.0.113.42 — score 23
+2026-06-10 13:32:53,532 [INFO]     192.168.1.38 — score 23
+2026-06-10 13:32:53,533 [INFO]     172.16.0.200 — score 22
+2026-06-10 13:32:53,534 [INFO] ============================================================
+2026-06-10 13:32:53,535 [INFO] Reports saved to reports/session_report.json
+2026-06-10 13:33:44,234 [INFO] Loaded 15 detection rules from rules/custom.rules
+2026-06-10 13:33:44,247 [INFO] New session started — previous alerts and response state cleared
+2026-06-10 13:33:44,250 [INFO] Starting NIDS simulation — 300 packets, 30% attack ratio
+2026-06-10 13:33:44,279 [WARNING] 🔵 [LOW] Reconnaissance | 172.16.0.200:8393 → 192.168.1.100:0 | ICMP sweep — network host discovery | Action: LOGGED
+2026-06-10 13:33:44,294 [WARNING] 🟡 [MEDIUM] Reconnaissance | 192.168.1.23:36824 → 192.168.1.1:22 | Port scan on well-known service port | Action: LOGGED
+2026-06-10 13:33:44,435 [WARNING] 🟠 [HIGH] DoS | 185.220.101.5:36111 → 192.168.1.1:80 | Possible SYN flood — bare SYN packet detected | Action: RATE_LIMITED
+2026-06-10 13:33:44,522 [WARNING] 🟠 [HIGH] DoS | 185.220.101.5:42803 → 192.168.1.100:23 | Possible SYN flood — bare SYN packet detected | Action: RATE_LIMITED
+2026-06-10 13:33:44,585 [WARNING] 🟡 [MEDIUM] Reconnaissance | 192.168.1.34:24770 → 192.168.1.1:80 | Port scan on well-known service port | Action: LOGGED
+2026-06-10 13:33:44,677 [WARNING] 🟡 [MEDIUM] Reconnaissance | 203.0.113.42:61251 → 192.168.1.1:80 | Port scan on well-known service port | Action: LOGGED
+2026-06-10 13:33:44,711 [WARNING] 🔵 [LOW] Reconnaissance | 192.168.1.12:50404 → 192.168.1.1:0 | ICMP sweep — network host discovery | Action: LOGGED
+2026-06-10 13:33:44,734 [WARNING] 🟡 [MEDIUM] Reconnaissance | 192.168.1.41:36313 → 10.0.0.1:80 | Port scan on well-known service port | Action: LOGGED
+2026-06-10 13:33:44,772 [WARNING] 🟠 [HIGH] DoS | 45.33.32.156:17446 → 192.168.1.1:3389 | Possible SYN flood — bare SYN packet detected | Action: RATE_LIMITED
+2026-06-10 13:33:44,888 [WARNING] 🟠 [HIGH] DoS | 192.168.1.19:55587 → 192.168.1.1:25 | Possible SYN flood — bare SYN packet detected | Action: RATE_LIMITED
+2026-06-10 13:33:45,005 [WARNING] 🟠 [HIGH] Data Exfiltration | 185.220.101.5:53956 → 10.0.0.1:53 | Suspicious DNS query — possible tunnelling | Action: RATE_LIMITED
+2026-06-10 13:33:45,092 [WARNING] 🟠 [HIGH] DoS | 45.33.32.156:50140 → 192.168.1.1:22 | Possible SYN flood — bare SYN packet detected | Action: RATE_LIMITED
+2026-06-10 13:33:45,143 [WARNING] 🟡 [MEDIUM] Reconnaissance | 192.168.1.23:35215 → 192.168.1.100:80 | Port scan on well-known service port | Action: LOGGED
+2026-06-10 13:33:45,173 [WARNING] 🟡 [MEDIUM] Reconnaissance | 185.220.101.5:1823 → 192.168.1.100:80 | Port scan on well-known service port | Action: LOGGED
+2026-06-10 13:33:45,189 [WARNING] 🟠 [HIGH] Data Exfiltration | 203.0.113.42:42867 → 10.0.0.1:53 | Suspicious DNS query — possible tunnelling | Action: RATE_LIMITED
+2026-06-10 13:33:45,209 [WARNING] 🟡 [MEDIUM] Reconnaissance | 192.168.1.15:16247 → 192.168.1.1:22 | Port scan on well-known service port | Action: LOGGED
+2026-06-10 13:33:45,254 [WARNING] 🟠 [HIGH] DoS | 198.51.100.77:42143 → 10.0.0.1:22 | Possible SYN flood — bare SYN packet detected | Action: RATE_LIMITED
+2026-06-10 13:33:45,295 [WARNING] 🔵 [LOW] Reconnaissance | 185.220.101.5:53755 → 10.0.0.1:0 | ICMP sweep — network host discovery | Action: LOGGED
+2026-06-10 13:33:45,320 [WARNING] 🔵 [LOW] Reconnaissance | 203.0.113.42:60347 → 192.168.1.100:0 | ICMP sweep — network host discovery | Action: LOGGED
+2026-06-10 13:33:45,338 [WARNING] 🟠 [HIGH] DoS | 10.0.0.99:11669 → 10.0.0.1:3389 | Possible SYN flood — bare SYN packet detected | Action: RATE_LIMITED
+2026-06-10 13:33:45,377 [WARNING] 🟠 [HIGH] DoS | 172.16.0.200:1430 → 192.168.1.100:22 | Possible SYN flood — bare SYN packet detected | Action: RATE_LIMITED
+2026-06-10 13:33:45,412 [WARNING] 🟡 [MEDIUM] Reconnaissance | 192.168.1.18:49342 → 192.168.1.1:80 | Port scan on well-known service port | Action: LOGGED
+2026-06-10 13:33:45,457 [WARNING] 🔵 [LOW] Reconnaissance | 203.0.113.42:29495 → 192.168.1.100:0 | ICMP sweep — network host discovery | Action: LOGGED
+2026-06-10 13:33:45,498 [WARNING] 🟡 [MEDIUM] Reconnaissance | 192.168.1.44:45153 → 192.168.1.100:22 | Port scan on well-known service port | Action: LOGGED
+2026-06-10 13:33:45,552 [WARNING] 🟠 [HIGH] DoS | 192.168.1.20:28072 → 192.168.1.1:25 | Possible SYN flood — bare SYN packet detected | Action: RATE_LIMITED
+2026-06-10 13:33:45,606 [WARNING] 🟡 [MEDIUM] Reconnaissance | 192.168.1.43:6429 → 192.168.1.100:22 | Port scan on well-known service port | Action: LOGGED
+2026-06-10 13:33:45,648 [WARNING] 🟡 [MEDIUM] Reconnaissance | 192.168.1.48:43865 → 192.168.1.1:443 | Port scan on well-known service port | Action: LOGGED
+2026-06-10 13:33:45,685 [WARNING] 🟡 [MEDIUM] Reconnaissance | 10.0.0.99:22569 → 192.168.1.1:21 | Port scan on well-known service port | Action: LOGGED
+2026-06-10 13:33:45,725 [WARNING] [RESPONSE] BLOCKED 185.220.101.5 — Threat score 24
+2026-06-10 13:33:45,729 [WARNING] 🟠 [HIGH] DoS | 185.220.101.5:45714 → 10.0.0.1:3306 | Possible SYN flood — bare SYN packet detected | Action: BLOCKED
+2026-06-10 13:33:45,754 [WARNING] 🔵 [LOW] Reconnaissance | 192.168.1.39:20391 → 10.0.0.1:0 | ICMP sweep — network host discovery | Action: LOGGED
+2026-06-10 13:33:45,823 [WARNING] 🟠 [HIGH] DoS | 192.168.1.26:47891 → 192.168.1.1:25 | Possible SYN flood — bare SYN packet detected | Action: RATE_LIMITED
+2026-06-10 13:33:46,013 [WARNING] 🟡 [MEDIUM] Reconnaissance | 192.168.1.19:51286 → 10.0.0.1:80 | Port scan on well-known service port | Action: LOGGED
+2026-06-10 13:33:46,064 [WARNING] 🟡 [MEDIUM] Reconnaissance | 45.33.32.156:11346 → 192.168.1.1:8080 | Port scan on well-known service port | Action: LOGGED
+2026-06-10 13:33:46,204 [WARNING] 🔵 [LOW] Reconnaissance | 192.168.1.12:24545 → 192.168.1.100:0 | ICMP sweep — network host discovery | Action: LOGGED
+2026-06-10 13:33:46,237 [WARNING] [RESPONSE] BLOCKED 203.0.113.42 — CRITICAL alert: Reverse shell / C2 beacon detected
+2026-06-10 13:33:46,239 [WARNING] 🔴 [CRITICAL] Malware / C2 | 203.0.113.42:36924 → 10.0.0.1:4444 | Reverse shell / C2 beacon detected | Action: BLOCKED
+2026-06-10 13:33:46,288 [WARNING] 🟡 [MEDIUM] Reconnaissance | 192.168.1.25:35851 → 10.0.0.1:443 | Port scan on well-known service port | Action: LOGGED
+2026-06-10 13:33:46,344 [WARNING] 🟡 [MEDIUM] Reconnaissance | 198.51.100.77:43287 → 10.0.0.1:80 | Port scan on well-known service port | Action: LOGGED
+2026-06-10 13:33:46,393 [WARNING] [RESPONSE] BLOCKED 45.33.32.156 — CRITICAL alert: Reverse shell / C2 beacon detected
+2026-06-10 13:33:46,395 [WARNING] 🔴 [CRITICAL] Malware / C2 | 45.33.32.156:48881 → 10.0.0.1:4444 | Reverse shell / C2 beacon detected | Action: BLOCKED
+2026-06-10 13:33:46,501 [WARNING] 🔵 [LOW] Reconnaissance | 192.168.1.14:15330 → 192.168.1.1:0 | ICMP sweep — network host discovery | Action: LOGGED
+2026-06-10 13:33:46,556 [WARNING] 🟡 [MEDIUM] Reconnaissance | 192.168.1.42:36739 → 10.0.0.1:443 | Port scan on well-known service port | Action: LOGGED
+2026-06-10 13:33:46,700 [WARNING] 🟡 [MEDIUM] Reconnaissance | 192.168.1.31:50666 → 192.168.1.100:22 | Port scan on well-known service port | Action: LOGGED
+2026-06-10 13:33:46,728 [WARNING] 🟠 [HIGH] DoS | 198.51.100.77:33822 → 192.168.1.100:3306 | Possible SYN flood — bare SYN packet detected | Action: RATE_LIMITED
+2026-06-10 13:33:46,762 [WARNING] 🟡 [MEDIUM] Reconnaissance | 192.168.1.31:14411 → 192.168.1.100:443 | Port scan on well-known service port | Action: LOGGED
+2026-06-10 13:33:46,802 [WARNING] 🔵 [LOW] Reconnaissance | 192.168.1.41:11836 → 10.0.0.1:0 | ICMP sweep — network host discovery | Action: LOGGED
+2026-06-10 13:33:46,926 [WARNING] 🟡 [MEDIUM] Reconnaissance | 192.168.1.28:39079 → 10.0.0.1:22 | Port scan on well-known service port | Action: LOGGED
+2026-06-10 13:33:47,016 [WARNING] 🟡 [MEDIUM] Reconnaissance | 192.168.1.13:34829 → 192.168.1.1:80 | Port scan on well-known service port | Action: LOGGED
+2026-06-10 13:33:47,067 [WARNING] 🟡 [MEDIUM] Reconnaissance | 192.168.1.41:11277 → 192.168.1.1:22 | Port scan on well-known service port | Action: LOGGED
+2026-06-10 13:33:47,138 [WARNING] 🔵 [LOW] Reconnaissance | 192.168.1.11:4735 → 192.168.1.1:0 | ICMP sweep — network host discovery | Action: LOGGED
+2026-06-10 13:33:47,179 [WARNING] 🟡 [MEDIUM] Reconnaissance | 192.168.1.17:63018 → 192.168.1.100:80 | Port scan on well-known service port | Action: LOGGED
+2026-06-10 13:33:47,234 [WARNING] 🟡 [MEDIUM] Reconnaissance | 192.168.1.43:11108 → 10.0.0.1:80 | Port scan on well-known service port | Action: LOGGED
+2026-06-10 13:33:47,256 [WARNING] 🟠 [HIGH] DoS | 192.168.1.35:25731 → 10.0.0.1:25 | Possible SYN flood — bare SYN packet detected | Action: RATE_LIMITED
+2026-06-10 13:33:47,292 [WARNING] 🟡 [MEDIUM] Reconnaissance | 192.168.1.37:54220 → 10.0.0.1:80 | Port scan on well-known service port | Action: LOGGED
+2026-06-10 13:33:47,403 [WARNING] 🟡 [MEDIUM] Reconnaissance | 192.168.1.22:36948 → 192.168.1.100:80 | Port scan on well-known service port | Action: LOGGED
+2026-06-10 13:33:47,422 [WARNING] 🟡 [MEDIUM] Reconnaissance | 192.168.1.45:11014 → 192.168.1.100:443 | Port scan on well-known service port | Action: LOGGED
+2026-06-10 13:33:47,524 [WARNING] 🟡 [MEDIUM] Reconnaissance | 192.168.1.40:27763 → 192.168.1.1:80 | Port scan on well-known service port | Action: LOGGED
+2026-06-10 13:33:47,552 [WARNING] 🟠 [HIGH] DoS | 198.51.100.77:9672 → 192.168.1.100:3306 | Possible SYN flood — bare SYN packet detected | Action: RATE_LIMITED
+2026-06-10 13:33:47,583 [WARNING] [RESPONSE] BLOCKED 198.51.100.77 — Threat score 23
+2026-06-10 13:33:47,672 [WARNING] 🟠 [HIGH] DoS | 198.51.100.77:44493 → 192.168.1.100:22 | Possible SYN flood — bare SYN packet detected | Action: BLOCKED
+2026-06-10 13:33:47,718 [WARNING] 🟡 [MEDIUM] Reconnaissance | 192.168.1.18:57967 → 192.168.1.1:22 | Port scan on well-known service port | Action: LOGGED
+2026-06-10 13:33:47,902 [WARNING] 🟡 [MEDIUM] Reconnaissance | 192.168.1.37:29969 → 10.0.0.1:80 | Port scan on well-known service port | Action: LOGGED
+2026-06-10 13:33:47,935 [WARNING] 🟡 [MEDIUM] Reconnaissance | 192.168.1.20:14229 → 10.0.0.1:22 | Port scan on well-known service port | Action: LOGGED
+2026-06-10 13:33:47,996 [WARNING] 🟡 [MEDIUM] Reconnaissance | 10.0.0.99:39974 → 192.168.1.100:80 | Port scan on well-known service port | Action: LOGGED
+2026-06-10 13:33:48,080 [WARNING] 🟡 [MEDIUM] Reconnaissance | 192.168.1.41:21062 → 192.168.1.100:80 | Port scan on well-known service port | Action: LOGGED
+2026-06-10 13:33:48,241 [WARNING] 🟡 [MEDIUM] Reconnaissance | 192.168.1.34:22840 → 192.168.1.100:443 | Port scan on well-known service port | Action: LOGGED
+2026-06-10 13:33:48,274 [WARNING] 🟡 [MEDIUM] Reconnaissance | 192.168.1.26:15733 → 10.0.0.1:80 | Port scan on well-known service port | Action: LOGGED
+2026-06-10 13:33:48,318 [WARNING] 🔵 [LOW] Reconnaissance | 192.168.1.24:33459 → 192.168.1.1:0 | ICMP sweep — network host discovery | Action: LOGGED
+2026-06-10 13:33:48,431 [WARNING] 🟡 [MEDIUM] Reconnaissance | 192.168.1.34:2932 → 192.168.1.100:443 | Port scan on well-known service port | Action: LOGGED
+2026-06-10 13:33:48,481 [WARNING] 🔵 [LOW] Reconnaissance | 192.168.1.39:24945 → 192.168.1.1:0 | ICMP sweep — network host discovery | Action: LOGGED
+2026-06-10 13:33:48,564 [WARNING] 🔵 [LOW] Reconnaissance | 192.168.1.31:25136 → 192.168.1.1:0 | ICMP sweep — network host discovery | Action: LOGGED
+2026-06-10 13:33:48,628 [WARNING] 🔵 [LOW] Reconnaissance | 192.168.1.29:3223 → 192.168.1.1:0 | ICMP sweep — network host discovery | Action: LOGGED
+2026-06-10 13:33:48,661 [WARNING] 🟡 [MEDIUM] Reconnaissance | 172.16.0.200:60678 → 10.0.0.1:21 | Port scan on well-known service port | Action: LOGGED
+2026-06-10 13:33:48,772 [WARNING] 🟡 [MEDIUM] Reconnaissance | 192.168.1.22:23045 → 192.168.1.100:22 | Port scan on well-known service port | Action: LOGGED
+2026-06-10 13:33:48,811 [WARNING] 🟡 [MEDIUM] Reconnaissance | 192.168.1.35:30201 → 10.0.0.1:443 | Port scan on well-known service port | Action: LOGGED
+2026-06-10 13:33:48,827 [WARNING] 🟡 [MEDIUM] Reconnaissance | 172.16.0.200:42923 → 192.168.1.1:21 | Port scan on well-known service port | Action: LOGGED
+2026-06-10 13:33:48,883 [WARNING] 🟡 [MEDIUM] Reconnaissance | 192.168.1.37:19831 → 10.0.0.1:22 | Port scan on well-known service port | Action: LOGGED
+2026-06-10 13:33:48,948 [WARNING] 🔵 [LOW] Reconnaissance | 192.168.1.35:33995 → 192.168.1.1:0 | ICMP sweep — network host discovery | Action: LOGGED
+2026-06-10 13:33:48,984 [WARNING] 🔵 [LOW] Reconnaissance | 10.0.0.99:35104 → 192.168.1.100:0 | ICMP sweep — network host discovery | Action: LOGGED
+2026-06-10 13:33:49,011 [WARNING] 🔵 [LOW] Reconnaissance | 192.168.1.46:12188 → 10.0.0.1:0 | ICMP sweep — network host discovery | Action: LOGGED
+2026-06-10 13:33:49,049 [WARNING] 🟡 [MEDIUM] Reconnaissance | 192.168.1.38:14506 → 192.168.1.100:80 | Port scan on well-known service port | Action: LOGGED
+2026-06-10 13:33:49,079 [WARNING] 🟡 [MEDIUM] Reconnaissance | 192.168.1.19:29342 → 192.168.1.100:80 | Port scan on well-known service port | Action: LOGGED
+2026-06-10 13:33:49,100 [WARNING] 🟠 [HIGH] DoS | 172.16.0.200:34096 → 192.168.1.1:80 | Possible SYN flood — bare SYN packet detected | Action: RATE_LIMITED
+2026-06-10 13:33:49,146 [WARNING] 🟡 [MEDIUM] Reconnaissance | 192.168.1.16:33910 → 10.0.0.1:80 | Port scan on well-known service port | Action: LOGGED
+2026-06-10 13:33:49,197 [WARNING] [RESPONSE] BLOCKED 172.16.0.200 — CRITICAL alert: Reverse shell / C2 beacon detected
+2026-06-10 13:33:49,199 [WARNING] 🔴 [CRITICAL] Malware / C2 | 172.16.0.200:53606 → 192.168.1.100:4444 | Reverse shell / C2 beacon detected | Action: BLOCKED
+2026-06-10 13:33:49,336 [WARNING] 🟡 [MEDIUM] Reconnaissance | 192.168.1.23:11183 → 192.168.1.1:443 | Port scan on well-known service port | Action: LOGGED
+2026-06-10 13:33:49,422 [WARNING] 🟠 [HIGH] DoS | 192.168.1.13:47520 → 10.0.0.1:25 | Possible SYN flood — bare SYN packet detected | Action: RATE_LIMITED
+2026-06-10 13:33:49,456 [WARNING] 🟠 [HIGH] DoS | 192.168.1.38:30486 → 10.0.0.1:25 | Possible SYN flood — bare SYN packet detected | Action: RATE_LIMITED
+2026-06-10 13:33:49,485 [WARNING] 🟡 [MEDIUM] Reconnaissance | 192.168.1.37:16227 → 192.168.1.100:22 | Port scan on well-known service port | Action: LOGGED
+2026-06-10 13:33:49,543 [WARNING] 🟡 [MEDIUM] Reconnaissance | 192.168.1.32:51109 → 10.0.0.1:22 | Port scan on well-known service port | Action: LOGGED
+2026-06-10 13:33:49,715 [WARNING] 🟠 [HIGH] DoS | 10.0.0.99:57872 → 192.168.1.1:80 | Possible SYN flood — bare SYN packet detected | Action: RATE_LIMITED
+2026-06-10 13:33:49,766 [WARNING] [RESPONSE] BLOCKED 10.0.0.99 — Threat score 20
+2026-06-10 13:33:49,768 [WARNING] 🟡 [MEDIUM] Reconnaissance | 10.0.0.99:7276 → 192.168.1.100:21 | Port scan on well-known service port | Action: BLOCKED
+2026-06-10 13:33:49,854 [WARNING] 🟠 [HIGH] DoS | 192.168.1.21:9226 → 192.168.1.100:25 | Possible SYN flood — bare SYN packet detected | Action: RATE_LIMITED
+2026-06-10 13:33:49,888 [WARNING] 🟡 [MEDIUM] Reconnaissance | 192.168.1.36:5034 → 192.168.1.1:80 | Port scan on well-known service port | Action: LOGGED
+2026-06-10 13:33:50,027 [WARNING] 🟠 [HIGH] DoS | 192.168.1.23:5938 → 10.0.0.1:25 | Possible SYN flood — bare SYN packet detected | Action: RATE_LIMITED
+2026-06-10 13:33:50,072 [WARNING] 🟡 [MEDIUM] Reconnaissance | 192.168.1.15:35928 → 10.0.0.1:80 | Port scan on well-known service port | Action: LOGGED
+2026-06-10 13:33:50,174 [WARNING] 🟡 [MEDIUM] Reconnaissance | 192.168.1.28:31340 → 192.168.1.1:80 | Port scan on well-known service port | Action: LOGGED
+2026-06-10 13:33:50,201 [WARNING] 🟡 [MEDIUM] Reconnaissance | 192.168.1.49:30271 → 10.0.0.1:80 | Port scan on well-known service port | Action: LOGGED
+2026-06-10 13:33:50,224 [WARNING] 🟠 [HIGH] DoS | 192.168.1.20:55324 → 192.168.1.100:25 | Possible SYN flood — bare SYN packet detected | Action: RATE_LIMITED
+2026-06-10 13:33:50,304 [WARNING] 🟠 [HIGH] DoS | 192.168.1.22:45875 → 192.168.1.100:25 | Possible SYN flood — bare SYN packet detected | Action: RATE_LIMITED
+2026-06-10 13:33:50,386 [WARNING] 🔵 [LOW] Reconnaissance | 192.168.1.14:38205 → 192.168.1.1:0 | ICMP sweep — network host discovery | Action: LOGGED
+2026-06-10 13:33:50,565 [WARNING] 🟠 [HIGH] DoS | 192.168.1.20:32108 → 192.168.1.100:25 | Possible SYN flood — bare SYN packet detected | Action: RATE_LIMITED
+2026-06-10 13:33:50,647 [WARNING] 🟠 [HIGH] DoS | 192.168.1.40:22116 → 192.168.1.1:25 | Possible SYN flood — bare SYN packet detected | Action: RATE_LIMITED
+2026-06-10 13:33:50,691 [WARNING] 🟠 [HIGH] DoS | 192.168.1.34:26100 → 10.0.0.1:25 | Possible SYN flood — bare SYN packet detected | Action: RATE_LIMITED
+2026-06-10 13:33:50,715 [WARNING] 🟡 [MEDIUM] Reconnaissance | 192.168.1.48:17688 → 10.0.0.1:443 | Port scan on well-known service port | Action: LOGGED
+2026-06-10 13:33:50,981 [WARNING] 🟠 [HIGH] DoS | 192.168.1.13:38696 → 192.168.1.100:25 | Possible SYN flood — bare SYN packet detected | Action: RATE_LIMITED
+2026-06-10 13:33:51,032 [WARNING] 🟡 [MEDIUM] Reconnaissance | 192.168.1.41:47925 → 10.0.0.1:80 | Port scan on well-known service port | Action: LOGGED
+2026-06-10 13:33:51,102 [WARNING] 🔵 [LOW] Reconnaissance | 192.168.1.11:56432 → 10.0.0.1:0 | ICMP sweep — network host discovery | Action: LOGGED
+2026-06-10 13:33:51,142 [WARNING] 🟡 [MEDIUM] Reconnaissance | 192.168.1.18:25281 → 10.0.0.1:80 | Port scan on well-known service port | Action: LOGGED
+2026-06-10 13:33:51,232 [WARNING] 🟡 [MEDIUM] Reconnaissance | 192.168.1.44:49434 → 192.168.1.100:443 | Port scan on well-known service port | Action: LOGGED
+2026-06-10 13:33:51,300 [WARNING] 🟡 [MEDIUM] Reconnaissance | 192.168.1.31:7002 → 10.0.0.1:22 | Port scan on well-known service port | Action: LOGGED
+2026-06-10 13:33:51,465 [WARNING] 🟠 [HIGH] DoS | 192.168.1.29:13726 → 192.168.1.1:25 | Possible SYN flood — bare SYN packet detected | Action: RATE_LIMITED
+2026-06-10 13:33:51,483 [WARNING] 🔵 [LOW] Reconnaissance | 192.168.1.21:41139 → 192.168.1.1:0 | ICMP sweep — network host discovery | Action: LOGGED
+2026-06-10 13:33:51,527 [WARNING] 🟡 [MEDIUM] Reconnaissance | 192.168.1.31:9917 → 192.168.1.100:80 | Port scan on well-known service port | Action: LOGGED
+2026-06-10 13:33:51,667 [WARNING] 🟠 [HIGH] DoS | 192.168.1.44:59175 → 10.0.0.1:25 | Possible SYN flood — bare SYN packet detected | Action: RATE_LIMITED
+2026-06-10 13:33:51,710 [WARNING] 🔵 [LOW] Reconnaissance | 192.168.1.21:55530 → 192.168.1.1:0 | ICMP sweep — network host discovery | Action: LOGGED
+2026-06-10 13:33:51,744 [WARNING] 🔵 [LOW] Reconnaissance | 192.168.1.37:21299 → 192.168.1.1:0 | ICMP sweep — network host discovery | Action: LOGGED
+2026-06-10 13:33:51,795 [WARNING] 🟡 [MEDIUM] Reconnaissance | 192.168.1.24:36476 → 10.0.0.1:443 | Port scan on well-known service port | Action: LOGGED
+2026-06-10 13:33:52,144 [WARNING] 🟡 [MEDIUM] Reconnaissance | 192.168.1.41:45091 → 192.168.1.1:443 | Port scan on well-known service port | Action: LOGGED
+2026-06-10 13:33:52,433 [WARNING] 🔵 [LOW] Reconnaissance | 192.168.1.34:64019 → 10.0.0.1:0 | ICMP sweep — network host discovery | Action: LOGGED
+2026-06-10 13:33:52,579 [WARNING] 🔵 [LOW] Reconnaissance | 192.168.1.19:37490 → 192.168.1.1:0 | ICMP sweep — network host discovery | Action: LOGGED
+2026-06-10 13:33:52,674 [WARNING] 🟡 [MEDIUM] Reconnaissance | 192.168.1.13:3431 → 10.0.0.1:443 | Port scan on well-known service port | Action: LOGGED
+2026-06-10 13:33:52,779 [WARNING] 🔵 [LOW] Reconnaissance | 192.168.1.13:16605 → 192.168.1.1:0 | ICMP sweep — network host discovery | Action: LOGGED
+2026-06-10 13:33:52,918 [WARNING] 🟠 [HIGH] DoS | 192.168.1.39:21448 → 192.168.1.1:25 | Possible SYN flood — bare SYN packet detected | Action: RATE_LIMITED
+2026-06-10 13:33:53,063 [WARNING] 🟡 [MEDIUM] Reconnaissance | 192.168.1.43:20114 → 192.168.1.1:80 | Port scan on well-known service port | Action: LOGGED
+2026-06-10 13:33:53,135 [WARNING] 🔵 [LOW] Reconnaissance | 192.168.1.47:1222 → 192.168.1.100:0 | ICMP sweep — network host discovery | Action: LOGGED
+2026-06-10 13:33:53,188 [WARNING] 🟡 [MEDIUM] Reconnaissance | 192.168.1.29:19522 → 10.0.0.1:443 | Port scan on well-known service port | Action: LOGGED
+2026-06-10 13:33:53,217 [WARNING] 🟠 [HIGH] DoS | 192.168.1.10:39751 → 192.168.1.100:25 | Possible SYN flood — bare SYN packet detected | Action: RATE_LIMITED
+2026-06-10 13:33:53,267 [WARNING] 🟡 [MEDIUM] Reconnaissance | 192.168.1.11:26240 → 192.168.1.1:22 | Port scan on well-known service port | Action: LOGGED
+2026-06-10 13:33:53,376 [WARNING] 🟡 [MEDIUM] Reconnaissance | 192.168.1.16:13777 → 192.168.1.1:80 | Port scan on well-known service port | Action: LOGGED
+2026-06-10 13:33:53,488 [WARNING] 🔵 [LOW] Reconnaissance | 192.168.1.17:26600 → 192.168.1.1:0 | ICMP sweep — network host discovery | Action: LOGGED
+2026-06-10 13:33:53,505 [WARNING] 🟡 [MEDIUM] Reconnaissance | 192.168.1.11:21187 → 10.0.0.1:443 | Port scan on well-known service port | Action: LOGGED
+2026-06-10 13:33:53,534 [WARNING] 🔵 [LOW] Reconnaissance | 192.168.1.21:12551 → 192.168.1.100:0 | ICMP sweep — network host discovery | Action: LOGGED
+2026-06-10 13:33:53,596 [WARNING] 🟡 [MEDIUM] Reconnaissance | 192.168.1.17:23228 → 192.168.1.100:443 | Port scan on well-known service port | Action: LOGGED
+2026-06-10 13:33:53,756 [WARNING] 🟡 [MEDIUM] Reconnaissance | 192.168.1.24:3973 → 10.0.0.1:443 | Port scan on well-known service port | Action: LOGGED
+2026-06-10 13:33:53,827 [WARNING] 🟡 [MEDIUM] Reconnaissance | 192.168.1.31:41457 → 10.0.0.1:22 | Port scan on well-known service port | Action: LOGGED
+2026-06-10 13:33:53,862 [WARNING] 🟠 [HIGH] DoS | 192.168.1.14:44913 → 192.168.1.1:25 | Possible SYN flood — bare SYN packet detected | Action: RATE_LIMITED
+2026-06-10 13:33:53,901 [WARNING] 🟡 [MEDIUM] Reconnaissance | 192.168.1.14:49473 → 192.168.1.1:80 | Port scan on well-known service port | Action: LOGGED
+2026-06-10 13:33:53,932 [WARNING] 🟡 [MEDIUM] Reconnaissance | 192.168.1.27:39208 → 10.0.0.1:443 | Port scan on well-known service port | Action: LOGGED
+2026-06-10 13:33:54,010 [WARNING] 🟡 [MEDIUM] Reconnaissance | 192.168.1.32:47040 → 10.0.0.1:22 | Port scan on well-known service port | Action: LOGGED
+2026-06-10 13:33:54,101 [WARNING] 🟠 [HIGH] DoS | 192.168.1.38:42125 → 10.0.0.1:25 | Possible SYN flood — bare SYN packet detected | Action: RATE_LIMITED
+2026-06-10 13:33:54,183 [WARNING] 🔵 [LOW] Reconnaissance | 192.168.1.40:25740 → 10.0.0.1:0 | ICMP sweep — network host discovery | Action: LOGGED
+2026-06-10 13:33:54,273 [WARNING] 🟡 [MEDIUM] Reconnaissance | 192.168.1.38:51833 → 192.168.1.1:80 | Port scan on well-known service port | Action: LOGGED
+2026-06-10 13:33:54,330 [WARNING] 🟠 [HIGH] DoS | 192.168.1.26:2549 → 192.168.1.100:25 | Possible SYN flood — bare SYN packet detected | Action: RATE_LIMITED
+2026-06-10 13:33:54,441 [WARNING] 🟡 [MEDIUM] Reconnaissance | 192.168.1.21:46117 → 192.168.1.100:80 | Port scan on well-known service port | Action: LOGGED
+2026-06-10 13:33:54,460 [WARNING] 🟡 [MEDIUM] Reconnaissance | 192.168.1.33:13712 → 10.0.0.1:22 | Port scan on well-known service port | Action: LOGGED
+2026-06-10 13:33:54,648 [WARNING] 🔵 [LOW] Reconnaissance | 192.168.1.18:28772 → 192.168.1.100:0 | ICMP sweep — network host discovery | Action: LOGGED
+2026-06-10 13:33:54,821 [WARNING] 🟡 [MEDIUM] Reconnaissance | 192.168.1.32:14107 → 192.168.1.1:80 | Port scan on well-known service port | Action: LOGGED
+2026-06-10 13:33:54,938 [WARNING] 🟡 [MEDIUM] Reconnaissance | 192.168.1.40:63201 → 10.0.0.1:80 | Port scan on well-known service port | Action: LOGGED
+2026-06-10 13:33:54,952 [WARNING] [RESPONSE] BLOCKED 192.168.1.13 — Threat score 20
+2026-06-10 13:33:54,953 [WARNING] 🟡 [MEDIUM] Reconnaissance | 192.168.1.13:25442 → 192.168.1.1:80 | Port scan on well-known service port | Action: BLOCKED
+2026-06-10 13:33:55,052 [WARNING] 🟡 [MEDIUM] Reconnaissance | 192.168.1.36:14803 → 10.0.0.1:443 | Port scan on well-known service port | Action: LOGGED
+2026-06-10 13:33:55,101 [WARNING] 🔵 [LOW] Reconnaissance | 192.168.1.11:46008 → 192.168.1.1:0 | ICMP sweep — network host discovery | Action: LOGGED
+2026-06-10 13:33:55,131 [WARNING] 🟡 [MEDIUM] Reconnaissance | 192.168.1.30:28029 → 10.0.0.1:22 | Port scan on well-known service port | Action: LOGGED
+2026-06-10 13:33:55,506 [WARNING] 🟡 [MEDIUM] Reconnaissance | 192.168.1.42:16978 → 192.168.1.100:22 | Port scan on well-known service port | Action: LOGGED
+2026-06-10 13:33:55,566 [WARNING] 🟡 [MEDIUM] Reconnaissance | 192.168.1.12:20808 → 10.0.0.1:80 | Port scan on well-known service port | Action: LOGGED
+2026-06-10 13:33:55,612 [WARNING] 🟡 [MEDIUM] Reconnaissance | 192.168.1.41:33397 → 192.168.1.1:22 | Port scan on well-known service port | Action: LOGGED
+2026-06-10 13:33:55,808 [WARNING] 🟡 [MEDIUM] Reconnaissance | 192.168.1.25:53015 → 192.168.1.100:80 | Port scan on well-known service port | Action: LOGGED
+2026-06-10 13:33:56,017 [WARNING] 🟡 [MEDIUM] Reconnaissance | 192.168.1.24:38873 → 192.168.1.100:443 | Port scan on well-known service port | Action: LOGGED
+2026-06-10 13:33:56,156 [WARNING] 🟡 [MEDIUM] Reconnaissance | 192.168.1.19:10211 → 10.0.0.1:22 | Port scan on well-known service port | Action: LOGGED
+2026-06-10 13:33:56,199 [WARNING] 🟡 [MEDIUM] Reconnaissance | 192.168.1.42:36289 → 192.168.1.1:22 | Port scan on well-known service port | Action: LOGGED
+2026-06-10 13:33:56,284 [WARNING] 🟡 [MEDIUM] Reconnaissance | 192.168.1.49:48238 → 192.168.1.100:80 | Port scan on well-known service port | Action: LOGGED
+2026-06-10 13:33:56,370 [WARNING] 🟠 [HIGH] DoS | 192.168.1.18:25343 → 10.0.0.1:25 | Possible SYN flood — bare SYN packet detected | Action: RATE_LIMITED
+2026-06-10 13:33:56,452 [WARNING] 🟡 [MEDIUM] Reconnaissance | 192.168.1.33:10736 → 192.168.1.1:22 | Port scan on well-known service port | Action: LOGGED
+2026-06-10 13:33:56,500 [WARNING] 🟡 [MEDIUM] Reconnaissance | 192.168.1.33:41434 → 192.168.1.1:22 | Port scan on well-known service port | Action: LOGGED
+2026-06-10 13:33:56,550 [WARNING] [RESPONSE] BLOCKED 192.168.1.18 — Threat score 20
+2026-06-10 13:33:56,551 [WARNING] 🟠 [HIGH] DoS | 192.168.1.18:13615 → 10.0.0.1:25 | Possible SYN flood — bare SYN packet detected | Action: BLOCKED
+2026-06-10 13:33:56,657 [INFO] ============================================================
+2026-06-10 13:33:56,658 [INFO] NIDS SESSION COMPLETE
+2026-06-10 13:33:56,659 [INFO]   Packets inspected : 300
+2026-06-10 13:33:56,660 [INFO]   Clean packets     : 70
+2026-06-10 13:33:56,666 [INFO]   Malicious packets : 162
+2026-06-10 13:33:56,676 [INFO]   Total alerts      : 162
+2026-06-10 13:33:56,678 [INFO]   Blocked IPs       : 8
+2026-06-10 13:33:56,688 [INFO]   Quarantined IPs   : 0
+2026-06-10 13:33:56,689 [INFO]   Top Threat IPs:
+2026-06-10 13:33:56,690 [INFO]     172.16.0.200 — score 27
+2026-06-10 13:33:56,690 [INFO]     185.220.101.5 — score 24
+2026-06-10 13:33:56,693 [INFO]     45.33.32.156 — score 23
+2026-06-10 13:33:56,701 [INFO]     198.51.100.77 — score 23
+2026-06-10 13:33:56,702 [INFO]     203.0.113.42 — score 20
+2026-06-10 13:33:56,703 [INFO] ============================================================
+2026-06-10 13:33:56,704 [INFO] Reports saved to reports/session_report.json

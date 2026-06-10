@@ -1,0 +1,1200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NIDS Session Report</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:'Segoe UI',system-ui,sans-serif;background:#0d0d1a;color:#e0e0e0;min-height:100vh}
+  .header{background:linear-gradient(135deg,#1a1a2e 0%,#16213e 50%,#0f3460 100%);
+           padding:32px 40px;border-bottom:2px solid #e74c3c}
+  .header h1{font-size:28px;color:#fff;letter-spacing:1px}
+  .header h1 span{color:#e74c3c}
+  .header p{color:#aaa;margin-top:6px;font-size:14px}
+  .badge-row{display:flex;gap:12px;margin-top:14px;flex-wrap:wrap}
+  .badge{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);
+          padding:4px 12px;border-radius:20px;font-size:12px;color:#ccc}
+  .container{max-width:1300px;margin:0 auto;padding:30px 20px}
+  .grid{display:grid;gap:20px}
+  .grid-4{grid-template-columns:repeat(4,1fr)}
+  .grid-3{grid-template-columns:repeat(3,1fr)}
+  .grid-2{grid-template-columns:repeat(2,1fr)}
+  .card{background:#12122a;border:1px solid #1e1e3e;border-radius:12px;padding:20px}
+  .card h3{font-size:13px;color:#888;text-transform:uppercase;letter-spacing:1px;margin-bottom:12px}
+  .kpi{font-size:36px;font-weight:700;color:#fff}
+  .kpi.red{color:#e74c3c} .kpi.orange{color:#e67e22}
+  .kpi.green{color:#27ae60} .kpi.blue{color:#3498db}
+  .kpi.purple{color:#9b59b6}
+  .kpi-sub{font-size:12px;color:#666;margin-top:4px}
+  canvas{max-height:220px}
+  table{width:100%;border-collapse:collapse;font-size:13px}
+  th{text-align:left;padding:10px 12px;background:#0a0a1a;color:#888;
+     font-size:11px;text-transform:uppercase;letter-spacing:0.5px;border-bottom:1px solid #1e1e3e}
+  td{padding:9px 12px;border-bottom:1px solid #1a1a2a;vertical-align:middle}
+  tr:hover td{background:#16162e}
+  .section-title{font-size:18px;font-weight:600;color:#fff;margin:30px 0 14px;
+                  border-left:4px solid #e74c3c;padding-left:12px}
+  .alert-log-wrap{overflow-x:auto;max-height:460px;overflow-y:auto}
+  .alert-log-wrap::-webkit-scrollbar{width:6px;height:6px}
+  .alert-log-wrap::-webkit-scrollbar-track{background:#0d0d1a}
+  .alert-log-wrap::-webkit-scrollbar-thumb{background:#333;border-radius:3px}
+  @media(max-width:900px){
+    .grid-4{grid-template-columns:repeat(2,1fr)}
+    .grid-3{grid-template-columns:1fr}
+    .grid-2{grid-template-columns:1fr}
+  }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <h1>🛡 NIDS — <span>Intrusion Detection Report</span></h1>
+  <p>Session ended 2026-06-10 13:33:56 UTC &nbsp;|&nbsp;
+     Started 2026-06-10 13:33:44 UTC</p>
+  <div class="badge-row">
+    <span class="badge">🔍 Rules Engine Active</span>
+    <span class="badge">⚡ Real-time Analysis</span>
+    <span class="badge">🤖 Automated Response</span>
+    <span class="badge">📊 162 Alerts Generated</span>
+  </div>
+</div>
+
+<div class="container">
+
+  <!-- KPIs -->
+  <div class="grid grid-4">
+    <div class="card">
+      <h3>Packets Inspected</h3>
+      <div class="kpi blue">300</div>
+      <div class="kpi-sub">Total network packets analysed</div>
+    </div>
+    <div class="card">
+      <h3>Malicious Packets</h3>
+      <div class="kpi red">162</div>
+      <div class="kpi-sub">Detection rate: 54.0%</div>
+    </div>
+    <div class="card">
+      <h3>IPs Blocked</h3>
+      <div class="kpi orange">8</div>
+      <div class="kpi-sub">0 quarantined</div>
+    </div>
+    <div class="card">
+      <h3>Critical Alerts</h3>
+      <div class="kpi red">3</div>
+      <div class="kpi-sub">High: 38 &nbsp; Medium: 90</div>
+    </div>
+  </div>
+
+  <!-- Charts -->
+  <div class="grid grid-3" style="margin-top:20px">
+    <div class="card">
+      <h3>Traffic Breakdown</h3>
+      <canvas id="gaugeChart"></canvas>
+    </div>
+    <div class="card">
+      <h3>Alerts by Category</h3>
+      <canvas id="catChart"></canvas>
+    </div>
+    <div class="card">
+      <h3>Alerts by Severity</h3>
+      <canvas id="sevChart"></canvas>
+    </div>
+  </div>
+
+  <!-- Top rules + blocked IPs -->
+  <div class="grid grid-2" style="margin-top:20px">
+    <div class="card">
+      <h3>Top Triggered Rules</h3>
+      <table>
+        <thead><tr><th>Rule</th><th style="text-align:right">Hits</th></tr></thead>
+        <tbody><tr><td style='font-size:12px'>[1002] Port scan on well-known service port</td><td style='text-align:right'><strong>90</strong></td></tr><tr><td style='font-size:12px'>[1001] Possible SYN flood — bare SYN packet detected</td><td style='text-align:right'><strong>36</strong></td></tr><tr><td style='font-size:12px'>[1006] ICMP sweep — network host discovery</td><td style='text-align:right'><strong>31</strong></td></tr><tr><td style='font-size:12px'>[1010] Reverse shell / C2 beacon detected</td><td style='text-align:right'><strong>3</strong></td></tr><tr><td style='font-size:12px'>[1007] Suspicious DNS query — possible tunnelling</td><td style='text-align:right'><strong>2</strong></td></tr></tbody>
+      </table>
+    </div>
+    <div class="card">
+      <h3>Blocked / Quarantined IPs</h3>
+      <table>
+        <thead><tr><th>IP Address</th><th>Status</th><th>Threat Score</th></tr></thead>
+        <tbody><tr><td>192.168.1.18</td><td>🟠 BLOCKED</td><td>—</td></tr><tr><td>203.0.113.42</td><td>🟠 BLOCKED</td><td>20</td></tr><tr><td>192.168.1.13</td><td>🟠 BLOCKED</td><td>—</td></tr><tr><td>45.33.32.156</td><td>🟠 BLOCKED</td><td>23</td></tr><tr><td>10.0.0.99</td><td>🟠 BLOCKED</td><td>—</td></tr><tr><td>198.51.100.77</td><td>🟠 BLOCKED</td><td>23</td></tr><tr><td>172.16.0.200</td><td>🟠 BLOCKED</td><td>27</td></tr><tr><td>185.220.101.5</td><td>🟠 BLOCKED</td><td>24</td></tr></tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Alert log -->
+  <div class="section-title">📋 Alert Log (last 100)</div>
+  <div class="card">
+    <div class="alert-log-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Timestamp</th><th>Severity</th><th>Category</th>
+            <th>Source</th><th>Destination</th><th>Message</th><th>Action</th>
+          </tr>
+        </thead>
+        <tbody>
+        <tr>
+          <td style="font-size:12px;color:#aaa">2026-06-10 13:33:56</td>
+          <td><span style="background:#e67e22;color:#fff;padding:2px 8px;border-radius:4px;font-size:12px;font-weight:bold">HIGH</span></td>
+          <td><span style="background:#2a2a3a;padding:2px 6px;border-radius:4px;font-size:12px">DoS</span></td>
+          <td style="font-size:12px">192.168.1.18:13615</td>
+          <td style="font-size:12px">10.0.0.1:25</td>
+          <td style="font-size:12px;max-width:260px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap"
+              title="Possible SYN flood — bare SYN packet detected">Possible SYN flood — bare SYN packet detected</td>
+          <td><span style="background:#27ae60;color:#fff;padding:2px 8px;border-radius:4px;font-size:12px">LOGGED</span></td>
+        </tr>
+        <tr>
+          <td style="font-size:12px;color:#aaa">2026-06-10 13:33:56</td>
+          <td><span style="background:#f1c40f;color:#fff;padding:2px 8px;border-radius:4px;font-size:12px;font-weight:bold">MEDIUM</span></td>
+          <td><span style="background:#2a2a3a;padding:2px 6px;border-radius:4px;font-size:12px">Reconnaissance</span></td>
+          <td style="font-size:12px">192.168.1.33:41434</td>
+          <td style="font-size:12px">192.168.1.1:22</td>
+          <td style="font-size:12px;max-width:260px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap"
+              title="Port scan on well-known service port">Port scan on well-known service port</td>
+          <td><span style="background:#27ae60;color:#fff;padding:2px 8px;border-radius:4px;font-size:12px">LOGGED</span></td>
+        </tr>
+        <tr>
+          <td style="font-size:12px;color:#aaa">2026-06-10 13:33:56</td>
+          <td><span style="background:#f1c40f;color:#fff;padding:2px 8px;border-radius:4px;font-size:12px;font-weight:bold">MEDIUM</span></td>
+          <td><span style="background:#2a2a3a;padding:2px 6px;border-radius:4px;font-size:12px">Reconnaissance</span></td>
+          <td style="font-size:12px">192.168.1.33:10736</td>
+          <td style="font-size:12px">192.168.1.1:22</td>
+          <td style="font-size:12px;max-width:260px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap"
+              title="Port scan on well-known service port">Port scan on well-known service port</td>
+          <td><span style="background:#27ae60;color:#fff;padding:2px 8px;border-radius:4px;font-size:12px">LOGGED</span></td>
+        </tr>
+        <tr>
+          <td style="font-size:12px;color:#aaa">2026-06-10 13:33:56</td>
+          <td><span style="background:#e67e22;color:#fff;padding:2px 8px;border-radius:4px;font-size:12px;font-weight:bold">HIGH</span></td>
+          <td><span style="background:#2a2a3a;padding:2px 6px;border-radius:4px;font-size:12px">DoS</span></td>
+          <td style="font-size:12px">192.168.1.18:25343</td>
+          <td style="font-size:12px">10.0.0.1:25</td>
+          <td style="font-size:12px;max-width:260px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap"
+              title="Possible SYN flood — bare SYN packet detected">Possible SYN flood — bare SYN packet detected</td>
+          <td><span style="background:#27ae60;color:#fff;padding:2px 8px;border-radius:4px;font-size:12px">LOGGED</span></td>
+        </tr>
+        <tr>
+          <td style="font-size:12px;color:#aaa">2026-06-10 13:33:56</td>
+          <td><span style="background:#f1c40f;color:#fff;padding:2px 8px;border-radius:4px;font-size:12px;font-weight:bold">MEDIUM</span></td>
+          <td><span style="background:#2a2a3a;padding:2px 6px;border-radius:4px;font-size:12px">Reconnaissance</span></td>
+          <td style="font-size:12px">192.168.1.49:48238</td>
+          <td style="font-size:12px">192.168.1.100:80</td>
+          <td style="font-size:12px;max-width:260px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap"
+              title="Port scan on well-known service port">Port scan on well-known service port</td>
+          <td><span style="background:#27ae60;color:#fff;padding:2px 8px;border-radius:4px;font-size:12px">LOGGED</span></td>
+        </tr>
+        <tr>
+          <td style="font-size:12px;color:#aaa">2026-06-10 13:33:56</td>
+          <td><span style="background:#f1c40f;color:#fff;padding:2px 8px;border-radius:4px;font-size:12px;font-weight:bold">MEDIUM</span></td>
+          <td><span style="background:#2a2a3a;padding:2px 6px;border-radius:4px;font-size:12px">Reconnaissance</span></td>
+          <td style="font-size:12px">192.168.1.42:36289</td>
+          <td style="font-size:12px">192.168.1.1:22</td>
+          <td style="font-size:12px;max-width:260px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap"
+              title="Port scan on well-known service port">Port scan on well-known service port</td>
+          <td><span style="background:#27ae60;color:#fff;padding:2px 8px;border-radius:4px;font-size:12px">LOGGED</span></td>
+        </tr>
+        <tr>
+          <td style="font-size:12px;color:#aaa">2026-06-10 13:33:56</td>
+          <td><span style="background:#f1c40f;color:#fff;padding:2px 8px;border-radius:4px;font-size:12px;font-weight:bold">MEDIUM</span></td>
+          <td><span style="background:#2a2a3a;padding:2px 6px;border-radius:4px;font-size:12px">Reconnaissance</span></td>
+          <td style="font-size:12px">192.168.1.19:10211</td>
+          <td style="font-size:12px">10.0.0.1:22</td>
+          <td style="font-size:12px;max-width:260px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap"
+              title="Port scan on well-known service port">Port scan on well-known service port</td>
+          <td><span style="background:#27ae60;color:#fff;padding:2px 8px;border-radius:4px;font-size:12px">LOGGED</span></td>
+        </tr>
+        <tr>
+          <td style="font-size:12px;color:#aaa">2026-06-10 13:33:56</td>
+          <td><span style="background:#f1c40f;color:#fff;padding:2px 8px;border-radius:4px;font-size:12px;font-weight:bold">MEDIUM</span></td>
+          <td><span style="background:#2a2a3a;padding:2px 6px;border-radius:4px;font-size:12px">Reconnaissance</span></td>
+          <td style="font-size:12px">192.168.1.24:38873</td>
+          <td style="font-size:12px">192.168.1.100:443</td>
+          <td style="font-size:12px;max-width:260px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap"
+              title="Port scan on well-known service port">Port scan on well-known service port</td>
+          <td><span style="background:#27ae60;color:#fff;padding:2px 8px;border-radius:4px;font-size:12px">LOGGED</span></td>
+        </tr>
+        <tr>
+          <td style="font-size:12px;color:#aaa">2026-06-10 13:33:55</td>
+          <td><span style="background:#f1c40f;color:#fff;padding:2px 8px;border-radius:4px;font-size:12px;font-weight:bold">MEDIUM</span></td>
+          <td><span style="background:#2a2a3a;padding:2px 6px;border-radius:4px;font-size:12px">Reconnaissance</span></td>
+          <td style="font-size:12px">192.168.1.25:53015</td>
+          <td style="font-size:12px">192.168.1.100:80</td>
+          <td style="font-size:12px;max-width:260px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap"
+              title="Port scan on well-known service port">Port scan on well-known service port</td>
+          <td><span style="background:#27ae60;color:#fff;padding:2px 8px;border-radius:4px;font-size:12px">LOGGED</span></td>
+        </tr>
+        <tr>
+          <td style="font-size:12px;color:#aaa">2026-06-10 13:33:55</td>
+          <td><span style="background:#f1c40f;color:#fff;padding:2px 8px;border-radius:4px;font-size:12px;font-weight:bold">MEDIUM</span></td>
+          <td><span style="background:#2a2a3a;padding:2px 6px;border-radius:4px;font-size:12px">Reconnaissance</span></td>
+          <td style="font-size:12px">192.168.1.41:33397</td>
+          <td style="font-size:12px">192.168.1.1:22</td>
+          <td style="font-size:12px;max-width:260px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap"
+              title="Port scan on well-known service port">Port scan on well-known service port</td>
+          <td><span style="background:#27ae60;color:#fff;padding:2px 8px;border-radius:4px;font-size:12px">LOGGED</span></td>
+        </tr>
+        <tr>
+          <td style="font-size:12px;color:#aaa">2026-06-10 13:33:55</td>
+          <td><span style="background:#f1c40f;color:#fff;padding:2px 8px;border-radius:4px;font-size:12px;font-weight:bold">MEDIUM</span></td>
+          <td><span style="background:#2a2a3a;padding:2px 6px;border-radius:4px;font-size:12px">Reconnaissance</span></td>
+          <td style="font-size:12px">192.168.1.12:20808</td>
+          <td style="font-size:12px">10.0.0.1:80</td>
+          <td style="font-size:12px;max-width:260px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap"
+              title="Port scan on well-known service port">Port scan on well-known service port</td>
+          <td><span style="background:#27ae60;color:#fff;padding:2px 8px;border-radius:4px;font-size:12px">LOGGED</span></td>
+        </tr>
+        <tr>
+          <td style="font-size:12px;color:#aaa">2026-06-10 13:33:55</td>
+          <td><span style="background:#f1c40f;color:#fff;padding:2px 8px;border-radius:4px;font-size:12px;font-weight:bold">MEDIUM</span></td>
+          <td><span style="background:#2a2a3a;padding:2px 6px;border-radius:4px;font-size:12px">Reconnaissance</span></td>
+          <td style="font-size:12px">192.168.1.42:16978</td>
+          <td style="font-size:12px">192.168.1.100:22</td>
+          <td style="font-size:12px;max-width:260px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap"
+              title="Port scan on well-known service port">Port scan on well-known service port</td>
+          <td><span style="background:#27ae60;color:#fff;padding:2px 8px;border-radius:4px;font-size:12px">LOGGED</span></td>
+        </tr>
+        <tr>
+          <td style="font-size:12px;color:#aaa">2026-06-10 13:33:55</td>
+          <td><span style="background:#f1c40f;color:#fff;padding:2px 8px;border-radius:4px;font-size:12px;font-weight:bold">MEDIUM</span></td>
+          <td><span style="background:#2a2a3a;padding:2px 6px;border-radius:4px;font-size:12px">Reconnaissance</span></td>
+          <td style="font-size:12px">192.168.1.30:28029</td>
+          <td style="font-size:12px">10.0.0.1:22</td>
+          <td style="font-size:12px;max-width:260px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap"
+              title="Port scan on well-known service port">Port scan on well-known service port</td>
+          <td><span style="background:#27ae60;color:#fff;padding:2px 8px;border-radius:4px;font-size:12px">LOGGED</span></td>
+        </tr>
+        <tr>
+          <td style="font-size:12px;color:#aaa">2026-06-10 13:33:55</td>
+          <td><span style="background:#3498db;color:#fff;padding:2px 8px;border-radius:4px;font-size:12px;font-weight:bold">LOW</span></td>
+          <td><span style="background:#2a2a3a;padding:2px 6px;border-radius:4px;font-size:12px">Reconnaissance</span></td>
+          <td style="font-size:12px">192.168.1.11:46008</td>
+          <td style="font-size:12px">192.168.1.1:0</td>
+          <td style="font-size:12px;max-width:260px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap"
+              title="ICMP sweep — network host discovery">ICMP sweep — network host discovery</td>
+          <td><span style="background:#27ae60;color:#fff;padding:2px 8px;border-radius:4px;font-size:12px">LOGGED</span></td>
+        </tr>
+        <tr>
+          <td style="font-size:12px;color:#aaa">2026-06-10 13:33:55</td>
+          <td><span style="background:#f1c40f;color:#fff;padding:2px 8px;border-radius:4px;font-size:12px;font-weight:bold">MEDIUM</span></td>
+          <td><span style="background:#2a2a3a;padding:2px 6px;border-radius:4px;font-size:12px">Reconnaissance</span></td>
+          <td style="font-size:12px">192.168.1.36:14803</td>
+          <td style="font-size:12px">10.0.0.1:443</td>
+          <td style="font-size:12px;max-width:260px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap"
+              title="Port scan on well-known service port">Port scan on well-known service port</td>
+          <td><span style="background:#27ae60;color:#fff;padding:2px 8px;border-radius:4px;font-size:12px">LOGGED</span></td>
+        </tr>
+        <tr>
+          <td style="font-size:12px;color:#aaa">2026-06-10 13:33:54</td>
+          <td><span style="background:#f1c40f;color:#fff;padding:2px 8px;border-radius:4px;font-size:12px;font-weight:bold">MEDIUM</span></td>
+          <td><span style="background:#2a2a3a;padding:2px 6px;border-radius:4px;font-size:12px">Reconnaissance</span></td>
+          <td style="font-size:12px">192.168.1.13:25442</td>
+          <td style="font-size:12px">192.168.1.1:80</td>
+          <td style="font-size:12px;max-width:260px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap"
+              title="Port scan on well-known service port">Port scan on well-known service port</td>
+          <td><span style="background:#27ae60;color:#fff;padding:2px 8px;border-radius:4px;font-size:12px">LOGGED</span></td>
+        </tr>
+        <tr>
+          <td style="font-size:12px;color:#aaa">2026-06-10 13:33:54</td>
+          <td><span style="background:#f1c40f;color:#fff;padding:2px 8px;border-radius:4px;font-size:12px;font-weight:bold">MEDIUM</span></td>
+          <td><span style="background:#2a2a3a;padding:2px 6px;border-radius:4px;font-size:12px">Reconnaissance</span></td>
+          <td style="font-size:12px">192.168.1.40:63201</td>
+          <td style="font-size:12px">10.0.0.1:80</td>
+          <td style="font-size:12px;max-width:260px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap"
+              title="Port scan on well-known service port">Port scan on well-known service port</td>
+          <td><span style="background:#27ae60;color:#fff;padding:2px 8px;border-radius:4px;font-size:12px">LOGGED</span></td>
+        </tr>
+        <tr>
+          <td style="font-size:12px;color:#aaa">2026-06-10 13:33:54</td>
+          <td><span style="background:#f1c40f;color:#fff;padding:2px 8px;border-radius:4px;font-size:12px;font-weight:bold">MEDIUM</span></td>
+          <td><span style="background:#2a2a3a;padding:2px 6px;border-radius:4px;font-size:12px">Reconnaissance</span></td>
+          <td style="font-size:12px">192.168.1.32:14107</td>
+          <td style="font-size:12px">192.168.1.1:80</td>
+          <td style="font-size:12px;max-width:260px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap"
+              title="Port scan on well-known service port">Port scan on well-known service port</td>
+          <td><span style="background:#27ae60;color:#fff;padding:2px 8px;border-radius:4px;font-size:12px">LOGGED</span></td>
+        </tr>
+        <tr>
+          <td style="font-size:12px;color:#aaa">2026-06-10 13:33:54</td>
+          <td><span style="background:#3498db;color:#fff;padding:2px 8px;border-radius:4px;font-size:12px;font-weight:bold">LOW</span></td>
+          <td><span style="background:#2a2a3a;padding:2px 6px;border-radius:4px;font-size:12px">Reconnaissance</span></td>
+          <td style="font-size:12px">192.168.1.18:28772</td>
+          <td style="font-size:12px">192.168.1.100:0</td>
+          <td style="font-size:12px;max-width:260px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap"
+              title="ICMP sweep — network host discovery">ICMP sweep — network host discovery</td>
+          <td><span style="background:#27ae60;color:#fff;padding:2px 8px;border-radius:4px;font-size:12px">LOGGED</span></td>
+        </tr>
+        <tr>
+          <td style="font-size:12px;color:#aaa">2026-06-10 13:33:54</td>
+          <td><span style="background:#f1c40f;color:#fff;padding:2px 8px;border-radius:4px;font-size:12px;font-weight:bold">MEDIUM</span></td>
+          <td><span style="background:#2a2a3a;padding:2px 6px;border-radius:4px;font-size:12px">Reconnaissance</span></td>
+          <td style="font-size:12px">192.168.1.33:13712</td>
+          <td style="font-size:12px">10.0.0.1:22</td>
+          <td style="font-size:12px;max-width:260px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap"
+              title="Port scan on well-known service port">Port scan on well-known service port</td>
+          <td><span style="background:#27ae60;color:#fff;padding:2px 8px;border-radius:4px;font-size:12px">LOGGED</span></td>
+        </tr>
+        <tr>
+          <td style="font-size:12px;color:#aaa">2026-06-10 13:33:54</td>
+          <td><span style="background:#f1c40f;color:#fff;padding:2px 8px;border-radius:4px;font-size:12px;font-weight:bold">MEDIUM</span></td>
+          <td><span style="background:#2a2a3a;padding:2px 6px;border-radius:4px;font-size:12px">Reconnaissance</span></td>
+          <td style="font-size:12px">192.168.1.21:46117</td>
+          <td style="font-size:12px">192.168.1.100:80</td>
+          <td style="font-size:12px;max-width:260px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap"
+              title="Port scan on well-known service port">Port scan on well-known service port</td>
+          <td><span style="background:#27ae60;color:#fff;padding:2px 8px;border-radius:4px;font-size:12px">LOGGED</span></td>
+        </tr>
+        <tr>
+          <td style="font-size:12px;color:#aaa">2026-06-10 13:33:54</td>
+          <td><span style="background:#e67e22;color:#fff;padding:2px 8px;border-radius:4px;font-size:12px;font-weight:bold">HIGH</span></td>
+          <td><span style="background:#2a2a3a;padding:2px 6px;border-radius:4px;font-size:12px">DoS</span></td>
+          <td style="font-size:12px">192.168.1.26:2549</td>
+          <td style="font-size:12px">192.168.1.100:25</td>
+          <td style="font-size:12px;max-width:260px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap"
+              title="Possible SYN flood — bare SYN packet detected">Possible SYN flood — bare SYN packet detected</td>
+          <td><span style="background:#27ae60;color:#fff;padding:2px 8px;border-radius:4px;font-size:12px">LOGGED</span></td>
+        </tr>
+        <tr>
+          <td style="font-size:12px;color:#aaa">2026-06-10 13:33:54</td>
+          <td><span style="background:#f1c40f;color:#fff;padding:2px 8px;border-radius:4px;font-size:12px;font-weight:bold">MEDIUM</span></td>
+          <td><span style="background:#2a2a3a;padding:2px 6px;border-radius:4px;font-size:12px">Reconnaissance</span></td>
+          <td style="font-size:12px">192.168.1.38:51833</td>
+          <td style="font-size:12px">192.168.1.1:80</td>
+          <td style="font-size:12px;max-width:260px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap"
+              title="Port scan on well-known service port">Port scan on well-known service port</td>
+          <td><span style="background:#27ae60;color:#fff;padding:2px 8px;border-radius:4px;font-size:12px">LOGGED</span></td>
+        </tr>
+        <tr>
+          <td style="font-size:12px;color:#aaa">2026-06-10 13:33:54</td>
+          <td><span style="background:#3498db;color:#fff;padding:2px 8px;border-radius:4px;font-size:12px;font-weight:bold">LOW</span></td>
+          <td><span style="background:#2a2a3a;padding:2px 6px;border-radius:4px;font-size:12px">Reconnaissance</span></td>
+          <td style="font-size:12px">192.168.1.40:25740</td>
+          <td style="font-size:12px">10.0.0.1:0</td>
+          <td style="font-size:12px;max-width:260px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap"
+              title="ICMP sweep — network host discovery">ICMP sweep — network host discovery</td>
+          <td><span style="background:#27ae60;color:#fff;padding:2px 8px;border-radius:4px;font-size:12px">LOGGED</span></td>
+        </tr>
+        <tr>
+          <td style="font-size:12px;color:#aaa">2026-06-10 13:33:54</td>
+          <td><span style="background:#e67e22;color:#fff;padding:2px 8px;border-radius:4px;font-size:12px;font-weight:bold">HIGH</span></td>
+          <td><span style="background:#2a2a3a;padding:2px 6px;border-radius:4px;font-size:12px">DoS</span></td>
+          <td style="font-size:12px">192.168.1.38:42125</td>
+          <td style="font-size:12px">10.0.0.1:25</td>
+          <td style="font-size:12px;max-width:260px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap"
+              title="Possible SYN flood — bare SYN packet detected">Possible SYN flood — bare SYN packet detected</td>
+          <td><span style="background:#27ae60;color:#fff;padding:2px 8px;border-radius:4px;font-size:12px">LOGGED</span></td>
+        </tr>
+        <tr>
+          <td style="font-size:12px;color:#aaa">2026-06-10 13:33:54</td>
+          <td><span style="background:#f1c40f;color:#fff;padding:2px 8px;border-radius:4px;font-size:12px;font-weight:bold">MEDIUM</span></td>
+          <td><span style="background:#2a2a3a;padding:2px 6px;border-radius:4px;font-size:12px">Reconnaissance</span></td>
+          <td style="font-size:12px">192.168.1.32:47040</td>
+          <td style="font-size:12px">10.0.0.1:22</td>
+          <td style="font-size:12px;max-width:260px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap"
+              title="Port scan on well-known service port">Port scan on well-known service port</td>
+          <td><span style="background:#27ae60;color:#fff;padding:2px 8px;border-radius:4px;font-size:12px">LOGGED</span></td>
+        </tr>
+        <tr>
+          <td style="font-size:12px;color:#aaa">2026-06-10 13:33:53</td>
+          <td><span style="background:#f1c40f;color:#fff;padding:2px 8px;border-radius:4px;font-size:12px;font-weight:bold">MEDIUM</span></td>
+          <td><span style="background:#2a2a3a;padding:2px 6px;border-radius:4px;font-size:12px">Reconnaissance</span></td>
+          <td style="font-size:12px">192.168.1.27:39208</td>
+          <td style="font-size:12px">10.0.0.1:443</td>
+          <td style="font-size:12px;max-width:260px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap"
+              title="Port scan on well-known service port">Port scan on well-known service port</td>
+          <td><span style="background:#27ae60;color:#fff;padding:2px 8px;border-radius:4px;font-size:12px">LOGGED</span></td>
+        </tr>
+        <tr>
+          <td style="font-size:12px;color:#aaa">2026-06-10 13:33:53</td>
+          <td><span style="background:#f1c40f;color:#fff;padding:2px 8px;border-radius:4px;font-size:12px;font-weight:bold">MEDIUM</span></td>
+          <td><span style="background:#2a2a3a;padding:2px 6px;border-radius:4px;font-size:12px">Reconnaissance</span></td>
+          <td style="font-size:12px">192.168.1.14:49473</td>
+          <td style="font-size:12px">192.168.1.1:80</td>
+          <td style="font-size:12px;max-width:260px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap"
+              title="Port scan on well-known service port">Port scan on well-known service port</td>
+          <td><span style="background:#27ae60;color:#fff;padding:2px 8px;border-radius:4px;font-size:12px">LOGGED</span></td>
+        </tr>
+        <tr>
+          <td style="font-size:12px;color:#aaa">2026-06-10 13:33:53</td>
+          <td><span style="background:#e67e22;color:#fff;padding:2px 8px;border-radius:4px;font-size:12px;font-weight:bold">HIGH</span></td>
+          <td><span style="background:#2a2a3a;padding:2px 6px;border-radius:4px;font-size:12px">DoS</span></td>
+          <td style="font-size:12px">192.168.1.14:44913</td>
+          <td style="font-size:12px">192.168.1.1:25</td>
+          <td style="font-size:12px;max-width:260px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap"
+              title="Possible SYN flood — bare SYN packet detected">Possible SYN flood — bare SYN packet detected</td>
+          <td><span style="background:#27ae60;color:#fff;padding:2px 8px;border-radius:4px;font-size:12px">LOGGED</span></td>
+        </tr>
+        <tr>
+          <td style="font-size:12px;color:#aaa">2026-06-10 13:33:53</td>
+          <td><span style="background:#f1c40f;color:#fff;padding:2px 8px;border-radius:4px;font-size:12px;font-weight:bold">MEDIUM</span></td>
+          <td><span style="background:#2a2a3a;padding:2px 6px;border-radius:4px;font-size:12px">Reconnaissance</span></td>
+          <td style="font-size:12px">192.168.1.31:41457</td>
+          <td style="font-size:12px">10.0.0.1:22</td>
+          <td style="font-size:12px;max-width:260px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap"
+              title="Port scan on well-known service port">Port scan on well-known service port</td>
+          <td><span style="background:#27ae60;color:#fff;padding:2px 8px;border-radius:4px;font-size:12px">LOGGED</span></td>
+        </tr>
+        <tr>
+          <td style="font-size:12px;color:#aaa">2026-06-10 13:33:53</td>
+          <td><span style="background:#f1c40f;color:#fff;padding:2px 8px;border-radius:4px;font-size:12px;font-weight:bold">MEDIUM</span></td>
+          <td><span style="background:#2a2a3a;padding:2px 6px;border-radius:4px;font-size:12px">Reconnaissance</span></td>
+          <td style="font-size:12px">192.168.1.24:3973</td>
+          <td style="font-size:12px">10.0.0.1:443</td>
+          <td style="font-size:12px;max-width:260px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap"
+              title="Port scan on well-known service port">Port scan on well-known service port</td>
+          <td><span style="background:#27ae60;color:#fff;padding:2px 8px;border-radius:4px;font-size:12px">LOGGED</span></td>
+        </tr>
+        <tr>
+          <td style="font-size:12px;color:#aaa">2026-06-10 13:33:53</td>
+          <td><span style="background:#f1c40f;color:#fff;padding:2px 8px;border-radius:4px;font-size:12px;font-weight:bold">MEDIUM</span></td>
+          <td><span style="background:#2a2a3a;padding:2px 6px;border-radius:4px;font-size:12px">Reconnaissance</span></td>
+          <td style="font-size:12px">192.168.1.17:23228</td>
+          <td style="font-size:12px">192.168.1.100:443</td>
+          <td style="font-size:12px;max-width:260px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap"
+              title="Port scan on well-known service port">Port scan on well-known service port</td>
+          <td><span style="background:#27ae60;color:#fff;padding:2px 8px;border-radius:4px;font-size:12px">LOGGED</span></td>
+        </tr>
+        <tr>
+          <td style="font-size:12px;color:#aaa">2026-06-10 13:33:53</td>
+          <td><span style="background:#3498db;color:#fff;padding:2px 8px;border-radius:4px;font-size:12px;font-weight:bold">LOW</span></td>
+          <td><span style="background:#2a2a3a;padding:2px 6px;border-radius:4px;font-size:12px">Reconnaissance</span></td>
+          <td style="font-size:12px">192.168.1.21:12551</td>
+          <td style="font-size:12px">192.168.1.100:0</td>
+          <td style="font-size:12px;max-width:260px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap"
+              title="ICMP sweep — network host discovery">ICMP sweep — network host discovery</td>
+          <td><span style="background:#27ae60;color:#fff;padding:2px 8px;border-radius:4px;font-size:12px">LOGGED</span></td>
+        </tr>
+        <tr>
+          <td style="font-size:12px;color:#aaa">2026-06-10 13:33:53</td>
+          <td><span style="background:#f1c40f;color:#fff;padding:2px 8px;border-radius:4px;font-size:12px;font-weight:bold">MEDIUM</span></td>
+          <td><span style="background:#2a2a3a;padding:2px 6px;border-radius:4px;font-size:12px">Reconnaissance</span></td>
+          <td style="font-size:12px">192.168.1.11:21187</td>
+          <td style="font-size:12px">10.0.0.1:443</td>
+          <td style="font-size:12px;max-width:260px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap"
+              title="Port scan on well-known service port">Port scan on well-known service port</td>
+          <td><span style="background:#27ae60;color:#fff;padding:2px 8px;border-radius:4px;font-size:12px">LOGGED</span></td>
+        </tr>
+        <tr>
+          <td style="font-size:12px;color:#aaa">2026-06-10 13:33:53</td>
+          <td><span style="background:#3498db;color:#fff;padding:2px 8px;border-radius:4px;font-size:12px;font-weight:bold">LOW</span></td>
+          <td><span style="background:#2a2a3a;padding:2px 6px;border-radius:4px;font-size:12px">Reconnaissance</span></td>
+          <td style="font-size:12px">192.168.1.17:26600</td>
+          <td style="font-size:12px">192.168.1.1:0</td>
+          <td style="font-size:12px;max-width:260px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap"
+              title="ICMP sweep — network host discovery">ICMP sweep — network host discovery</td>
+          <td><span style="background:#27ae60;color:#fff;padding:2px 8px;border-radius:4px;font-size:12px">LOGGED</span></td>
+        </tr>
+        <tr>
+          <td style="font-size:12px;color:#aaa">2026-06-10 13:33:53</td>
+          <td><span style="background:#f1c40f;color:#fff;padding:2px 8px;border-radius:4px;font-size:12px;font-weight:bold">MEDIUM</span></td>
+          <td><span style="background:#2a2a3a;padding:2px 6px;border-radius:4px;font-size:12px">Reconnaissance</span></td>
+          <td style="font-size:12px">192.168.1.16:13777</td>
+          <td style="font-size:12px">192.168.1.1:80</td>
+          <td style="font-size:12px;max-width:260px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap"
+              title="Port scan on well-known service port">Port scan on well-known service port</td>
+          <td><span style="background:#27ae60;color:#fff;padding:2px 8px;border-radius:4px;font-size:12px">LOGGED</span></td>
+        </tr>
+        <tr>
+          <td style="font-size:12px;color:#aaa">2026-06-10 13:33:53</td>
+          <td><span style="background:#f1c40f;color:#fff;padding:2px 8px;border-radius:4px;font-size:12px;font-weight:bold">MEDIUM</span></td>
+          <td><span style="background:#2a2a3a;padding:2px 6px;border-radius:4px;font-size:12px">Reconnaissance</span></td>
+          <td style="font-size:12px">192.168.1.11:26240</td>
+          <td style="font-size:12px">192.168.1.1:22</td>
+          <td style="font-size:12px;max-width:260px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap"
+              title="Port scan on well-known service port">Port scan on well-known service port</td>
+          <td><span style="background:#27ae60;color:#fff;padding:2px 8px;border-radius:4px;font-size:12px">LOGGED</span></td>
+        </tr>
+        <tr>
+          <td style="font-size:12px;color:#aaa">2026-06-10 13:33:53</td>
+          <td><span style="background:#e67e22;color:#fff;padding:2px 8px;border-radius:4px;font-size:12px;font-weight:bold">HIGH</span></td>
+          <td><span style="background:#2a2a3a;padding:2px 6px;border-radius:4px;font-size:12px">DoS</span></td>
+          <td style="font-size:12px">192.168.1.10:39751</td>
+          <td style="font-size:12px">192.168.1.100:25</td>
+          <td style="font-size:12px;max-width:260px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap"
+              title="Possible SYN flood — bare SYN packet detected">Possible SYN flood — bare SYN packet detected</td>
+          <td><span style="background:#27ae60;color:#fff;padding:2px 8px;border-radius:4px;font-size:12px">LOGGED</span></td>
+        </tr>
+        <tr>
+          <td style="font-size:12px;color:#aaa">2026-06-10 13:33:53</td>
+          <td><span style="background:#f1c40f;color:#fff;padding:2px 8px;border-radius:4px;font-size:12px;font-weight:bold">MEDIUM</span></td>
+          <td><span style="background:#2a2a3a;padding:2px 6px;border-radius:4px;font-size:12px">Reconnaissance</span></td>
+          <td style="font-size:12px">192.168.1.29:19522</td>
+          <td style="font-size:12px">10.0.0.1:443</td>
+          <td style="font-size:12px;max-width:260px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap"
+              title="Port scan on well-known service port">Port scan on well-known service port</td>
+          <td><span style="background:#27ae60;color:#fff;padding:2px 8px;border-radius:4px;font-size:12px">LOGGED</span></td>
+        </tr>
+        <tr>
+          <td style="font-size:12px;color:#aaa">2026-06-10 13:33:53</td>
+          <td><span style="background:#3498db;color:#fff;padding:2px 8px;border-radius:4px;font-size:12px;font-weight:bold">LOW</span></td>
+          <td><span style="background:#2a2a3a;padding:2px 6px;border-radius:4px;font-size:12px">Reconnaissance</span></td>
+          <td style="font-size:12px">192.168.1.47:1222</td>
+          <td style="font-size:12px">192.168.1.100:0</td>
+          <td style="font-size:12px;max-width:260px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap"
+              title="ICMP sweep — network host discovery">ICMP sweep — network host discovery</td>
+          <td><span style="background:#27ae60;color:#fff;padding:2px 8px;border-radius:4px;font-size:12px">LOGGED</span></td>
+        </tr>
+        <tr>
+          <td style="font-size:12px;color:#aaa">2026-06-10 13:33:53</td>
+          <td><span style="background:#f1c40f;color:#fff;padding:2px 8px;border-radius:4px;font-size:12px;font-weight:bold">MEDIUM</span></td>
+          <td><span style="background:#2a2a3a;padding:2px 6px;border-radius:4px;font-size:12px">Reconnaissance</span></td>
+          <td style="font-size:12px">192.168.1.43:20114</td>
+          <td style="font-size:12px">192.168.1.1:80</td>
+          <td style="font-size:12px;max-width:260px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap"
+              title="Port scan on well-known service port">Port scan on well-known service port</td>
+          <td><span style="background:#27ae60;color:#fff;padding:2px 8px;border-radius:4px;font-size:12px">LOGGED</span></td>
+        </tr>
+        <tr>
+          <td style="font-size:12px;color:#aaa">2026-06-10 13:33:52</td>
+          <td><span style="background:#e67e22;color:#fff;padding:2px 8px;border-radius:4px;font-size:12px;font-weight:bold">HIGH</span></td>
+          <td><span style="background:#2a2a3a;padding:2px 6px;border-radius:4px;font-size:12px">DoS</span></td>
+          <td style="font-size:12px">192.168.1.39:21448</td>
+          <td style="font-size:12px">192.168.1.1:25</td>
+          <td style="font-size:12px;max-width:260px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap"
+              title="Possible SYN flood — bare SYN packet detected">Possible SYN flood — bare SYN packet detected</td>
+          <td><span style="background:#27ae60;color:#fff;padding:2px 8px;border-radius:4px;font-size:12px">LOGGED</span></td>
+        </tr>
+        <tr>
+          <td style="font-size:12px;color:#aaa">2026-06-10 13:33:52</td>
+          <td><span style="background:#3498db;color:#fff;padding:2px 8px;border-radius:4px;font-size:12px;font-weight:bold">LOW</span></td>
+          <td><span style="background:#2a2a3a;padding:2px 6px;border-radius:4px;font-size:12px">Reconnaissance</span></td>
+          <td style="font-size:12px">192.168.1.13:16605</td>
+          <td style="font-size:12px">192.168.1.1:0</td>
+          <td style="font-size:12px;max-width:260px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap"
+              title="ICMP sweep — network host discovery">ICMP sweep — network host discovery</td>
+          <td><span style="background:#27ae60;color:#fff;padding:2px 8px;border-radius:4px;font-size:12px">LOGGED</span></td>
+        </tr>
+        <tr>
+          <td style="font-size:12px;color:#aaa">2026-06-10 13:33:52</td>
+          <td><span style="background:#f1c40f;color:#fff;padding:2px 8px;border-radius:4px;font-size:12px;font-weight:bold">MEDIUM</span></td>
+          <td><span style="background:#2a2a3a;padding:2px 6px;border-radius:4px;font-size:12px">Reconnaissance</span></td>
+          <td style="font-size:12px">192.168.1.13:3431</td>
+          <td style="font-size:12px">10.0.0.1:443</td>
+          <td style="font-size:12px;max-width:260px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap"
+              title="Port scan on well-known service port">Port scan on well-known service port</td>
+          <td><span style="background:#27ae60;color:#fff;padding:2px 8px;border-radius:4px;font-size:12px">LOGGED</span></td>
+        </tr>
+        <tr>
+          <td style="font-size:12px;color:#aaa">2026-06-10 13:33:52</td>
+          <td><span style="background:#3498db;color:#fff;padding:2px 8px;border-radius:4px;font-size:12px;font-weight:bold">LOW</span></td>
+          <td><span style="background:#2a2a3a;padding:2px 6px;border-radius:4px;font-size:12px">Reconnaissance</span></td>
+          <td style="font-size:12px">192.168.1.19:37490</td>
+          <td style="font-size:12px">192.168.1.1:0</td>
+          <td style="font-size:12px;max-width:260px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap"
+              title="ICMP sweep — network host discovery">ICMP sweep — network host discovery</td>
+          <td><span style="background:#27ae60;color:#fff;padding:2px 8px;border-radius:4px;font-size:12px">LOGGED</span></td>
+        </tr>
+        <tr>
+          <td style="font-size:12px;color:#aaa">2026-06-10 13:33:52</td>
+          <td><span style="background:#3498db;color:#fff;padding:2px 8px;border-radius:4px;font-size:12px;font-weight:bold">LOW</span></td>
+          <td><span style="background:#2a2a3a;padding:2px 6px;border-radius:4px;font-size:12px">Reconnaissance</span></td>
+          <td style="font-size:12px">192.168.1.34:64019</td>
+          <td style="font-size:12px">10.0.0.1:0</td>
+          <td style="font-size:12px;max-width:260px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap"
+              title="ICMP sweep — network host discovery">ICMP sweep — network host discovery</td>
+          <td><span style="background:#27ae60;color:#fff;padding:2px 8px;border-radius:4px;font-size:12px">LOGGED</span></td>
+        </tr>
+        <tr>
+          <td style="font-size:12px;color:#aaa">2026-06-10 13:33:52</td>
+          <td><span style="background:#f1c40f;color:#fff;padding:2px 8px;border-radius:4px;font-size:12px;font-weight:bold">MEDIUM</span></td>
+          <td><span style="background:#2a2a3a;padding:2px 6px;border-radius:4px;font-size:12px">Reconnaissance</span></td>
+          <td style="font-size:12px">192.168.1.41:45091</td>
+          <td style="font-size:12px">192.168.1.1:443</td>
+          <td style="font-size:12px;max-width:260px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap"
+              title="Port scan on well-known service port">Port scan on well-known service port</td>
+          <td><span style="background:#27ae60;color:#fff;padding:2px 8px;border-radius:4px;font-size:12px">LOGGED</span></td>
+        </tr>
+        <tr>
+          <td style="font-size:12px;color:#aaa">2026-06-10 13:33:51</td>
+          <td><span style="background:#f1c40f;color:#fff;padding:2px 8px;border-radius:4px;font-size:12px;font-weight:bold">MEDIUM</span></td>
+          <td><span style="background:#2a2a3a;padding:2px 6px;border-radius:4px;font-size:12px">Reconnaissance</span></td>
+          <td style="font-size:12px">192.168.1.24:36476</td>
+          <td style="font-size:12px">10.0.0.1:443</td>
+          <td style="font-size:12px;max-width:260px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap"
+              title="Port scan on well-known service port">Port scan on well-known service port</td>
+          <td><span style="background:#27ae60;color:#fff;padding:2px 8px;border-radius:4px;font-size:12px">LOGGED</span></td>
+        </tr>
+        <tr>
+          <td style="font-size:12px;color:#aaa">2026-06-10 13:33:51</td>
+          <td><span style="background:#3498db;color:#fff;padding:2px 8px;border-radius:4px;font-size:12px;font-weight:bold">LOW</span></td>
+          <td><span style="background:#2a2a3a;padding:2px 6px;border-radius:4px;font-size:12px">Reconnaissance</span></td>
+          <td style="font-size:12px">192.168.1.37:21299</td>
+          <td style="font-size:12px">192.168.1.1:0</td>
+          <td style="font-size:12px;max-width:260px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap"
+              title="ICMP sweep — network host discovery">ICMP sweep — network host discovery</td>
+          <td><span style="background:#27ae60;color:#fff;padding:2px 8px;border-radius:4px;font-size:12px">LOGGED</span></td>
+        </tr>
+        <tr>
+          <td style="font-size:12px;color:#aaa">2026-06-10 13:33:51</td>
+          <td><span style="background:#3498db;color:#fff;padding:2px 8px;border-radius:4px;font-size:12px;font-weight:bold">LOW</span></td>
+          <td><span style="background:#2a2a3a;padding:2px 6px;border-radius:4px;font-size:12px">Reconnaissance</span></td>
+          <td style="font-size:12px">192.168.1.21:55530</td>
+          <td style="font-size:12px">192.168.1.1:0</td>
+          <td style="font-size:12px;max-width:260px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap"
+              title="ICMP sweep — network host discovery">ICMP sweep — network host discovery</td>
+          <td><span style="background:#27ae60;color:#fff;padding:2px 8px;border-radius:4px;font-size:12px">LOGGED</span></td>
+        </tr>
+        <tr>
+          <td style="font-size:12px;color:#aaa">2026-06-10 13:33:51</td>
+          <td><span style="background:#e67e22;color:#fff;padding:2px 8px;border-radius:4px;font-size:12px;font-weight:bold">HIGH</span></td>
+          <td><span style="background:#2a2a3a;padding:2px 6px;border-radius:4px;font-size:12px">DoS</span></td>
+          <td style="font-size:12px">192.168.1.44:59175</td>
+          <td style="font-size:12px">10.0.0.1:25</td>
+          <td style="font-size:12px;max-width:260px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap"
+              title="Possible SYN flood — bare SYN packet detected">Possible SYN flood — bare SYN packet detected</td>
+          <td><span style="background:#27ae60;color:#fff;padding:2px 8px;border-radius:4px;font-size:12px">LOGGED</span></td>
+        </tr>
+        <tr>
+          <td style="font-size:12px;color:#aaa">2026-06-10 13:33:51</td>
+          <td><span style="background:#f1c40f;color:#fff;padding:2px 8px;border-radius:4px;font-size:12px;font-weight:bold">MEDIUM</span></td>
+          <td><span style="background:#2a2a3a;padding:2px 6px;border-radius:4px;font-size:12px">Reconnaissance</span></td>
+          <td style="font-size:12px">192.168.1.31:9917</td>
+          <td style="font-size:12px">192.168.1.100:80</td>
+          <td style="font-size:12px;max-width:260px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap"
+              title="Port scan on well-known service port">Port scan on well-known service port</td>
+          <td><span style="background:#27ae60;color:#fff;padding:2px 8px;border-radius:4px;font-size:12px">LOGGED</span></td>
+        </tr>
+        <tr>
+          <td style="font-size:12px;color:#aaa">2026-06-10 13:33:51</td>
+          <td><span style="background:#3498db;color:#fff;padding:2px 8px;border-radius:4px;font-size:12px;font-weight:bold">LOW</span></td>
+          <td><span style="background:#2a2a3a;padding:2px 6px;border-radius:4px;font-size:12px">Reconnaissance</span></td>
+          <td style="font-size:12px">192.168.1.21:41139</td>
+          <td style="font-size:12px">192.168.1.1:0</td>
+          <td style="font-size:12px;max-width:260px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap"
+              title="ICMP sweep — network host discovery">ICMP sweep — network host discovery</td>
+          <td><span style="background:#27ae60;color:#fff;padding:2px 8px;border-radius:4px;font-size:12px">LOGGED</span></td>
+        </tr>
+        <tr>
+          <td style="font-size:12px;color:#aaa">2026-06-10 13:33:51</td>
+          <td><span style="background:#e67e22;color:#fff;padding:2px 8px;border-radius:4px;font-size:12px;font-weight:bold">HIGH</span></td>
+          <td><span style="background:#2a2a3a;padding:2px 6px;border-radius:4px;font-size:12px">DoS</span></td>
+          <td style="font-size:12px">192.168.1.29:13726</td>
+          <td style="font-size:12px">192.168.1.1:25</td>
+          <td style="font-size:12px;max-width:260px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap"
+              title="Possible SYN flood — bare SYN packet detected">Possible SYN flood — bare SYN packet detected</td>
+          <td><span style="background:#27ae60;color:#fff;padding:2px 8px;border-radius:4px;font-size:12px">LOGGED</span></td>
+        </tr>
+        <tr>
+          <td style="font-size:12px;color:#aaa">2026-06-10 13:33:51</td>
+          <td><span style="background:#f1c40f;color:#fff;padding:2px 8px;border-radius:4px;font-size:12px;font-weight:bold">MEDIUM</span></td>
+          <td><span style="background:#2a2a3a;padding:2px 6px;border-radius:4px;font-size:12px">Reconnaissance</span></td>
+          <td style="font-size:12px">192.168.1.31:7002</td>
+          <td style="font-size:12px">10.0.0.1:22</td>
+          <td style="font-size:12px;max-width:260px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap"
+              title="Port scan on well-known service port">Port scan on well-known service port</td>
+          <td><span style="background:#27ae60;color:#fff;padding:2px 8px;border-radius:4px;font-size:12px">LOGGED</span></td>
+        </tr>
+        <tr>
+          <td style="font-size:12px;color:#aaa">2026-06-10 13:33:51</td>
+          <td><span style="background:#f1c40f;color:#fff;padding:2px 8px;border-radius:4px;font-size:12px;font-weight:bold">MEDIUM</span></td>
+          <td><span style="background:#2a2a3a;padding:2px 6px;border-radius:4px;font-size:12px">Reconnaissance</span></td>
+          <td style="font-size:12px">192.168.1.44:49434</td>
+          <td style="font-size:12px">192.168.1.100:443</td>
+          <td style="font-size:12px;max-width:260px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap"
+              title="Port scan on well-known service port">Port scan on well-known service port</td>
+          <td><span style="background:#27ae60;color:#fff;padding:2px 8px;border-radius:4px;font-size:12px">LOGGED</span></td>
+        </tr>
+        <tr>
+          <td style="font-size:12px;color:#aaa">2026-06-10 13:33:51</td>
+          <td><span style="background:#f1c40f;color:#fff;padding:2px 8px;border-radius:4px;font-size:12px;font-weight:bold">MEDIUM</span></td>
+          <td><span style="background:#2a2a3a;padding:2px 6px;border-radius:4px;font-size:12px">Reconnaissance</span></td>
+          <td style="font-size:12px">192.168.1.18:25281</td>
+          <td style="font-size:12px">10.0.0.1:80</td>
+          <td style="font-size:12px;max-width:260px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap"
+              title="Port scan on well-known service port">Port scan on well-known service port</td>
+          <td><span style="background:#27ae60;color:#fff;padding:2px 8px;border-radius:4px;font-size:12px">LOGGED</span></td>
+        </tr>
+        <tr>
+          <td style="font-size:12px;color:#aaa">2026-06-10 13:33:51</td>
+          <td><span style="background:#3498db;color:#fff;padding:2px 8px;border-radius:4px;font-size:12px;font-weight:bold">LOW</span></td>
+          <td><span style="background:#2a2a3a;padding:2px 6px;border-radius:4px;font-size:12px">Reconnaissance</span></td>
+          <td style="font-size:12px">192.168.1.11:56432</td>
+          <td style="font-size:12px">10.0.0.1:0</td>
+          <td style="font-size:12px;max-width:260px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap"
+              title="ICMP sweep — network host discovery">ICMP sweep — network host discovery</td>
+          <td><span style="background:#27ae60;color:#fff;padding:2px 8px;border-radius:4px;font-size:12px">LOGGED</span></td>
+        </tr>
+        <tr>
+          <td style="font-size:12px;color:#aaa">2026-06-10 13:33:51</td>
+          <td><span style="background:#f1c40f;color:#fff;padding:2px 8px;border-radius:4px;font-size:12px;font-weight:bold">MEDIUM</span></td>
+          <td><span style="background:#2a2a3a;padding:2px 6px;border-radius:4px;font-size:12px">Reconnaissance</span></td>
+          <td style="font-size:12px">192.168.1.41:47925</td>
+          <td style="font-size:12px">10.0.0.1:80</td>
+          <td style="font-size:12px;max-width:260px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap"
+              title="Port scan on well-known service port">Port scan on well-known service port</td>
+          <td><span style="background:#27ae60;color:#fff;padding:2px 8px;border-radius:4px;font-size:12px">LOGGED</span></td>
+        </tr>
+        <tr>
+          <td style="font-size:12px;color:#aaa">2026-06-10 13:33:50</td>
+          <td><span style="background:#e67e22;color:#fff;padding:2px 8px;border-radius:4px;font-size:12px;font-weight:bold">HIGH</span></td>
+          <td><span style="background:#2a2a3a;padding:2px 6px;border-radius:4px;font-size:12px">DoS</span></td>
+          <td style="font-size:12px">192.168.1.13:38696</td>
+          <td style="font-size:12px">192.168.1.100:25</td>
+          <td style="font-size:12px;max-width:260px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap"
+              title="Possible SYN flood — bare SYN packet detected">Possible SYN flood — bare SYN packet detected</td>
+          <td><span style="background:#27ae60;color:#fff;padding:2px 8px;border-radius:4px;font-size:12px">LOGGED</span></td>
+        </tr>
+        <tr>
+          <td style="font-size:12px;color:#aaa">2026-06-10 13:33:50</td>
+          <td><span style="background:#f1c40f;color:#fff;padding:2px 8px;border-radius:4px;font-size:12px;font-weight:bold">MEDIUM</span></td>
+          <td><span style="background:#2a2a3a;padding:2px 6px;border-radius:4px;font-size:12px">Reconnaissance</span></td>
+          <td style="font-size:12px">192.168.1.48:17688</td>
+          <td style="font-size:12px">10.0.0.1:443</td>
+          <td style="font-size:12px;max-width:260px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap"
+              title="Port scan on well-known service port">Port scan on well-known service port</td>
+          <td><span style="background:#27ae60;color:#fff;padding:2px 8px;border-radius:4px;font-size:12px">LOGGED</span></td>
+        </tr>
+        <tr>
+          <td style="font-size:12px;color:#aaa">2026-06-10 13:33:50</td>
+          <td><span style="background:#e67e22;color:#fff;padding:2px 8px;border-radius:4px;font-size:12px;font-weight:bold">HIGH</span></td>
+          <td><span style="background:#2a2a3a;padding:2px 6px;border-radius:4px;font-size:12px">DoS</span></td>
+          <td style="font-size:12px">192.168.1.34:26100</td>
+          <td style="font-size:12px">10.0.0.1:25</td>
+          <td style="font-size:12px;max-width:260px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap"
+              title="Possible SYN flood — bare SYN packet detected">Possible SYN flood — bare SYN packet detected</td>
+          <td><span style="background:#27ae60;color:#fff;padding:2px 8px;border-radius:4px;font-size:12px">LOGGED</span></td>
+        </tr>
+        <tr>
+          <td style="font-size:12px;color:#aaa">2026-06-10 13:33:50</td>
+          <td><span style="background:#e67e22;color:#fff;padding:2px 8px;border-radius:4px;font-size:12px;font-weight:bold">HIGH</span></td>
+          <td><span style="background:#2a2a3a;padding:2px 6px;border-radius:4px;font-size:12px">DoS</span></td>
+          <td style="font-size:12px">192.168.1.40:22116</td>
+          <td style="font-size:12px">192.168.1.1:25</td>
+          <td style="font-size:12px;max-width:260px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap"
+              title="Possible SYN flood — bare SYN packet detected">Possible SYN flood — bare SYN packet detected</td>
+          <td><span style="background:#27ae60;color:#fff;padding:2px 8px;border-radius:4px;font-size:12px">LOGGED</span></td>
+        </tr>
+        <tr>
+          <td style="font-size:12px;color:#aaa">2026-06-10 13:33:50</td>
+          <td><span style="background:#e67e22;color:#fff;padding:2px 8px;border-radius:4px;font-size:12px;font-weight:bold">HIGH</span></td>
+          <td><span style="background:#2a2a3a;padding:2px 6px;border-radius:4px;font-size:12px">DoS</span></td>
+          <td style="font-size:12px">192.168.1.20:32108</td>
+          <td style="font-size:12px">192.168.1.100:25</td>
+          <td style="font-size:12px;max-width:260px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap"
+              title="Possible SYN flood — bare SYN packet detected">Possible SYN flood — bare SYN packet detected</td>
+          <td><span style="background:#27ae60;color:#fff;padding:2px 8px;border-radius:4px;font-size:12px">LOGGED</span></td>
+        </tr>
+        <tr>
+          <td style="font-size:12px;color:#aaa">2026-06-10 13:33:50</td>
+          <td><span style="background:#3498db;color:#fff;padding:2px 8px;border-radius:4px;font-size:12px;font-weight:bold">LOW</span></td>
+          <td><span style="background:#2a2a3a;padding:2px 6px;border-radius:4px;font-size:12px">Reconnaissance</span></td>
+          <td style="font-size:12px">192.168.1.14:38205</td>
+          <td style="font-size:12px">192.168.1.1:0</td>
+          <td style="font-size:12px;max-width:260px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap"
+              title="ICMP sweep — network host discovery">ICMP sweep — network host discovery</td>
+          <td><span style="background:#27ae60;color:#fff;padding:2px 8px;border-radius:4px;font-size:12px">LOGGED</span></td>
+        </tr>
+        <tr>
+          <td style="font-size:12px;color:#aaa">2026-06-10 13:33:50</td>
+          <td><span style="background:#e67e22;color:#fff;padding:2px 8px;border-radius:4px;font-size:12px;font-weight:bold">HIGH</span></td>
+          <td><span style="background:#2a2a3a;padding:2px 6px;border-radius:4px;font-size:12px">DoS</span></td>
+          <td style="font-size:12px">192.168.1.22:45875</td>
+          <td style="font-size:12px">192.168.1.100:25</td>
+          <td style="font-size:12px;max-width:260px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap"
+              title="Possible SYN flood — bare SYN packet detected">Possible SYN flood — bare SYN packet detected</td>
+          <td><span style="background:#27ae60;color:#fff;padding:2px 8px;border-radius:4px;font-size:12px">LOGGED</span></td>
+        </tr>
+        <tr>
+          <td style="font-size:12px;color:#aaa">2026-06-10 13:33:50</td>
+          <td><span style="background:#e67e22;color:#fff;padding:2px 8px;border-radius:4px;font-size:12px;font-weight:bold">HIGH</span></td>
+          <td><span style="background:#2a2a3a;padding:2px 6px;border-radius:4px;font-size:12px">DoS</span></td>
+          <td style="font-size:12px">192.168.1.20:55324</td>
+          <td style="font-size:12px">192.168.1.100:25</td>
+          <td style="font-size:12px;max-width:260px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap"
+              title="Possible SYN flood — bare SYN packet detected">Possible SYN flood — bare SYN packet detected</td>
+          <td><span style="background:#27ae60;color:#fff;padding:2px 8px;border-radius:4px;font-size:12px">LOGGED</span></td>
+        </tr>
+        <tr>
+          <td style="font-size:12px;color:#aaa">2026-06-10 13:33:50</td>
+          <td><span style="background:#f1c40f;color:#fff;padding:2px 8px;border-radius:4px;font-size:12px;font-weight:bold">MEDIUM</span></td>
+          <td><span style="background:#2a2a3a;padding:2px 6px;border-radius:4px;font-size:12px">Reconnaissance</span></td>
+          <td style="font-size:12px">192.168.1.49:30271</td>
+          <td style="font-size:12px">10.0.0.1:80</td>
+          <td style="font-size:12px;max-width:260px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap"
+              title="Port scan on well-known service port">Port scan on well-known service port</td>
+          <td><span style="background:#27ae60;color:#fff;padding:2px 8px;border-radius:4px;font-size:12px">LOGGED</span></td>
+        </tr>
+        <tr>
+          <td style="font-size:12px;color:#aaa">2026-06-10 13:33:50</td>
+          <td><span style="background:#f1c40f;color:#fff;padding:2px 8px;border-radius:4px;font-size:12px;font-weight:bold">MEDIUM</span></td>
+          <td><span style="background:#2a2a3a;padding:2px 6px;border-radius:4px;font-size:12px">Reconnaissance</span></td>
+          <td style="font-size:12px">192.168.1.28:31340</td>
+          <td style="font-size:12px">192.168.1.1:80</td>
+          <td style="font-size:12px;max-width:260px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap"
+              title="Port scan on well-known service port">Port scan on well-known service port</td>
+          <td><span style="background:#27ae60;color:#fff;padding:2px 8px;border-radius:4px;font-size:12px">LOGGED</span></td>
+        </tr>
+        <tr>
+          <td style="font-size:12px;color:#aaa">2026-06-10 13:33:50</td>
+          <td><span style="background:#f1c40f;color:#fff;padding:2px 8px;border-radius:4px;font-size:12px;font-weight:bold">MEDIUM</span></td>
+          <td><span style="background:#2a2a3a;padding:2px 6px;border-radius:4px;font-size:12px">Reconnaissance</span></td>
+          <td style="font-size:12px">192.168.1.15:35928</td>
+          <td style="font-size:12px">10.0.0.1:80</td>
+          <td style="font-size:12px;max-width:260px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap"
+              title="Port scan on well-known service port">Port scan on well-known service port</td>
+          <td><span style="background:#27ae60;color:#fff;padding:2px 8px;border-radius:4px;font-size:12px">LOGGED</span></td>
+        </tr>
+        <tr>
+          <td style="font-size:12px;color:#aaa">2026-06-10 13:33:50</td>
+          <td><span style="background:#e67e22;color:#fff;padding:2px 8px;border-radius:4px;font-size:12px;font-weight:bold">HIGH</span></td>
+          <td><span style="background:#2a2a3a;padding:2px 6px;border-radius:4px;font-size:12px">DoS</span></td>
+          <td style="font-size:12px">192.168.1.23:5938</td>
+          <td style="font-size:12px">10.0.0.1:25</td>
+          <td style="font-size:12px;max-width:260px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap"
+              title="Possible SYN flood — bare SYN packet detected">Possible SYN flood — bare SYN packet detected</td>
+          <td><span style="background:#27ae60;color:#fff;padding:2px 8px;border-radius:4px;font-size:12px">LOGGED</span></td>
+        </tr>
+        <tr>
+          <td style="font-size:12px;color:#aaa">2026-06-10 13:33:49</td>
+          <td><span style="background:#f1c40f;color:#fff;padding:2px 8px;border-radius:4px;font-size:12px;font-weight:bold">MEDIUM</span></td>
+          <td><span style="background:#2a2a3a;padding:2px 6px;border-radius:4px;font-size:12px">Reconnaissance</span></td>
+          <td style="font-size:12px">192.168.1.36:5034</td>
+          <td style="font-size:12px">192.168.1.1:80</td>
+          <td style="font-size:12px;max-width:260px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap"
+              title="Port scan on well-known service port">Port scan on well-known service port</td>
+          <td><span style="background:#27ae60;color:#fff;padding:2px 8px;border-radius:4px;font-size:12px">LOGGED</span></td>
+        </tr>
+        <tr>
+          <td style="font-size:12px;color:#aaa">2026-06-10 13:33:49</td>
+          <td><span style="background:#e67e22;color:#fff;padding:2px 8px;border-radius:4px;font-size:12px;font-weight:bold">HIGH</span></td>
+          <td><span style="background:#2a2a3a;padding:2px 6px;border-radius:4px;font-size:12px">DoS</span></td>
+          <td style="font-size:12px">192.168.1.21:9226</td>
+          <td style="font-size:12px">192.168.1.100:25</td>
+          <td style="font-size:12px;max-width:260px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap"
+              title="Possible SYN flood — bare SYN packet detected">Possible SYN flood — bare SYN packet detected</td>
+          <td><span style="background:#27ae60;color:#fff;padding:2px 8px;border-radius:4px;font-size:12px">LOGGED</span></td>
+        </tr>
+        <tr>
+          <td style="font-size:12px;color:#aaa">2026-06-10 13:33:49</td>
+          <td><span style="background:#f1c40f;color:#fff;padding:2px 8px;border-radius:4px;font-size:12px;font-weight:bold">MEDIUM</span></td>
+          <td><span style="background:#2a2a3a;padding:2px 6px;border-radius:4px;font-size:12px">Reconnaissance</span></td>
+          <td style="font-size:12px">10.0.0.99:7276</td>
+          <td style="font-size:12px">192.168.1.100:21</td>
+          <td style="font-size:12px;max-width:260px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap"
+              title="Port scan on well-known service port">Port scan on well-known service port</td>
+          <td><span style="background:#27ae60;color:#fff;padding:2px 8px;border-radius:4px;font-size:12px">LOGGED</span></td>
+        </tr>
+        <tr>
+          <td style="font-size:12px;color:#aaa">2026-06-10 13:33:49</td>
+          <td><span style="background:#e67e22;color:#fff;padding:2px 8px;border-radius:4px;font-size:12px;font-weight:bold">HIGH</span></td>
+          <td><span style="background:#2a2a3a;padding:2px 6px;border-radius:4px;font-size:12px">DoS</span></td>
+          <td style="font-size:12px">10.0.0.99:57872</td>
+          <td style="font-size:12px">192.168.1.1:80</td>
+          <td style="font-size:12px;max-width:260px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap"
+              title="Possible SYN flood — bare SYN packet detected">Possible SYN flood — bare SYN packet detected</td>
+          <td><span style="background:#27ae60;color:#fff;padding:2px 8px;border-radius:4px;font-size:12px">LOGGED</span></td>
+        </tr>
+        <tr>
+          <td style="font-size:12px;color:#aaa">2026-06-10 13:33:49</td>
+          <td><span style="background:#f1c40f;color:#fff;padding:2px 8px;border-radius:4px;font-size:12px;font-weight:bold">MEDIUM</span></td>
+          <td><span style="background:#2a2a3a;padding:2px 6px;border-radius:4px;font-size:12px">Reconnaissance</span></td>
+          <td style="font-size:12px">192.168.1.32:51109</td>
+          <td style="font-size:12px">10.0.0.1:22</td>
+          <td style="font-size:12px;max-width:260px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap"
+              title="Port scan on well-known service port">Port scan on well-known service port</td>
+          <td><span style="background:#27ae60;color:#fff;padding:2px 8px;border-radius:4px;font-size:12px">LOGGED</span></td>
+        </tr>
+        <tr>
+          <td style="font-size:12px;color:#aaa">2026-06-10 13:33:49</td>
+          <td><span style="background:#f1c40f;color:#fff;padding:2px 8px;border-radius:4px;font-size:12px;font-weight:bold">MEDIUM</span></td>
+          <td><span style="background:#2a2a3a;padding:2px 6px;border-radius:4px;font-size:12px">Reconnaissance</span></td>
+          <td style="font-size:12px">192.168.1.37:16227</td>
+          <td style="font-size:12px">192.168.1.100:22</td>
+          <td style="font-size:12px;max-width:260px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap"
+              title="Port scan on well-known service port">Port scan on well-known service port</td>
+          <td><span style="background:#27ae60;color:#fff;padding:2px 8px;border-radius:4px;font-size:12px">LOGGED</span></td>
+        </tr>
+        <tr>
+          <td style="font-size:12px;color:#aaa">2026-06-10 13:33:49</td>
+          <td><span style="background:#e67e22;color:#fff;padding:2px 8px;border-radius:4px;font-size:12px;font-weight:bold">HIGH</span></td>
+          <td><span style="background:#2a2a3a;padding:2px 6px;border-radius:4px;font-size:12px">DoS</span></td>
+          <td style="font-size:12px">192.168.1.38:30486</td>
+          <td style="font-size:12px">10.0.0.1:25</td>
+          <td style="font-size:12px;max-width:260px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap"
+              title="Possible SYN flood — bare SYN packet detected">Possible SYN flood — bare SYN packet detected</td>
+          <td><span style="background:#27ae60;color:#fff;padding:2px 8px;border-radius:4px;font-size:12px">LOGGED</span></td>
+        </tr>
+        <tr>
+          <td style="font-size:12px;color:#aaa">2026-06-10 13:33:49</td>
+          <td><span style="background:#e67e22;color:#fff;padding:2px 8px;border-radius:4px;font-size:12px;font-weight:bold">HIGH</span></td>
+          <td><span style="background:#2a2a3a;padding:2px 6px;border-radius:4px;font-size:12px">DoS</span></td>
+          <td style="font-size:12px">192.168.1.13:47520</td>
+          <td style="font-size:12px">10.0.0.1:25</td>
+          <td style="font-size:12px;max-width:260px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap"
+              title="Possible SYN flood — bare SYN packet detected">Possible SYN flood — bare SYN packet detected</td>
+          <td><span style="background:#27ae60;color:#fff;padding:2px 8px;border-radius:4px;font-size:12px">LOGGED</span></td>
+        </tr>
+        <tr>
+          <td style="font-size:12px;color:#aaa">2026-06-10 13:33:49</td>
+          <td><span style="background:#f1c40f;color:#fff;padding:2px 8px;border-radius:4px;font-size:12px;font-weight:bold">MEDIUM</span></td>
+          <td><span style="background:#2a2a3a;padding:2px 6px;border-radius:4px;font-size:12px">Reconnaissance</span></td>
+          <td style="font-size:12px">192.168.1.23:11183</td>
+          <td style="font-size:12px">192.168.1.1:443</td>
+          <td style="font-size:12px;max-width:260px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap"
+              title="Port scan on well-known service port">Port scan on well-known service port</td>
+          <td><span style="background:#27ae60;color:#fff;padding:2px 8px;border-radius:4px;font-size:12px">LOGGED</span></td>
+        </tr>
+        <tr>
+          <td style="font-size:12px;color:#aaa">2026-06-10 13:33:49</td>
+          <td><span style="background:#e74c3c;color:#fff;padding:2px 8px;border-radius:4px;font-size:12px;font-weight:bold">CRITICAL</span></td>
+          <td><span style="background:#2a2a3a;padding:2px 6px;border-radius:4px;font-size:12px">Malware / C2</span></td>
+          <td style="font-size:12px">172.16.0.200:53606</td>
+          <td style="font-size:12px">192.168.1.100:4444</td>
+          <td style="font-size:12px;max-width:260px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap"
+              title="Reverse shell / C2 beacon detected">Reverse shell / C2 beacon detected</td>
+          <td><span style="background:#27ae60;color:#fff;padding:2px 8px;border-radius:4px;font-size:12px">LOGGED</span></td>
+        </tr>
+        <tr>
+          <td style="font-size:12px;color:#aaa">2026-06-10 13:33:49</td>
+          <td><span style="background:#f1c40f;color:#fff;padding:2px 8px;border-radius:4px;font-size:12px;font-weight:bold">MEDIUM</span></td>
+          <td><span style="background:#2a2a3a;padding:2px 6px;border-radius:4px;font-size:12px">Reconnaissance</span></td>
+          <td style="font-size:12px">192.168.1.16:33910</td>
+          <td style="font-size:12px">10.0.0.1:80</td>
+          <td style="font-size:12px;max-width:260px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap"
+              title="Port scan on well-known service port">Port scan on well-known service port</td>
+          <td><span style="background:#27ae60;color:#fff;padding:2px 8px;border-radius:4px;font-size:12px">LOGGED</span></td>
+        </tr>
+        <tr>
+          <td style="font-size:12px;color:#aaa">2026-06-10 13:33:49</td>
+          <td><span style="background:#e67e22;color:#fff;padding:2px 8px;border-radius:4px;font-size:12px;font-weight:bold">HIGH</span></td>
+          <td><span style="background:#2a2a3a;padding:2px 6px;border-radius:4px;font-size:12px">DoS</span></td>
+          <td style="font-size:12px">172.16.0.200:34096</td>
+          <td style="font-size:12px">192.168.1.1:80</td>
+          <td style="font-size:12px;max-width:260px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap"
+              title="Possible SYN flood — bare SYN packet detected">Possible SYN flood — bare SYN packet detected</td>
+          <td><span style="background:#27ae60;color:#fff;padding:2px 8px;border-radius:4px;font-size:12px">LOGGED</span></td>
+        </tr>
+        <tr>
+          <td style="font-size:12px;color:#aaa">2026-06-10 13:33:49</td>
+          <td><span style="background:#f1c40f;color:#fff;padding:2px 8px;border-radius:4px;font-size:12px;font-weight:bold">MEDIUM</span></td>
+          <td><span style="background:#2a2a3a;padding:2px 6px;border-radius:4px;font-size:12px">Reconnaissance</span></td>
+          <td style="font-size:12px">192.168.1.19:29342</td>
+          <td style="font-size:12px">192.168.1.100:80</td>
+          <td style="font-size:12px;max-width:260px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap"
+              title="Port scan on well-known service port">Port scan on well-known service port</td>
+          <td><span style="background:#27ae60;color:#fff;padding:2px 8px;border-radius:4px;font-size:12px">LOGGED</span></td>
+        </tr>
+        <tr>
+          <td style="font-size:12px;color:#aaa">2026-06-10 13:33:49</td>
+          <td><span style="background:#f1c40f;color:#fff;padding:2px 8px;border-radius:4px;font-size:12px;font-weight:bold">MEDIUM</span></td>
+          <td><span style="background:#2a2a3a;padding:2px 6px;border-radius:4px;font-size:12px">Reconnaissance</span></td>
+          <td style="font-size:12px">192.168.1.38:14506</td>
+          <td style="font-size:12px">192.168.1.100:80</td>
+          <td style="font-size:12px;max-width:260px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap"
+              title="Port scan on well-known service port">Port scan on well-known service port</td>
+          <td><span style="background:#27ae60;color:#fff;padding:2px 8px;border-radius:4px;font-size:12px">LOGGED</span></td>
+        </tr>
+        <tr>
+          <td style="font-size:12px;color:#aaa">2026-06-10 13:33:49</td>
+          <td><span style="background:#3498db;color:#fff;padding:2px 8px;border-radius:4px;font-size:12px;font-weight:bold">LOW</span></td>
+          <td><span style="background:#2a2a3a;padding:2px 6px;border-radius:4px;font-size:12px">Reconnaissance</span></td>
+          <td style="font-size:12px">192.168.1.46:12188</td>
+          <td style="font-size:12px">10.0.0.1:0</td>
+          <td style="font-size:12px;max-width:260px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap"
+              title="ICMP sweep — network host discovery">ICMP sweep — network host discovery</td>
+          <td><span style="background:#27ae60;color:#fff;padding:2px 8px;border-radius:4px;font-size:12px">LOGGED</span></td>
+        </tr>
+        <tr>
+          <td style="font-size:12px;color:#aaa">2026-06-10 13:33:48</td>
+          <td><span style="background:#3498db;color:#fff;padding:2px 8px;border-radius:4px;font-size:12px;font-weight:bold">LOW</span></td>
+          <td><span style="background:#2a2a3a;padding:2px 6px;border-radius:4px;font-size:12px">Reconnaissance</span></td>
+          <td style="font-size:12px">10.0.0.99:35104</td>
+          <td style="font-size:12px">192.168.1.100:0</td>
+          <td style="font-size:12px;max-width:260px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap"
+              title="ICMP sweep — network host discovery">ICMP sweep — network host discovery</td>
+          <td><span style="background:#27ae60;color:#fff;padding:2px 8px;border-radius:4px;font-size:12px">LOGGED</span></td>
+        </tr>
+        <tr>
+          <td style="font-size:12px;color:#aaa">2026-06-10 13:33:48</td>
+          <td><span style="background:#3498db;color:#fff;padding:2px 8px;border-radius:4px;font-size:12px;font-weight:bold">LOW</span></td>
+          <td><span style="background:#2a2a3a;padding:2px 6px;border-radius:4px;font-size:12px">Reconnaissance</span></td>
+          <td style="font-size:12px">192.168.1.35:33995</td>
+          <td style="font-size:12px">192.168.1.1:0</td>
+          <td style="font-size:12px;max-width:260px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap"
+              title="ICMP sweep — network host discovery">ICMP sweep — network host discovery</td>
+          <td><span style="background:#27ae60;color:#fff;padding:2px 8px;border-radius:4px;font-size:12px">LOGGED</span></td>
+        </tr>
+        <tr>
+          <td style="font-size:12px;color:#aaa">2026-06-10 13:33:48</td>
+          <td><span style="background:#f1c40f;color:#fff;padding:2px 8px;border-radius:4px;font-size:12px;font-weight:bold">MEDIUM</span></td>
+          <td><span style="background:#2a2a3a;padding:2px 6px;border-radius:4px;font-size:12px">Reconnaissance</span></td>
+          <td style="font-size:12px">192.168.1.37:19831</td>
+          <td style="font-size:12px">10.0.0.1:22</td>
+          <td style="font-size:12px;max-width:260px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap"
+              title="Port scan on well-known service port">Port scan on well-known service port</td>
+          <td><span style="background:#27ae60;color:#fff;padding:2px 8px;border-radius:4px;font-size:12px">LOGGED</span></td>
+        </tr>
+        <tr>
+          <td style="font-size:12px;color:#aaa">2026-06-10 13:33:48</td>
+          <td><span style="background:#f1c40f;color:#fff;padding:2px 8px;border-radius:4px;font-size:12px;font-weight:bold">MEDIUM</span></td>
+          <td><span style="background:#2a2a3a;padding:2px 6px;border-radius:4px;font-size:12px">Reconnaissance</span></td>
+          <td style="font-size:12px">172.16.0.200:42923</td>
+          <td style="font-size:12px">192.168.1.1:21</td>
+          <td style="font-size:12px;max-width:260px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap"
+              title="Port scan on well-known service port">Port scan on well-known service port</td>
+          <td><span style="background:#27ae60;color:#fff;padding:2px 8px;border-radius:4px;font-size:12px">LOGGED</span></td>
+        </tr>
+        <tr>
+          <td style="font-size:12px;color:#aaa">2026-06-10 13:33:48</td>
+          <td><span style="background:#f1c40f;color:#fff;padding:2px 8px;border-radius:4px;font-size:12px;font-weight:bold">MEDIUM</span></td>
+          <td><span style="background:#2a2a3a;padding:2px 6px;border-radius:4px;font-size:12px">Reconnaissance</span></td>
+          <td style="font-size:12px">192.168.1.35:30201</td>
+          <td style="font-size:12px">10.0.0.1:443</td>
+          <td style="font-size:12px;max-width:260px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap"
+              title="Port scan on well-known service port">Port scan on well-known service port</td>
+          <td><span style="background:#27ae60;color:#fff;padding:2px 8px;border-radius:4px;font-size:12px">LOGGED</span></td>
+        </tr>
+        <tr>
+          <td style="font-size:12px;color:#aaa">2026-06-10 13:33:48</td>
+          <td><span style="background:#f1c40f;color:#fff;padding:2px 8px;border-radius:4px;font-size:12px;font-weight:bold">MEDIUM</span></td>
+          <td><span style="background:#2a2a3a;padding:2px 6px;border-radius:4px;font-size:12px">Reconnaissance</span></td>
+          <td style="font-size:12px">192.168.1.22:23045</td>
+          <td style="font-size:12px">192.168.1.100:22</td>
+          <td style="font-size:12px;max-width:260px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap"
+              title="Port scan on well-known service port">Port scan on well-known service port</td>
+          <td><span style="background:#27ae60;color:#fff;padding:2px 8px;border-radius:4px;font-size:12px">LOGGED</span></td>
+        </tr>
+        <tr>
+          <td style="font-size:12px;color:#aaa">2026-06-10 13:33:48</td>
+          <td><span style="background:#f1c40f;color:#fff;padding:2px 8px;border-radius:4px;font-size:12px;font-weight:bold">MEDIUM</span></td>
+          <td><span style="background:#2a2a3a;padding:2px 6px;border-radius:4px;font-size:12px">Reconnaissance</span></td>
+          <td style="font-size:12px">172.16.0.200:60678</td>
+          <td style="font-size:12px">10.0.0.1:21</td>
+          <td style="font-size:12px;max-width:260px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap"
+              title="Port scan on well-known service port">Port scan on well-known service port</td>
+          <td><span style="background:#27ae60;color:#fff;padding:2px 8px;border-radius:4px;font-size:12px">LOGGED</span></td>
+        </tr>
+        <tr>
+          <td style="font-size:12px;color:#aaa">2026-06-10 13:33:48</td>
+          <td><span style="background:#3498db;color:#fff;padding:2px 8px;border-radius:4px;font-size:12px;font-weight:bold">LOW</span></td>
+          <td><span style="background:#2a2a3a;padding:2px 6px;border-radius:4px;font-size:12px">Reconnaissance</span></td>
+          <td style="font-size:12px">192.168.1.29:3223</td>
+          <td style="font-size:12px">192.168.1.1:0</td>
+          <td style="font-size:12px;max-width:260px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap"
+              title="ICMP sweep — network host discovery">ICMP sweep — network host discovery</td>
+          <td><span style="background:#27ae60;color:#fff;padding:2px 8px;border-radius:4px;font-size:12px">LOGGED</span></td>
+        </tr>
+        <tr>
+          <td style="font-size:12px;color:#aaa">2026-06-10 13:33:48</td>
+          <td><span style="background:#3498db;color:#fff;padding:2px 8px;border-radius:4px;font-size:12px;font-weight:bold">LOW</span></td>
+          <td><span style="background:#2a2a3a;padding:2px 6px;border-radius:4px;font-size:12px">Reconnaissance</span></td>
+          <td style="font-size:12px">192.168.1.31:25136</td>
+          <td style="font-size:12px">192.168.1.1:0</td>
+          <td style="font-size:12px;max-width:260px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap"
+              title="ICMP sweep — network host discovery">ICMP sweep — network host discovery</td>
+          <td><span style="background:#27ae60;color:#fff;padding:2px 8px;border-radius:4px;font-size:12px">LOGGED</span></td>
+        </tr>
+        <tr>
+          <td style="font-size:12px;color:#aaa">2026-06-10 13:33:48</td>
+          <td><span style="background:#3498db;color:#fff;padding:2px 8px;border-radius:4px;font-size:12px;font-weight:bold">LOW</span></td>
+          <td><span style="background:#2a2a3a;padding:2px 6px;border-radius:4px;font-size:12px">Reconnaissance</span></td>
+          <td style="font-size:12px">192.168.1.39:24945</td>
+          <td style="font-size:12px">192.168.1.1:0</td>
+          <td style="font-size:12px;max-width:260px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap"
+              title="ICMP sweep — network host discovery">ICMP sweep — network host discovery</td>
+          <td><span style="background:#27ae60;color:#fff;padding:2px 8px;border-radius:4px;font-size:12px">LOGGED</span></td>
+        </tr>
+        <tr>
+          <td style="font-size:12px;color:#aaa">2026-06-10 13:33:48</td>
+          <td><span style="background:#f1c40f;color:#fff;padding:2px 8px;border-radius:4px;font-size:12px;font-weight:bold">MEDIUM</span></td>
+          <td><span style="background:#2a2a3a;padding:2px 6px;border-radius:4px;font-size:12px">Reconnaissance</span></td>
+          <td style="font-size:12px">192.168.1.34:2932</td>
+          <td style="font-size:12px">192.168.1.100:443</td>
+          <td style="font-size:12px;max-width:260px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap"
+              title="Port scan on well-known service port">Port scan on well-known service port</td>
+          <td><span style="background:#27ae60;color:#fff;padding:2px 8px;border-radius:4px;font-size:12px">LOGGED</span></td>
+        </tr>
+        <tr>
+          <td style="font-size:12px;color:#aaa">2026-06-10 13:33:48</td>
+          <td><span style="background:#3498db;color:#fff;padding:2px 8px;border-radius:4px;font-size:12px;font-weight:bold">LOW</span></td>
+          <td><span style="background:#2a2a3a;padding:2px 6px;border-radius:4px;font-size:12px">Reconnaissance</span></td>
+          <td style="font-size:12px">192.168.1.24:33459</td>
+          <td style="font-size:12px">192.168.1.1:0</td>
+          <td style="font-size:12px;max-width:260px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap"
+              title="ICMP sweep — network host discovery">ICMP sweep — network host discovery</td>
+          <td><span style="background:#27ae60;color:#fff;padding:2px 8px;border-radius:4px;font-size:12px">LOGGED</span></td>
+        </tr>
+        <tr>
+          <td style="font-size:12px;color:#aaa">2026-06-10 13:33:48</td>
+          <td><span style="background:#f1c40f;color:#fff;padding:2px 8px;border-radius:4px;font-size:12px;font-weight:bold">MEDIUM</span></td>
+          <td><span style="background:#2a2a3a;padding:2px 6px;border-radius:4px;font-size:12px">Reconnaissance</span></td>
+          <td style="font-size:12px">192.168.1.26:15733</td>
+          <td style="font-size:12px">10.0.0.1:80</td>
+          <td style="font-size:12px;max-width:260px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap"
+              title="Port scan on well-known service port">Port scan on well-known service port</td>
+          <td><span style="background:#27ae60;color:#fff;padding:2px 8px;border-radius:4px;font-size:12px">LOGGED</span></td>
+        </tr>
+        <tr>
+          <td style="font-size:12px;color:#aaa">2026-06-10 13:33:48</td>
+          <td><span style="background:#f1c40f;color:#fff;padding:2px 8px;border-radius:4px;font-size:12px;font-weight:bold">MEDIUM</span></td>
+          <td><span style="background:#2a2a3a;padding:2px 6px;border-radius:4px;font-size:12px">Reconnaissance</span></td>
+          <td style="font-size:12px">192.168.1.34:22840</td>
+          <td style="font-size:12px">192.168.1.100:443</td>
+          <td style="font-size:12px;max-width:260px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap"
+              title="Port scan on well-known service port">Port scan on well-known service port</td>
+          <td><span style="background:#27ae60;color:#fff;padding:2px 8px;border-radius:4px;font-size:12px">LOGGED</span></td>
+        </tr></tbody>
+      </table>
+    </div>
+  </div>
+
+  <p style="text-align:center;color:#333;font-size:12px;margin-top:30px;padding-bottom:20px">
+    Generated by NIDS Engine · 2026-06-10 13:33:56
+  </p>
+</div>
+
+<script>
+
+    const ctx = document.getElementById('gaugeChart').getContext('2d');
+    new Chart(ctx, {
+      type: 'doughnut',
+      data: {
+        labels: ['Clean','Malicious'],
+        datasets: [{
+          data: [70, 162],
+          backgroundColor: ['#27ae60','#e74c3c'],
+          borderWidth: 0
+        }]
+      },
+      options: {
+        cutout: '70%',
+        plugins: { legend: { position: 'bottom' }, tooltip: { enabled: true } }
+      }
+    });
+    
+
+    const ctx2 = document.getElementById('catChart').getContext('2d');
+    new Chart(ctx2, {
+      type: 'bar',
+      data: {
+        labels: ["Reconnaissance", "DoS", "Data Exfiltration", "Malware / C2"],
+        datasets: [{
+          label: 'Alerts',
+          data: [121, 36, 2, 3],
+          backgroundColor: ['#e74c3c','#e67e22','#f1c40f','#3498db','#9b59b6','#1abc9c','#e91e63','#00bcd4']
+        }]
+      },
+      options: {
+        indexAxis: 'y',
+        plugins: { legend: { display: false } },
+        scales: { x: { beginAtZero: true } }
+      }
+    });
+    
+
+    const ctx3 = document.getElementById('sevChart').getContext('2d');
+    new Chart(ctx3, {
+      type: 'doughnut',
+      data: {
+        labels: ["CRITICAL", "HIGH", "MEDIUM", "LOW"],
+        datasets: [{
+          data: [3, 38, 90, 31],
+          backgroundColor: ["#e74c3c", "#e67e22", "#f1c40f", "#3498db"],
+          borderWidth: 2
+        }]
+      },
+      options: { plugins: { legend: { position: 'bottom' } } }
+    });
+    
+</script>
+</body>
+</html>
